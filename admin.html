@@ -349,6 +349,7 @@ async function loadData(){
  }catch(e){console.warn(e);S.fbErr=e;applyProducts([])}
 }
 function applyProducts(arr){
+ arr.forEach(p=>{if(Array.isArray(p.packs))p.packs=p.packs.filter(k=>+k.q!==12)});
  arr.sort((a,b)=>(a.order??999)-(b.order??999)||String(a.name).localeCompare(String(b.name),"ar"));
  S.all=arr;
  const act=arr.filter(p=>p.active!==false);
@@ -645,7 +646,7 @@ async function uploadImg(file){const d=await compress(file);const {f,db}=S.fb;co
 
 let ED=null;
 function editProduct(p){
- ED=p?JSON.parse(JSON.stringify(p)):{cat:"men",sub:"",code:"",name:"",fabric:"100% قطن",desc:"",sizes:["M","L","XL","2XL"],colors:[],packs:[{l:"قطعة",q:1,p:"",pick:true},{l:"3 قطع",q:3,p:""},{l:"6 قطع",q:6,p:""},{l:"12 قطعة",q:12,p:""}],isNew:true,top:false,active:true,shape:"tee"};
+ ED=p?JSON.parse(JSON.stringify(p)):{cat:"men",sub:"",code:"",name:"",fabric:"100% قطن",desc:"",sizes:["M","L","XL","2XL"],colors:[],packs:[{l:"قطعة",q:1,p:"",pick:true},{l:"3 قطع",q:3,p:""},{l:"6 قطع",q:6,p:""}],isNew:true,top:false,active:true,shape:"tee"};
  if(!ED.colors)ED.colors=[];if(!ED.packs)ED.packs=[];
  drawEditor()}
 function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filter(Boolean))];
