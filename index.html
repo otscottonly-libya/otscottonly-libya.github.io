@@ -253,6 +253,7 @@ const STATUS={new:["جديد","new"],ok:["مؤكد","ok"],sh:["تم الشحن",
 
 /* ================= أدوات ================= */
 const $=s=>document.querySelector(s);
+const swb=c=>c&&c.sw&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.sw)?`url(${c.sw}) center/cover,${esc(c.h||"#ccc")}`:esc((c&&c.h)||"#ccc");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=n=>Math.round((+n||0)*100)/100;
 const money=n=>num(n).toLocaleString("en-US")+" "+CUR;
@@ -363,7 +364,7 @@ function card(p){const {ref,fb}=pImg(p,0);const k=firstPack(p);
  <div class="im">${img(ref,fb,"",p.name)}${p.isNew?'<span class="tag n">جديد</span>':""}${p.top?'<span class="tag t">الأكثر طلباً</span>':""}</div>
  <div class="bd"><div class="sub">${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""}</div>
  <div class="nm">${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</div>
- ${(p.colors||[]).length>1?`<div class="dots">${p.colors.slice(0,8).map(c=>`<i style="background:${esc(c.h)}"></i>`).join("")}</div>`:""}
+ ${(p.colors||[]).length>1?`<div class="dots">${p.colors.slice(0,8).map(c=>`<i style="background:${swb(c)}"></i>`).join("")}</div>`:""}
  <div class="pr">${money(k.p)} <small>/ ${esc(k.l)}</small></div></div></a>`}
 
 /* ================= الصفحة الرئيسية ================= */
@@ -442,7 +443,7 @@ function drawProduct(){const {p}=PS;const packs=(p.packs||[]).filter(k=>+k.p>0);
  <div class="lbl">اختر الكمية</div>
  <div class="packs">${(p.packs||[]).map((k,i)=>+k.p>0?`<button class="pk ${i===PS.pack?"on":""}" data-k="${i}"><b>${esc(k.l)}</b><span>${money(k.p)}</span>${k.q>1?`<small>${money(k.p/k.q)} للقطعة</small>`:"<small>&nbsp;</small>"}</button>`:"").join("")}</div>
  ${cols.length?`<div class="lbl">${pick?"اختر اللون":"الألوان"} ${PS.color!=null&&pick?`<small>${esc(cols[PS.color].n)}</small>`:""}</div>
- <div class="sw">${cols.map((c,i)=>`<button data-c="${i}" class="${pick&&PS.color===i?"on":""}"><i style="background:${esc(c.h)}"></i>${esc(c.n)}</button>`).join("")}</div>
+ <div class="sw">${cols.map((c,i)=>`<button data-c="${i}" class="${pick&&PS.color===i?"on":""}"><i style="background:${swb(c)}"></i>${esc(c.n)}</button>`).join("")}</div>
  ${!pick&&cols.length>1?`<div class="mix">🎨 ${esc(pk.l||"العلبة")}: الألوان مشكّلة تلقائياً من الألوان المتوفرة</div>`:""}`:""}
  ${(p.sizes||[]).length?`<div class="lbl">اختر المقاس ${S.set.sizeGuide?`<button class="guide" id="gd">دليل المقاسات</button>`:""}</div>
  <div class="sizes">${p.sizes.map(s=>`<button data-z="${esc(s)}" class="${PS.size===s?"on":""}">${esc(s)}</button>`).join("")}</div>
