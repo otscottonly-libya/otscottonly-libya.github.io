@@ -628,11 +628,11 @@ function analyze(im){const W=80,H=Math.max(1,Math.round(80*im.height/im.width));
   return{hex:"#"+h2(b.r/b.c)+h2(b.g/b.c)+h2(b.b/b.c),fx:(best[0]+.5)/W,fy:(best[1]+.5)/H}})}
 function makeSwatch(im,fx,fy){const S=Math.max(8,Math.round(Math.min(im.width,im.height)*.12));let sx=Math.round(fx*im.width-S/2),sy=Math.round(fy*im.height-S/2);sx=Math.max(0,Math.min(im.width-S,sx));sy=Math.max(0,Math.min(im.height-S,sy));
  const c=document.createElement("canvas");c.width=c.height=72;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,sx,sy,S,S,0,0,72,72);const d=x.getImageData(0,0,72,72).data;let r=0,g=0,b=0,n=0;for(let k=0;k<d.length;k+=4){r+=d[k];g+=d[k+1];b+=d[k+2];n++}
- let v=0;for(let k=0;k<d.length;k+=4)v+=(d[k]-r/n)**2+(d[k+1]-g/n)**2+(d[k+2]-b/n)**2;const h2=v=>Math.round(v/n).toString(16).padStart(2,"0");return{sw:c.toDataURL("image/jpeg",.82),hex:"#"+h2(r)+h2(g)+h2(b),sd:Math.sqrt(v/n)}}
+ let v=0;for(let k=0;k<d.length;k+=4)v+=(d[k]-r/n)**2+(d[k+1]-g/n)**2+(d[k+2]-b/n)**2;const P=[];for(let k=0;k<d.length;k+=4)P.push([d[k],d[k+1],d[k+2],d[k]*.3+d[k+1]*.59+d[k+2]*.11]);P.sort((a,b)=>a[3]-b[3]);const M=P.slice(Math.floor(P.length*.3),Math.ceil(P.length*.7));const av=t=>M.reduce((a,q)=>a+q[t],0)/M.length;const h2=x=>Math.round(x).toString(16).padStart(2,"0");return{sw:"",hex:"#"+h2(av(0))+h2(av(1))+h2(av(2)),sd:Math.sqrt(v/n)}}
 function fabricPicker(src,onPick){loadIm(src).then(im=>{if(!im)return toast("الصورة غير جاهزة");const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const opts=[];for(const o of analyze(im).map(o=>({...o,...makeSwatch(im,o.fx,o.fy)})).sort((a,b)=>a.sd-b.sd)){if(o.sd>40&&opts.length)continue;if(opts.some(q=>{const a=rgb(q.hex),b=rgb(o.hex);return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<28}))continue;opts.push(o)}
- const ov=document.createElement("div");ov.className="fpick";ov.innerHTML=`<div class="fp-in"><div class="fp-h"><b>اختر قطعة القماش</b><button type="button" class="fp-x">×</button></div>
- ${opts.length?`<div class="fp-o">${opts.map((o,i)=>`<button type="button" data-o="${i}" style="background:url(${o.sw}) center/cover"></button>`).join("")}</div>`:""}
- <p>أو المس القماش في الصورة:</p><img src="${src}" class="fp-img"></div>`;document.body.appendChild(ov);
+ const ov=document.createElement("div");ov.className="fpick";ov.innerHTML=`<div class="fp-in"><div class="fp-h"><b>اختر اللون من القطعة</b><button type="button" class="fp-x">×</button></div>
+ ${opts.length?`<div class="fp-o">${opts.map((o,i)=>`<button type="button" data-o="${i}" style="background:${o.hex}"></button>`).join("")}</div>`:""}
+ <p>أو المس القماش في الصورة ليؤخذ لونه:</p><img src="${src}" class="fp-img"></div>`;document.body.appendChild(ov);
  const done=o=>{ov.remove();onPick(o)};ov.querySelector(".fp-x").onclick=()=>ov.remove();ov.onclick=e=>{if(e.target===ov)ov.remove()};
  ov.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>done(opts[+b.dataset.o]));
  const pi=ov.querySelector(".fp-img");pi.onclick=e=>{const r=pi.getBoundingClientRect();done(makeSwatch(im,(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height))}})}
@@ -661,7 +661,7 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
  <div id="pks">${e.packs.map((k,i)=>`<div class="prow"><input data-pl="${i}" value="${esc(k.l)}" placeholder="الاسم" style="flex:1.3"><input data-pq="${i}" value="${esc(k.q)}" inputmode="numeric" placeholder="عدد القطع" style="width:70px"><input data-pp="${i}" value="${esc(k.p)}" inputmode="decimal" placeholder="السعر" style="width:80px"><label class="chk"><input type="checkbox" data-pc="${i}" ${k.pick?"checked":""}>يختار اللون</label><button type="button" class="del" data-pd="${i}">×</button></div>`).join("")}</div>
  <button type="button" class="mini" id="addpk">+ خيار سعر</button>
  <h4>الألوان والصور</h4>
- <div id="cls">${e.colors.map((c,i)=>{const g=pImg(e,i);return `<div class="crow">${img(g.ref,g.fb)}<button type="button" class="swb" data-cs="${i}" title="اختر قطعة القماش" style="background:${swb(c)}"></button><input type="color" data-ch="${i}" value="${esc(c.h||"#888888")}" hidden><input type="text" data-cn="${i}" value="${esc(c.n)}" placeholder="اسم اللون" style="flex:1;min-width:90px"><label class="up" style="display:grid;place-items:center">📷 صورة<input type="file" accept="image/*" data-cf="${i}" hidden></label><input type="text" data-cu="${i}" value="${esc(c.img&&!c.img.startsWith("fs:")?c.img:"")}" placeholder="أو رابط صورة" dir="ltr" style="flex:1 1 100%"><button type="button" class="del" data-cd="${i}">×</button></div>`}).join("")}</div>
+ <div id="cls">${e.colors.map((c,i)=>{const g=pImg(e,i);return `<div class="crow">${img(g.ref,g.fb)}<button type="button" class="swb" data-cs="${i}" title="اختر اللون من الصورة" style="background:${swb(c)}"></button><input type="color" data-ch="${i}" value="${esc(c.h||"#888888")}" hidden><input type="text" data-cn="${i}" value="${esc(c.n)}" placeholder="اسم اللون" style="flex:1;min-width:90px"><label class="up" style="display:grid;place-items:center">📷 صورة<input type="file" accept="image/*" data-cf="${i}" hidden></label><input type="text" data-cu="${i}" value="${esc(c.img&&!c.img.startsWith("fs:")?c.img:"")}" placeholder="أو رابط صورة" dir="ltr" style="flex:1 1 100%"><button type="button" class="del" data-cd="${i}">×</button></div>`}).join("")}</div>
  <button type="button" class="mini" id="addc">+ لون</button>
  <h4>عرض</h4>
  <div class="row2"><label class="chk"><input type="checkbox" name="isNew" ${e.isNew?"checked":""}>جديد</label><label class="chk"><input type="checkbox" name="top" ${e.top?"checked":""}>الأكثر طلباً</label><label class="chk"><input type="checkbox" name="active" ${e.active!==false?"checked":""}>ظاهر في المتجر</label></div>
@@ -679,19 +679,19 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
  $("#ex").onclick=()=>{if(confirm("إغلاق بدون حفظ؟"))closeLayer()};
  $("#addpk").onclick=()=>{sync();e.packs.push({l:"",q:1,p:"",pick:false});drawEditor()};
  $("#addc").onclick=()=>{sync();e.colors.push({n:"",h:"#888888",img:""});drawEditor()};
- F.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>{const i=+b.dataset.cs;const c=e.colors[i];const src=c.img&&c.img.startsWith("fs:")?IMC[c.img.slice(3)]:"";if(!src){F.querySelector(`[data-ch="${i}"]`).click();return}fabricPicker(src,o=>{sync();c.h=o.hex;c.sw=o.sw;if(!c.n)c.n=nearName(o.hex);drawEditor();toast("✓ أُخذت قطعة القماش")})});
+ F.querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>{const i=+b.dataset.cs;const c=e.colors[i];const src=c.img&&c.img.startsWith("fs:")?IMC[c.img.slice(3)]:"";if(!src){F.querySelector(`[data-ch="${i}"]`).click();return}fabricPicker(src,o=>{sync();c.h=o.hex;delete c.sw;if(!c.n)c.n=nearName(o.hex);drawEditor();toast("✓ أُخذ اللون")})});
  F.querySelectorAll("[data-ch]").forEach(x=>x.oninput=()=>{sync();delete e.colors[+x.dataset.ch].sw;drawEditor()});
  F.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{sync();e.packs.splice(+b.dataset.pd,1);drawEditor()});
  F.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{sync();e.colors.splice(+b.dataset.cd,1);drawEditor()});
  F.querySelectorAll("[data-cf]").forEach(inp=>inp.onchange=async()=>{const fl=inp.files[0];if(!fl)return;sync();const lb=inp.parentElement;lb.firstChild.textContent="⏳ رفع…";
-  try{const ci=+inp.dataset.cf;const cc=e.colors[ci];cc.img=await uploadImg(fl);let msg="تم رفع الصورة";try{const im=await loadIm(IMC[cc.img.slice(3)]);const o=im&&analyze(im)[0];if(o){const w=makeSwatch(im,o.fx,o.fy);cc.h=w.hex;cc.sw=w.sw;if(!cc.n){cc.n=nearName(w.hex);msg+=" — اللون: "+cc.n}else msg+=" وأُخذت قطعة القماش"}}catch(_){}toast(msg);drawEditor()}catch(err){lb.firstChild.textContent="📷 صورة";toast("تعذّر رفع الصورة: "+(err.code||err.message))}});
+  try{const ci=+inp.dataset.cf;const cc=e.colors[ci];cc.img=await uploadImg(fl);let msg="تم رفع الصورة";try{const im=await loadIm(IMC[cc.img.slice(3)]);const o=im&&analyze(im)[0];if(o){const w=makeSwatch(im,o.fx,o.fy);cc.h=w.hex;delete cc.sw;if(!cc.n){cc.n=nearName(w.hex);msg+=" — اللون: "+cc.n}else msg+=" وأُخذ لونها"}}catch(_){}toast(msg);drawEditor()}catch(err){lb.firstChild.textContent="📷 صورة";toast("تعذّر رفع الصورة: "+(err.code||err.message))}});
  F.onsubmit=async ev=>{ev.preventDefault();sync();
   if(!e.name)return toast("اكتب اسم الصنف");
   e.packs=e.packs.filter(k=>k.l||k.p);e.packs.forEach(k=>{k.p=num(k.p);k.q=+k.q||1;k.pick=!!k.pick});
   if(!e.packs.some(k=>k.p>0))return toast("اكتب سعراً واحداً على الأقل");
   e.colors=e.colors.filter(c=>c.n||c.img);
   const b=$("#es");b.disabled=true;b.textContent="جارٍ الحفظ…";
-  const {f,db}=S.fb;const {id,...data}=e;data.updatedAt=Date.now();if(data.order==null)delete data.order;
+  const {f,db}=S.fb;const {id,...data}=e;delete data.demo;data.updatedAt=Date.now();if(data.order==null)delete data.order;
   try{if(id)await f.setDoc(f.doc(db,"products",id),data);else await f.addDoc(f.collection(db,"products"),{...data,createdAt:Date.now()});
    closeLayer();await loadData();drawAdminProducts();toast("✓ تم الحفظ")}catch(err){b.disabled=false;b.textContent="حفظ الصنف";toast("تعذّر الحفظ: "+(err.code||err.message))}}}
 
