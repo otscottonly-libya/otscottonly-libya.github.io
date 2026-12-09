@@ -542,14 +542,14 @@ function renderAdmin(){closeLayer();
  const A=$("#app");
  if(!S.fb&&!S.loaded){A.innerHTML=`<div class="wrap"><div class="box empty">جارٍ التحميل…</div></div>`;return}
  if(!S.fb){A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>لوحة الإدارة</h1></div><div class="box">تعذّر الاتصال بقاعدة البيانات. تحقق من الإنترنت ثم حدّث الصفحة.<br><small style="color:var(--mute)">${esc(S.fbErr?.message||"")}</small></div></div>`;return}
- if(!S.user){A.innerHTML=`<div class="wrap" style="max-width:420px"><div class="adm-h"><h1>دخول الإدارة</h1><a class="mini" href="./" style="display:grid;place-items:center;text-decoration:none">المتجر</a></div>
+ if(!S.user){A.innerHTML=`<div class="wrap" style="max-width:420px"><div class="adm-h"><h1>دخول الإدارة</h1><a class="mini" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">المتجر</a></div>
   <form class="box f" id="lf"><label>البريد الإلكتروني<input name="e" type="email" dir="ltr" autocomplete="username" required value="${OWNER}"></label>
-  <label>كلمة السر<input name="p" type="password" dir="ltr" autocomplete="current-password" required></label><button class="btn" id="lb">دخول</button></form></div>`;
+  <label>كلمة السر<input name="p" id="pw" type="password" dir="ltr" autocomplete="current-password" required></label><label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:-4px 0 4px;cursor:pointer"><input type="checkbox" id="spw" style="width:20px;height:20px;padding:0;flex:none;accent-color:#B41F25" onchange="document.getElementById('pw').type=this.checked?'text':'password'">إظهار كلمة السر</label><button class="btn" id="lb">دخول</button></form></div>`;
   $("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lb");b.disabled=true;b.textContent="جارٍ الدخول…";
    try{await S.fb.au.signInWithEmailAndPassword(S.fb.auth,e.target.e.value.trim(),e.target.p.value)}catch(err){b.disabled=false;b.textContent="دخول";toast(/invalid|wrong|password|credential/i.test(err.code||"")?"البريد أو كلمة السر غير صحيحة":"تعذّر الدخول: "+(err.code||err.message))}};return}
  if(!isOwner()){A.innerHTML=`<div class="wrap"><div class="box">هذا الحساب (${esc(S.user.email)}) ليس حساب المالك.<br><br><button class="btn lt" id="lo">خروج</button></div></div>`;$("#lo").onclick=()=>S.fb.au.signOut(S.fb.auth);return}
  const t=S.adminTab;
- A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>لوحة الإدارة</h1><a class="mini" href="./" style="display:grid;place-items:center;text-decoration:none">المتجر ↗</a>${"Notification" in window&&Notification.permission!=="granted"?`<button class="mini" id="nt">🔔 تفعيل التنبيه</button>`:""}<button class="mini" id="lo">خروج</button></div>
+ A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>لوحة الإدارة</h1><a class="mini" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">المتجر ↗</a>${"Notification" in window&&Notification.permission!=="granted"?`<button class="mini" id="nt">🔔 تفعيل التنبيه</button>`:""}<button class="mini" id="lo">خروج</button></div>
  <div class="tabs"><button data-t="orders" class="${t==="orders"?"on":""}">الطلبات <span id="newN"></span></button><button data-t="products" class="${t==="products"?"on":""}">الأصناف</button><button data-t="settings" class="${t==="settings"?"on":""}">الإعدادات</button></div>
  <div id="ab"></div></div>`;
  const nt=$("#nt");if(nt)nt.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}beep();renderAdmin()};
