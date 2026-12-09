@@ -602,6 +602,17 @@ function drawAdminProducts(){const ab=$("#ab");const L=S.all;const hasDemoDb=L.s
  const dd=$("#deld");if(dd)dd.onclick=async()=>{const D=S.all.filter(p=>p.demo);if(!confirm("حذف "+D.length+" صنفاً تجريبياً نهائياً؟"))return;dd.disabled=true;
   try{const {f,db}=S.fb;const b=f.writeBatch(db);D.forEach(p=>b.delete(f.doc(db,"products",p.id)));await b.commit();await loadData();drawAdminProducts();toast("تم حذف التجريبية")}catch(e){dd.disabled=false;toast("تعذّر: "+e.code)}}}
 
+/* لون القطعة من صورتها تلقائياً */
+function photoColor(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();im.onload=()=>{try{const W=80,H=Math.max(1,Math.round(80*im.height/im.width));const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,W,H);const d=x.getImageData(0,0,W,H).data;
+ const px=(i,j)=>{const k=(j*W+i)*4;return[d[k],d[k+1],d[k+2]]};
+ const cs=[];for(const[i,j]of[[1,1],[W-2,1],[1,H-2],[W-2,H-2],[Math.floor(W/2),1],[1,Math.floor(H/2)],[W-2,Math.floor(H/2)]])cs.push(px(i,j));
+ const bg=[0,1,2].map(t=>cs.map(c=>c[t]).sort((a,b)=>a-b)[3]);
+ const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+ const B={};let n=0;for(let j=Math.floor(H*.15);j<H*.85;j++)for(let i=Math.floor(W*.2);i<W*.8;i++){const p=px(i,j);if(dist(p,bg)<45)continue;const key=(p[0]>>5)+","+(p[1]>>5)+","+(p[2]>>5);const b=B[key]||(B[key]={c:0,r:0,g:0,b:0});b.c++;b.r+=p[0];b.g+=p[1];b.b+=p[2];n++}
+ if(n<30){for(let j=Math.floor(H*.3);j<H*.7;j++)for(let i=Math.floor(W*.3);i<W*.7;i++){const p=px(i,j);const key="a";const b=B[key]||(B[key]={c:0,r:0,g:0,b:0});b.c++;b.r+=p[0];b.g+=p[1];b.b+=p[2]}}
+ const top=Object.values(B).sort((a,b)=>b.c-a.c)[0];if(!top)return res(null);
+ const h=v=>Math.round(v/top.c).toString(16).padStart(2,"0");res("#"+h(top.r)+h(top.g)+h(top.b))}catch(_){res(null)}};im.onerror=()=>res(null);im.src=src})}
+function nearName(hx){const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const a=rgb(hx);let best="",bd=1e9;for(const[n,v]of Object.entries(C)){const b=rgb(v);const dd=(a[0]-b[0])**2*.3+(a[1]-b[1])**2*.59+(a[2]-b[2])**2*.11;if(dd<bd){bd=dd;best=n}}return best}
 function compress(file,max=1000,q=.8){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();
  im.onload=()=>{const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);
   const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
@@ -647,7 +658,7 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
  F.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{sync();e.packs.splice(+b.dataset.pd,1);drawEditor()});
  F.querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>{sync();e.colors.splice(+b.dataset.cd,1);drawEditor()});
  F.querySelectorAll("[data-cf]").forEach(inp=>inp.onchange=async()=>{const fl=inp.files[0];if(!fl)return;sync();const lb=inp.parentElement;lb.firstChild.textContent="⏳ رفع…";
-  try{e.colors[+inp.dataset.cf].img=await uploadImg(fl);toast("تم رفع الصورة");drawEditor()}catch(err){lb.firstChild.textContent="📷 صورة";toast("تعذّر رفع الصورة: "+(err.code||err.message))}});
+  try{const ci=+inp.dataset.cf;const cc=e.colors[ci];cc.img=await uploadImg(fl);let msg="تم رفع الصورة";try{const hx=await photoColor(IMC[cc.img.slice(3)]);if(hx){cc.h=hx;if(!cc.n){cc.n=nearName(hx);msg+=" — اللون: "+cc.n}else msg+=" وأُخذ لونها"}}catch(_){}toast(msg);drawEditor()}catch(err){lb.firstChild.textContent="📷 صورة";toast("تعذّر رفع الصورة: "+(err.code||err.message))}});
  F.onsubmit=async ev=>{ev.preventDefault();sync();
   if(!e.name)return toast("اكتب اسم الصنف");
   e.packs=e.packs.filter(k=>k.l||k.p);e.packs.forEach(k=>{k.p=num(k.p);k.q=+k.q||1;k.pick=!!k.pick});
