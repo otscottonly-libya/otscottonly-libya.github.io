@@ -253,7 +253,7 @@ const STATUS={new:["جديد","new"],ok:["مؤكد","ok"],sh:["تم الشحن",
 
 /* ================= أدوات ================= */
 const $=s=>document.querySelector(s);
-const swb=c=>c&&c.sw&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.sw)?`url(${c.sw}) center/cover,${esc(c.h||"#ccc")}`:esc((c&&c.h)||"#ccc");
+const swb=c=>esc((c&&c.h)||"#ccc");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=n=>Math.round((+n||0)*100)/100;
 const money=n=>num(n).toLocaleString("en-US")+" "+CUR;

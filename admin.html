@@ -263,7 +263,7 @@ const STATUS={new:["جديد","new"],ok:["مؤكد","ok"],sh:["تم الشحن",
 
 /* ================= أدوات ================= */
 const $=s=>document.querySelector(s);
-const swb=c=>c&&c.sw&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(c.sw)?`url(${c.sw}) center/cover,${esc(c.h||"#ccc")}`:esc((c&&c.h)||"#ccc");
+const swb=c=>esc((c&&c.h)||"#ccc");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const num=n=>Math.round((+n||0)*100)/100;
 const money=n=>num(n).toLocaleString("en-US")+" "+CUR;
@@ -691,7 +691,7 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
   if(!e.packs.some(k=>k.p>0))return toast("اكتب سعراً واحداً على الأقل");
   e.colors=e.colors.filter(c=>c.n||c.img);
   const b=$("#es");b.disabled=true;b.textContent="جارٍ الحفظ…";
-  const {f,db}=S.fb;const {id,...data}=e;delete data.demo;data.updatedAt=Date.now();if(data.order==null)delete data.order;
+  const {f,db}=S.fb;const {id,...data}=e;delete data.demo;(data.colors||[]).forEach(c=>delete c.sw);data.updatedAt=Date.now();if(data.order==null)delete data.order;
   try{if(id)await f.setDoc(f.doc(db,"products",id),data);else await f.addDoc(f.collection(db,"products"),{...data,createdAt:Date.now()});
    closeLayer();await loadData();drawAdminProducts();toast("✓ تم الحفظ")}catch(err){b.disabled=false;b.textContent="حفظ الصنف";toast("تعذّر الحفظ: "+(err.code||err.message))}}}
 
