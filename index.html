@@ -12,13 +12,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OTS Cotton">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--red:#B41F25;--red2:#8e171c;--ink:#2a2224;--mute:#857a7d;--line:#eee4e6;--bg:#fbf5f6;--card:#fff;--r:18px;--sh:0 6px 22px rgba(120,30,40,.08)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 html,body{overflow-x:hidden}
-body{font-family:Tajawal,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7e8ea 0,#fbf5f6 380px,#fbf5f6);min-height:100vh;font-size:16px}
+body{font-family:Cairo,Tajawal,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7e8ea 0,#fbf5f6 380px,#fbf5f6);min-height:100vh;font-size:16px}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 img{display:block;max-width:100%}
@@ -219,17 +219,103 @@ footer .adm{display:block;text-align:center;color:#7b6c70;font-size:12px;margin-
 .row2{display:flex;gap:8px;flex-wrap:wrap}
 
 /* خط العناوين */
-h1,h2,h3,.brand,.cat .t b,.chip,.pc .nm,.pc .pr,.sec h2,.pd h2,.lbl,.pk b,.pk span,.btn,.tabs button,.drawer h2,.sum .tt,footer h3{font-family:"Reem Kufi",Tajawal,sans-serif}
+h1,h2,h3,.brand,.cat .t b,.chip,.pc .nm,.pc .pr,.sec h2,.pd h2,.lbl,.pk b,.pk span,.btn,.tabs button,.drawer h2,.sum .tt,footer h3{font-family:Cairo,Tajawal,sans-serif}
 .pc .nm{font-weight:600;font-size:16px}.chip{font-weight:600}
+/* صفحة الترحيب */
+body.wl .top,body.wl #demoBar{display:none}
+.wel{min-height:100vh;min-height:100svh;background:radial-gradient(120% 46% at 50% 34%,#e6bfc3 0,#f1dcde 48%,rgba(251,245,246,0) 100%),#fbf5f6;padding:calc(16px + env(safe-area-inset-top)) 16px 110px}
+.wel .in{max-width:520px;margin:0 auto;position:relative;text-align:center}
+.wel .shr{position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:var(--sh)}
+.wel svg{width:26px;height:26px}
+.wel .lg{width:132px;height:132px;border-radius:50%;background:#fff;margin:0 auto;display:grid;place-items:center;box-shadow:var(--sh);position:relative;top:10px}
+.wel .lg img{width:84px;height:84px;border-radius:6px}
+.wel h1{margin:26px 0 2px;font-size:30px}
+.wel p{margin:0 0 24px;color:#5f5053;font-size:16px}
+.wel .lk{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;min-height:70px;padding:0 14px;margin-bottom:14px;border-radius:14px;background:#fff;box-shadow:0 3px 10px rgba(120,30,40,.13);font-size:18px;font-weight:700}
+.wel .lk:active{transform:scale(.985)}
+.wel .lk svg{color:var(--red);justify-self:center}
+.wel .go{background:var(--red);color:#fff;font-size:21px;font-weight:800;min-height:78px}
+.wel .go svg{color:#fff}
+.wel a:focus-visible,.wel button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* ===== شكل موقع الشركة ===== */
+body{background:#fff}
+.top{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+.top .wrap{height:68px;gap:6px}
+.top .brand img{width:auto;height:44px;border-radius:0}
+.ib{background:none;width:44px;height:44px}.ib svg{width:27px;height:27px;color:#444}
+#cartBtn{width:auto;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 4px;font-weight:700;white-space:nowrap}
+#cartBtn .ic{position:relative;display:block}#cartBtn .ic b{top:-11px;left:auto;right:-9px;background:#222}
+#cartN:empty{display:grid}#cartN:empty::after{content:"0"}
+.banner{display:block;background:#e3e6e6}.banner img{width:100%;max-height:560px;object-fit:cover}
+.cats{grid-template-columns:1fr;gap:20px;margin:20px 0 34px}
+.cat{height:auto;aspect-ratio:1065/862;border-radius:0;box-shadow:none;align-items:center}
+.cat img.ph1{inset:0;left:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.cat img.dr{left:3%;height:96%;bottom:2%}
+.cat .t{padding:0 18px;width:45%}
+.cat .t b{font-size:25px;color:#333;line-height:1.2}.cat .t span{font-size:15px;letter-spacing:0;color:#444}
+.cat .t em{display:block;border-radius:0;border:2px solid #c4261d;color:#c4261d;background:none;text-align:center;font-size:15px;padding:7px 4px;margin-top:18px}
+#best .tag.t{display:none}
+.boxes{display:grid;gap:20px}
+.boxes>div{border:2px solid #ececec;padding:34px 20px;text-align:center}
+.boxes svg{width:36px;height:36px;color:#d8392f}.boxes h3{margin:10px 0 2px;font-size:18px;color:#333}.boxes p{margin:0;color:#6f6f6f;font-weight:600;font-size:15px;line-height:1.75;white-space:pre-line}
+.ttl{text-align:center;margin:40px 0 24px}.ttl h2{display:inline-block;margin:0;font-size:23px;color:#333;padding:0 12px 10px;border-bottom:1.5px solid #333}
+.rail{grid-auto-columns:calc(50% - 10px);gap:20px}
+.pc{border-radius:0;box-shadow:none;text-align:center}.pc .im{background:#f4f4f4}
+.pc .bd{align-items:center}.pc .sub{color:#8d8d8d;font-weight:600}.pc .nm{color:#333}.pc .pr{color:#333;font-weight:600;margin-top:0}.pc .pr small{color:#6f6f6f}
+.dots{justify-content:center;gap:9px;margin-top:8px;order:9}.dots i{width:17px;height:17px}
+.tag{border-radius:0;padding:4px 11px}.tag.n{background:#5f8f3a}
+.pg{display:flex;justify-content:center;gap:10px;padding:12px 0}.pg i{width:9px;height:9px;border:1.5px solid #cfcfcf;border-radius:9px}.pg i.on{width:22px;background:#c4c4c4}
+.more{display:block;width:max-content;margin:12px auto 0;border:2px solid #c4261d;color:#c4261d;font-weight:700;padding:8px 26px}
+footer{background:#222;padding-top:52px}footer h3{color:#d9484a;font-size:27px}footer p{color:#fff;font-weight:600}
+footer .tel{display:block;font-size:24px;direction:ltr;text-align:right}
+.menu{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60}.menu nav{position:absolute;top:0;bottom:0;right:0;width:min(300px,82vw);background:#fff;overflow:auto;padding:calc(14px + env(safe-area-inset-top)) 20px 20px}
+.menu nav button{font-size:26px;width:44px;height:44px}.menu nav a{display:block;padding:15px 0;border-bottom:1px solid #eee;font-weight:700;font-size:18px}
+@media(min-width:700px){.cats{grid-template-columns:1fr 1fr}.boxes{grid-template-columns:repeat(3,1fr)}.rail{grid-auto-columns:calc(25% - 15px)}}
+/* صفحة القسم */
+.hd1{background:linear-gradient(150deg,#fafafa 0 28%,#efefef 28% 46%,#f8f8f8 46% 70%,#ececec 70%);padding:44px 10px;text-align:center}.hd1 h1{margin:0;font-size:31px;font-weight:600;color:#222}
+.crumb{border-bottom:1px solid #eee;padding:13px 0;font-weight:700;font-size:14.5px;color:#666;margin-bottom:10px}
+.cnt{text-align:center;color:#767676;margin:16px 0 10px}.cnt b{color:#222}
+.srt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;margin-bottom:20px;font-size:14.5px}
+.srt select{height:44px;min-width:150px;border:1px solid #ccc;background:#fff;padding:0 10px;margin-inline-start:8px;font-size:16px}
+.vw button{width:44px;height:44px;color:#767676}.vw button svg{width:22px;height:22px;vertical-align:middle}.vw [aria-pressed=true]{color:#111}
+.grid{gap:30px 18px}.grid.one{grid-template-columns:1fr}.grid .im{aspect-ratio:1}.grid .pr{color:#c4152b}.tag.t{background:#1f7f97}
+@media(min-width:700px){.grid.one{grid-template-columns:1fr 1fr}}
+.grid .im img{position:absolute;inset:0}
+.im img[src^="data:image/svg"]{object-fit:contain}
+[hidden]{display:none!important}
+/* صفحة الصنف */
+body.pdp{padding-top:calc(68px + env(safe-area-inset-top))}body.pdp .top{position:fixed;top:0;left:0;right:0}
+#pov{background:#fff;z-index:25;display:block;top:calc(68px + env(safe-area-inset-top));animation:none}
+#pov .sheet{max-width:none;max-height:none;height:100%;border-radius:0;padding:0;animation:none}
+#pov .wrap{max-width:980px}#pov .crumb{font-weight:600}
+.gal .main{display:block;width:100%;position:relative;aspect-ratio:1;background:#f4f4f4}.gal .main i{position:absolute;bottom:12px;left:12px;width:44px;height:44px;background:#fff;display:grid;place-items:center;color:#444}.gal .main svg{width:22px}
+.thumbs{flex-wrap:wrap;padding:10px 0}.thumbs img{border-radius:0;width:74px;height:74px;opacity:.65}.thumbs img.on{opacity:1}
+#pov .pd{padding:12px 0}#pov .pd h2{font-size:24px;color:#222}
+.prc{color:#c4152b;font-size:25px;font-weight:600}.prc small{font-size:15px;color:#6f6f6f}
+#pov .pd .fab{display:block;background:none;padding:0;margin:6px 0 0;font-size:15px;color:#6f6f6f}
+.packs{grid-template-columns:repeat(3,1fr);margin-top:16px}.pk{border-radius:0;padding:8px 4px}
+.hint{color:#555;font-weight:600;margin:16px 0 0}
+.ln{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap}.ln>b,.ln label{flex:none;width:62px;color:#444}
+.ln .sw{flex:1;min-width:0;gap:8px 6px}.ln .sw i{width:30px;height:30px;border-radius:4px}
+.ln select{height:46px;width:170px;border:1px solid #ccc;background:#fff;padding:0 10px;font-size:16px}
+.ln .qty{border:1px solid #ccc;border-radius:0;height:46px;width:170px;justify-content:space-between}.ln .qty button{width:46px}
+.addb{display:block;width:100%;height:52px;margin-top:24px;border:2px solid #c4261d;color:#c4261d;font-weight:700;font-size:17px}.addb:active{background:#c4261d;color:#fff}.addb[disabled]{border-color:#bbb;color:#6f6f6f}
+.mt{border-top:1px solid #eee;margin-top:24px;padding-top:12px;color:#555}.mt p{display:flex;align-items:center;gap:10px;margin:8px 0}
+.so{width:44px;height:44px;border:1px solid #ddd;border-radius:50%;display:grid;place-items:center;color:#555}.so svg{width:21px;height:21px}
+.dbox{border:1px solid #ddd;border-top:2px solid #c4261d;padding:20px;margin-top:20px}.dbox h3{margin:0 0 6px;font-size:18px}.dbox p{margin:0;line-height:1.8;color:#555;white-space:pre-line}
+.zm{position:fixed;inset:0;z-index:70;background:#fff;display:grid;place-items:center;width:100%}.zm img{max-width:100%;max-height:100vh}.zm span{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;font-size:28px;width:44px;height:44px}
+#toast{z-index:90}
+@media(min-width:800px){.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}}
 </style>
 </head>
 <body>
 <div id="notice" class="notice hidden"></div>
 <header class="top"><div class="wrap">
-  <button class="brand" id="homeBtn" aria-label="الرئيسية"><img src="icon-192.png" alt=""><div>OTS Cotton<small>ليبيا</small></div></button>
+  <button class="ib" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  <button class="brand" id="homeBtn" aria-label="الرئيسية"><img src="logo.png" alt="OTS Cotton"></button>
   <div class="sp"></div>
   <button class="ib" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-  <button class="ib" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b id="cartN"></b></button>
+  <button class="ib" id="cartBtn" aria-label="السلة"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b id="cartN"></b></span><span id="cartT"></span></button>
 </div></header>
 <div id="demoBar" class="demo hidden">⚠️ معاينة: الأصناف والصور والأسعار الظاهرة تجريبية</div>
 <main id="app"></main>
@@ -286,37 +372,77 @@ function gsvg(shape,hex){hex=hex||"#c8c0c2";const key=shape+hex;if(GC[key])retur
 
 /* ================= أصناف تجريبية ================= */
 const C={"أسود":"#141414","كحلي":"#1f2a5a","بني":"#4a2a22","زيتي":"#56705c","رمادي":"#6b6b6b","بيج":"#c9ad85","أبيض":"#f7f7f7","أحمر":"#d33a2c","وردي":"#e6a1b4","بنفسجي":"#6c2d91","سماوي":"#7cc6ea","نبيتي":"#6d1d3b","فيروزي":"#57bfb5","أصفر":"#f0d067","أخضر":"#5c9e5c","موف":"#b08bc9"};
-const col=s=>s.split(" ").map(n=>({n,h:C[n]}));
-const pk=p=>[{l:"قطعة",q:1,p,pick:true},{l:"3 قطع",q:3,p:Math.round(p*2.8)},{l:"6 قطع",q:6,p:Math.round(p*5.4)},{l:"12 قطعة",q:12,p:Math.round(p*10.2)}];
+const col=s=>s.split(" ").map(x=>{const [n,h]=x.split("#");return{n,h:h?"#"+h:C[n]}});
+const pk=p=>[{l:"قطعة",q:1,p,pick:true},{l:"3 قطع",q:3,p:Math.round(p*2.8)},{l:"6 قطع",q:6,p:Math.round(p*5.4)}];
 const box=(l,q,p)=>[{l,q,p,pick:false}];
 const SM="M L XL 2XL 3XL",SW="S M L XL 2XL",SK="2 4 6 8 10 12";
 let oi=0;
 const D=(cat,sub,code,name,shape,colors,sizes,packs,fabric,tags="")=>({id:"demo-"+(++oi),demo:true,cat,sub,code,name,shape,colors:col(colors),sizes:sizes.split(" "),packs,fabric,top:tags.includes("t"),isNew:tags.includes("n"),order:oi,desc:"وصف تجريبي — يُكتب هنا وصف الصنف الحقيقي."});
+const NP=pk(0),I=(n,d)=>{d.colors[0].img="p/"+n+".jpg";return d};
 const DEMO=[
- D("men","حمالات","","حمالة سبور ألوان","tank","أسود كحلي بني زيتي رمادي بيج",SM,pk(15),"100% قطن","t"),
- D("men","حمالات","","حمالة سبور أبيض","tank","أبيض",SM,pk(13),"100% قطن","t"),
- D("men","نص كم","","نص كم رجالي أبيض","tee","أبيض",SM,pk(18),"100% قطن"),
- D("men","حمالات","","حمالة رجالي ليكرا","tank","رمادي كحلي أسود",SM,pk(20),"95% قطن 5% ليكرا","n"),
- D("men","بوكسر","","بوكسر رجالي ساده قصير","boxer","نبيتي رمادي زيتي كحلي أسود",SM,pk(17),"95% قطن 5% ليكرا","t"),
- D("men","بوكسر","","بوكسر رجالي ساده طويل","short","رمادي زيتي كحلي أسود",SM,pk(18),"95% قطن 5% ليكرا"),
- D("men","شورت","","شورت رجالي داخلي ألوان","short","بيج زيتي بني رمادي كحلي أسود",SM,pk(17),"100% قطن"),
- D("women","سوفت برا","3067","سوفت برا رياضي","bra","أحمر بيج سماوي بنفسجي كحلي أسود",SW,pk(14),"95% قطن 5% ليكرا","n"),
- D("women","بدي","3077","بدي كات رياضي","tank","بني نبيتي بنفسجي كحلي أسود",SW,pk(17),"95% قطن 5% ليكرا","t"),
- D("women","دانتيل","3055","دانتيل حماله","cami","أحمر بيج نبيتي فيروزي كحلي أسود",SW,pk(16),"95% قطن 5% ليكرا"),
- D("women","كم","3063","ربع كم","tee","وردي بيج نبيتي بنفسجي كحلي أسود",SW,pk(19),"95% قطن 5% ليكرا","n"),
- D("women","سفلي","3081","بنتاكور ساده","legging","وردي نبيتي بنفسجي أسود كحلي",SW,pk(21),"95% قطن 5% ليكرا"),
- D("women","سفلي","","بانتي حريمي بريف (4 باك)","brief","وردي بيج نبيتي",SW,box("علبة 4 قطع",4,30),"100% قطن","t"),
- D("boys","أطقم","","طقم بوكسر أولادي","set","سماوي كحلي أخضر فيروزي أسود",SK,pk(20),"100% قطن","t"),
- D("boys","حمالات","","حمالة ولادي أبيض","tank","أبيض",SK,pk(12),"100% قطن"),
- D("boys","بوكسر","","بوكسر ولادي مطبوع (3 باك)","boxer","كحلي",SK,box("علبة 3 قطع",3,35),"95% قطن 5% ليكرا","n"),
- D("girls","أطقم","","طقم هوت شورت بناتي","setg","وردي أصفر أحمر موف أخضر سماوي",SK,pk(19),"100% قطن","t"),
- D("girls","أطقم","","طقم أندر بناتي","setb","وردي أصفر أحمر موف فيروزي",SK,pk(18),"100% قطن","n"),
- D("girls","أطقم","","طقم بناتي قطن","setg","أبيض",SK,pk(17),"100% قطن"),
- D("girls","سفلي","","هوت شورت بناتي (3 باك)","short","فيروزي",SK,box("علبة 3 قطع",3,30),"100% قطن")];
+ I(17,D("men","نص كم","","نص كم رجالي أبيض","tee","أبيض",SM,NP,"","t")),
+ I(19,D("men","حمالات","","حمالة سبور ألوان","tank","بيج أسود كحلي بني زيتي رمادي",SM,NP,"100% قطن")),
+ I(21,D("men","أطقم","","طقم بوكسر رجالي","set","كحلي أسود أخضر فيروزي رمادي زيتي نبيتي بيج",SM,NP,"","n")),
+ I(23,D("men","بوكسر","","بوكسر رجالي سادة قصير","boxer","كحلي أسود زيتي رمادي نبيتي",SM,NP,"","t")),
+ I(24,D("men","بوكسر","","بوكسر رجالي مشجر طويل","boxer","أسود كحلي سماوي زيتي نبيتي",SM,NP,"","n")),
+ I(25,D("men","بوكسر","","بوكسر رجالي مشجر قصير","boxer","أسود كحلي سماوي زيتي نبيتي",SM,NP,"")),
+ I(27,D("men","بوكسر","","بوكسر رجالي سادة طويل","boxer","زيتي أسود كحلي رمادي",SM,NP,"","t")),
+ I(28,D("men","بوكسر","","بوكسر رجالي مطبوع طويل","boxer","رمادي أسود كحلي زيتي",SM,NP,"")),
+ I(38,D("men","حمالات","","حمالة رجالي ليكرا","tank","أبيض أسود كحلي رمادي",SM,NP,"","t")),
+ I(39,D("men","نص كم","","نص كم رجالي ليكرا (O)","tee","كحلي أسود رمادي",SM,NP,"","n")),
+ I(73,D("men","شورت","","شورت رجالي داخلي ألوان","short","كحلي أسود رمادي بني زيتي بيج",SM,NP,"")),
+ I(162,D("men","شورت","","شورت رجالي داخلي أبيض","short","أبيض",SM,NP,"","t")),
+ I(157,D("men","حمالات","","حمالة سبور أبيض","tank","أبيض",SM,NP,"","t")),
+ D("men","شورت","","شورت زراير سادة","short","رمادي",SM,NP,""),
+ I("3073",D("women","سوفت برا","3073","سوفت برا رياضي","bra","سماوي#6fcef9 أسود#000000 كحلي#262a46 بيج#caae87 أحمر#ed1b24",SW,NP,"","")),
+ I("3067",D("women","سوفت برا","3067","سوفت برا رياضي","bra","بنفسجي#593fa3 أسود#000000 كحلي#262a47 سماوي#70cef8 بيج#cbae88 أحمر#ec1c25",SW,NP,"","")),
+ I("3071",D("women","سوفت برا","3071","سوفت برا","bra","بنفسجي#7d3ac5 أسود#010101 سماوي#6fcff9 بيج#caae87 أحمر#fe0000",SW,NP,"","")),
+ I("3072",D("women","سوفت برا","3072","سوفت برا رياضي","bra","كحلي#26295e أسود#000000 بيج#caae87 زهري#ecb9b8 أحمر#fb0202 فوشيا#fd03b2",SW,NP,"","")),
+ I("3074",D("women","سوفت برا","3074","سوفت برا","bra","بنفسجي#7c3ac5 أسود#000000 كحلي#262a46 سماوي#70cef8 بيج#caae87 أحمر#fe0000",SW,NP,"","")),
+ I("3076",D("women","سوفت برا","3076","سوفت برا","bra","فوشيا#fd03b2 أسود#000000 كحلي#26295e مشمشي#e9acac نعناعي#f7ecda أحمر#fb0202",SW,NP,"","t")),
+ I("3068",D("women","سفلي","3068","بنطلون ليجن حريمي","legging","أبيض#f7f7f7 أسود#000000 كحلي#26295f بنفسجي#470f7f عنابي#9e0b18 وردي#b5667c",SW,NP,"","t")),
+ I("3069",D("women","سفلي","3069","بنتاكور دانتيل","legging","أبيض#f7f7f7 أسود#010101 كحلي#26295e بنفسجي#450671 عنابي#680809 وردي#b5667c",SW,NP,"","")),
+ I("3065",D("women","سفلي","3065","شورت قطن","short","عنابي#7d0909 أسود#000000 كحلي#0a1e53 سماوي#38c1ea بيج#b89881 زهري#e89fb3 أحمر#f61415 أبيض#f7f7f7",SW,NP,"","")),
+ I("3077",D("women","بدي","3077","بدي كات رياضي","tank","بنفسجي#371b34 أسود#010101 كحلي#070743 عنابي#711b1a بيج#af937d",SW,NP,"","")),
+ I("3056",D("women","كم","3056","ربع كم دانتيل","tee","بيج#b6987c أسود#000000 كحلي#26295d نبيتي#642643 عنابي#a51f1e وردي#b5667d",SW,NP,"","")),
+ I("3057",D("women","بدي","3057","بدي سبور دانتيل كتف","tank","بنفسجي#5d235b أسود#000000 سماوي#1a9dc7 كحلي#26295e نبيتي#642643 عنابي#a5201d وردي#c8748e بيج#d7b48b أبيض#f7f7f7",SW,NP,"","")),
+ I("3058",D("women","دانتيل","3058","دانتيل عريض حمالة","cami","وردي#e792a2 أسود#010101 سماوي#1b9ec6 كحلي#26295e نبيتي#652643 أحمر#fe0000",SW,NP,"","")),
+ I("3063",D("women","كم","3063","ربع كم","tee","نبيتي#642643 أسود#000000 كحلي#26265c عنابي#770807 بيج#c0a569 وردي#c8748e",SW,NP,"","")),
+ I("3062",D("women","بدي","3062","بدي كات","tank","عنابي#7a0808 كحلي#062069 بنفسجي#2939b8 فيروزي#60c6d2 نبيتي#652643 بيج#cfa887 زهري#e399cd أحمر#fb0301",SW,NP,"","")),
+ I("3061",D("women","دانتيل","3061","دانتيل × استيك","cami","فوشيا#d74287 أسود#070101 بنفسجي#2030a1 بيج#bc8b6d وردي#c8748e أحمر#fb0301",SW,NP,"","")),
+ I("3060",D("women","دانتيل","3060","حمالة دانتيل","cami","كحلي#2a335d أسود#000000 بنفسجي#283ab8 نبيتي#642643 وردي#c67f7f بيج#c8a083 أحمر#fd0101 فوشيا#ff03b2",SW,NP,"","")),
+ I("3064",D("women","دانتيل","3064","كات دانتيل","tank","نبيتي#652643 أسود#010101 كحلي#26265b عنابي#6a0f0e وردي#ad6b6c بيج#c2a289",SW,NP,"","n")),
+ I("3066",D("women","كم","3066","نص كم","tee","أسود#010101 كحلي#06125f بنفسجي#581972 عنابي#730b0a وردي#c8748e بيج#cbab7c",SW,NP,"","")),
+ I("3054",D("women","بدي","3054","بدي قطن × دانتيل (V)","cami","كحلي#26295e أسود#000000 عنابي#9c2829 وردي#c8748e بيج#d0a281 أحمر#fb0201",SW,NP,"","")),
+ I("3055",D("women","دانتيل","3055","دانتيل حمالة","cami","أسود#000000 كحلي#0e2b6d فيروزي#3bbcb7 عنابي#a51f1e بيج#bdab85 أحمر#fd0101",SW,NP,"","")),
+ I("3080",D("women","بدي","3080","بدي كات بيزك","tank","عنابي#7f1716 أسود#010101 كحلي#092564 بنفسجي#380b60 بيج#c0a18d",SW,NP,"","")),
+ I("w22",D("women","علب","","بانتي حريمي بريف (4 باك)","brief","متنوع#d8c8cc",SW,box("علبة 4 قطع",4,0),"","")),
+ I("w23",D("women","علب","","هوت شورت حريمي (4 باك)","short","متنوع#d8c8cc",SW,box("علبة 4 قطع",4,0),"","")),
+ I("3081",D("women","سفلي","3081","بنتاكور سادة","legging","بنفسجي#511293 كحلي#032153 أسود#0d0d0d عنابي#731514 وردي#c78a89 أبيض#f7f7f7",SW,NP,"","")),
+ I("3079",D("women","حمالات","3079","حمالة قطن","cami","كحلي#041b4f أسود#0c0000 سماوي#1bb6eb بنفسجي#472aa1 وردي#d1568c أبيض#f7f7f7",SW,NP,"","n")),
+ I("3059",D("women","كم","3059","بدي كم","long","وردي#c28382 أسود#000000 كحلي#26295e عنابي#730a0a بيج#d6b788 أبيض#f7f7f7",SW,NP,"","")),
+ I("3053",D("women","دانتيل","3053","دانتيل كات","tank","نعناعي#b9f2cf أسود#010101 كحلي#26295d نبيتي#652643 عنابي#a51f1e بيج#bdab85 وردي#c9738e",SW,NP,"","")),
+ I("3078",D("women","بدي","3078","بدي حمالة (V)","cami","بنفسجي#790896 أسود#0e0101 كحلي#134a8b عنابي#711717 أحمر#fb3f3e",SW,NP,"","")),
+ I("3052",D("women","دانتيل","3052","دانتيل كات","tank","كحلي#26295e أسود#010101 فيروزي#38c6d0 عنابي#a51f1e أحمر#fe0000",SW,NP,"","")),
+ I("3051",D("women","بدي","3051","بدي سبور دانتيل","tank","أسود#010101 كحلي#27265c فيروزي#3bbcb7 وردي#b55f5e بيج#cdaf97 أحمر#fe0000",SW,NP,"","")),
+ I("3050",D("women","دانتيل","3050","دانتيل حمالة","cami","نبيتي#652643 أسود#010101 كحلي#26295e فيروزي#3bbcb7 أحمر#fe0000",SW,NP,"","")),
+ D("boys","أطقم","","طقم بوكسر أولادي مطبوع","set","أخضر#1bb079 كحلي#232963 فيروزي#3dd8d5 رمادي#667ca5 أحمر#e34640",SK,NP,"","n"),
+ D("boys","أطقم","","طقم بوكسر أولادي","set","أسود#0e0e0e سماوي#18acdd أخضر#219c22 كحلي#26295e زيتي#83a185 عنابي#a22630 رمادي#c9c9c9 برتقالي#e4790b أصفر#edce6c بيج#f4e2bd",SK,NP,"","n"),
+ D("boys","نص كم","","نص كم ولادي أبيض","tee","أبيض#f7f7f7",SK,NP,"","n"),
+ D("boys","حمالات","","حمالة ولادي أبيض","tank","أبيض#f7f7f7",SK,NP,"",""),
+ I("40",D("boys","بوكسر","","بوكسر ولادي مطبوع (3 باك)","boxer","متنوع#d8c8cc",SK,box("علبة 3 قطع",3,0),"95% قطن 5% ليكرا","n")),
+ D("boys","شورت","","شورت أولادي أبيض","short","أبيض#f7f7f7",SK,NP,"",""),
+ D("boys","أطقم","","طقم أولادي نص كم أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
+ D("boys","أطقم","","طقم أولادي حمالة أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
+ D("girls","أطقم","","طقم هوت شورت بناتي","setg","سماوي#7abbf3 نعناعي#b6f894 موف#ba79cf أحمر#f45d43 أصفر#f2ce77 زهري#f5bcdf",SK,NP,"","n"),
+ D("girls","أطقم","","طقم هوت شورت بناتي مطبوع","setg","نعناعي#b6e7ee موف#ba78cf أصفر#d3d449 مشمشي#ed9ea1 أحمر#ed1b25 زهري#f6bcf5",SK,NP,"","n"),
+ I("106",D("girls","شورت","","هوت شورت بناتي (3 باك)","short","متنوع#d8c8cc",SK,box("علبة 3 قطع",3,0),"95% قطن 5% ليكرا","")),
+ D("girls","أطقم","","طقم بناتي قطن","setg","أبيض#f7f7f7",SK,NP,"","n"),
+ D("girls","أطقم","","طقم أندر بناتي","setb","فيروزي#97e1e6 موف#d076e8 أحمر#db3837 نعناعي#e0f4be مشمشي#e4a1a1 فوشيا#ed4f9f وردي#ee6667 زهري#f0ace2 أصفر#fee069",SK,NP,"","n")];
 
 /* ================= الحالة ================= */
 const S={fb:null,fbErr:null,user:null,all:[],products:[],demo:true,set:{},cart:ls.get("ots_cart",[]),prev:"",adminTab:"orders",orders:[],oFilter:"all",unsubO:null,loaded:false};
-const saveCart=()=>{ls.set("ots_cart",S.cart);const n=S.cart.reduce((a,i)=>a+i.qty,0);$("#cartN").textContent=n||""};
+const saveCart=()=>{ls.set("ots_cart",S.cart);const n=S.cart.reduce((a,i)=>a+i.qty,0);$("#cartN").textContent=n||"";$("#cartT").textContent=money(S.cart.reduce((a,i)=>a+i.price*i.qty,0))};
 
 /* ================= Firebase ================= */
 async function initFB(){
@@ -362,38 +488,59 @@ const firstPack=p=>(p.packs||[]).find(k=>+k.p>0)||{l:"",p:0};
 /* ================= بطاقات ================= */
 function card(p){const {ref,fb}=pImg(p,0);const k=firstPack(p);
  return `<a class="pc" href="#p/${encodeURIComponent(p.id)}">
- <div class="im">${img(ref,fb,"",p.name)}${p.isNew?'<span class="tag n">جديد</span>':""}${p.top?'<span class="tag t">الأكثر طلباً</span>':""}</div>
- <div class="bd"><div class="sub">${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""}</div>
+ <div class="im">${img(ref,fb,"",p.name)}${p.isNew?'<span class="tag n">جديد</span>':""}${p.top?'<span class="tag t">Top</span>':""}</div>
+ <div class="bd"><div class="sub">${esc(catName(p.cat))}</div>
  <div class="nm">${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</div>
  ${(p.colors||[]).length>1?`<div class="dots">${p.colors.slice(0,8).map(c=>`<i style="background:${swb(c)}"></i>`).join("")}</div>`:""}
- <div class="pr">${money(k.p)} <small>/ ${esc(k.l)}</small></div></div></a>`}
+ <div class="pr">${+k.p>0?`${money(k.p)} <small>/ ${esc(k.l)}</small>`:"السعر لاحقاً"}</div></div></a>`}
 
 /* ================= الصفحة الرئيسية ================= */
+const AGENT="+218 91-5101605"; /* رقم الوكيل، ويتغير من الإعدادات */
 function footer(){const s=S.set;const L=[];
  if(s.whatsapp)L.push(`<a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>`);
  if(s.telegram)L.push(`<a href="${esc(s.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>`);
  if(s.instagram)L.push(`<a href="${esc(s.instagram)}" target="_blank" rel="noopener">📸 Instagram</a>`);
  if(s.tiktok)L.push(`<a href="${esc(s.tiktok)}" target="_blank" rel="noopener">🎵 TikTok</a>`);
  if(s.facebook)L.push(`<a href="${esc(s.facebook)}" target="_blank" rel="noopener">👍 Facebook</a>`);
- return `<footer><div class="wrap"><h3>عن OTS Cotton</h3><p>${esc(s.about||"الوكيل الرسمي لمنتجات OTS Cotton للملابس الداخلية القطنية في ليبيا.\nرجالي · حريمي · أولادي · بناتي — بالقطعة والجملة.")}</p>
- ${s.phone?`<p>📞 خدمة العملاء: <a href="tel:${esc(s.phone)}" dir="ltr">${esc(s.phone)}</a></p>`:""}
- ${s.returns?`<h3 style="font-size:16px">سياسة الاستبدال</h3><p>${esc(s.returns)}</p>`:""}
+ return `<footer><div class="wrap"><h3>عن الشركة</h3><p>${esc(s.about||"شركه الشهباء السوريه للملابس الجاهزه رائده في أعمال القطنيات سجل تجاري ١١٨٩٨١ علامات تجاريه مسجله (اوتس ots _ توب top _ بيرد bird)")}</p>
+ <p>خدمة العملاء:<a class="tel" href="tel:${esc(s.phone||AGENT)}">${esc(s.phone||AGENT)}</a></p>
  ${L.length?`<div class="links">${L.join("")}</div>`:""}
 </div></footer>`}
+/* ================= صفحة الترحيب (أول ما يفتح الموقع) =================
+   الروابط تؤخذ من لوحة الإدارة ← الإعدادات. إن كانت الخانة فارغة يُستعمل حساب الشركة أدناه. */
+const LINKS0={instagram:"https://www.instagram.com/ots.cotton/",facebook:"https://www.facebook.com/Otscotton",tiktok:"https://www.tiktok.com/@otscotton"};
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const ICO={bag:'<path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/>',
+ whatsapp:'<path d="M4 20l1.3-4A8.3 8.3 0 1 1 8.300 19z"/><path d="M9 8.500c0 4 2.500 6.500 6.500 6.500l.5-2-2.200-1-1 1c-1.300-.6-2.200-1.500-2.800-2.800l1-1-1-2.200z"/>',
+ telegram:'<path d="M21 4L3 11.200l5.500 2.100L19 6l-8 8.500 6.500 5z"/><path d="M8.500 13.300V19l2.500-4.500"/>',
+ instagram:'<rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>',
+ facebook:'<path d="M14 21v-8h3l.5-3.500H14V7.500C14 6.400 14.600 6 15.600 6h2V3h-2.800C12 3 10.500 4.600 10.500 7.200v2.300H7.500V13h3v8z"/>',
+ tiktok:'<path d="M13.500 3v12a3.500 3.500 0 1 1-3.500-3.500"/><path d="M13.500 3c.3 3 2.200 4.800 5 5"/>',
+ share:'<path d="M12 15V3M8 6.500L12 3l4 3.500"/><path d="M7 10H5v11h14V10h-2"/>'};
+/* أزرار التواصل في صفحة الترحيب مؤجلة: غيّر false إلى true لإظهارها */
+const SOCIAL=false;
+function renderWelcome(){const s=S.set;
+ const L=[["whatsapp","واتساب",s.whatsapp?"https://wa.me/"+s.whatsapp:""],["telegram","تيليجرام",s.telegram],["instagram","إنستغرام",s.instagram||LINKS0.instagram],["facebook","فيسبوك",s.facebook||LINKS0.facebook],["tiktok","تيك توك",s.tiktok||LINKS0.tiktok]].filter(x=>SOCIAL&&x[2]);
+ $("#app").innerHTML=`<div class="wel"><div class="in"><button class="shr" id="wshr" aria-label="مشاركة">${ic(ICO.share)}</button>
+ <div class="lg"><img src="icon-512.png" alt="OTS"></div><h1>OTS Cotton ليبيا</h1><p>ملابس داخلية قطنية · بالقطعة والجملة</p>
+ <a class="lk go" href="#home">${ic(ICO.bag)}<span>ادخل المتجر</span></a>
+ ${L.map(([k,n,u])=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${ic(ICO[k])}<span>${n}</span></a>`).join("")}</div></div>`;
+ $("#wshr").onclick=async()=>{const url=location.origin+location.pathname;
+  if(navigator.share){try{await navigator.share({title:"OTS Cotton ليبيا",url})}catch(e){}return}
+  try{await navigator.clipboard.writeText(url);toast("تم نسخ رابط المتجر")}catch(e){toast(url)}}}
+const PH={men:"cat-men.jpg",women:"cat-women.jpg"};
 function renderHome(){const P=S.products;
- const top=P.filter(p=>p.top).slice(0,12),nw=P.filter(p=>p.isNew).slice(0,12);
- const fee=+S.set.deliveryFee||0;
- $("#app").innerHTML=`<div class="wrap">
- <section class="hero"><div class="lg"><img src="icon-512.png" alt="OTS"></div><h1>OTS Cotton ليبيا</h1><p>ملابس داخلية قطنية · بالقطعة والجملة</p>
- <form class="search" id="hs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hq" placeholder="ابحث باسم الصنف أو رقم الموديل" enterkeyhint="search"></form></section>
- <div class="cats">${CATS.map(c=>`<a class="cat" href="#c/${c.k}" style="background:${c.bg}"><img src="${gsvg(c.shape,c.hex)}" alt=""><div class="t"><span>${c.en}</span><b>${c.n}</b><em>تسوق الآن ←</em></div></a>`).join("")}</div>
- <div class="trust"><div><i>💵</i><b>الدفع عند الاستلام</b><span>نقداً</span></div><div><i>🚚</i><b>توصيل</b><span>${fee?money(fee):"لكل المدن"}</span></div><div><i>📦</i><b>جملة</b><span>علب 3 · 6 · 12</span></div></div>
- ${top.length?`<div class="sec"><h2>الأكثر طلباً</h2><a href="#c/all">عرض الكل</a></div><div class="rail">${top.map(card).join("")}</div>`:""}
- ${nw.length?`<div class="sec"><h2>وصل حديثاً</h2><a href="#c/all">عرض الكل</a></div><div class="rail">${nw.map(card).join("")}</div>`:""}
- ${!top.length&&!nw.length?`<div class="sec"><h2>كل الأصناف</h2></div><div class="grid">${P.map(card).join("")}</div>`:""}
- </div>${footer()}`;
- $("#hs").onsubmit=e=>{e.preventDefault();S.q=$("#hq").value.trim();location.hash="#c/all"};
- hydrate()}
+ const top=P.filter(p=>p.top),best=(top.length?top:P).slice(0,14),fee=+S.set.deliveryFee||0;
+ $("#app").innerHTML=`<a class="banner" href="#c/all"><img src="hero.jpg" alt="OTS Cotton Wear"></a><div class="wrap">
+ <div class="cats">${CATS.map(c=>`<a class="cat" href="#c/${c.k}" style="background:${c.bg}"><img class="${PH[c.k]?"ph1":"dr"}" src="${PH[c.k]||gsvg(c.shape,c.hex).replace(/%3Crect.*?%2F%3E%3Cellipse.*?%2F%3E/,"")}" alt=""><div class="t"><b>${c.en}</b><span>${c.n}</span><em>تسوق الآن ←</em></div></a>`).join("")}</div>
+ <div class="boxes"><div>${ic('<path d="M3 6h11v10H3zM14 9h4l3 4v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')}<h3>الدفع والتسليم</h3><p>الدفع نقداً عند الاستلام${fee?"\nالتوصيل: "+money(fee):""}</p></div>
+ <div>${ic('<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v5h-5"/>')}<h3>الإرجاع والاسترداد</h3><p>${esc(S.set.returns||"لا يُسمح باستبدال أو استرجاع المنتجات التي تم شراؤها، لحماية المستهلك، إلا إذا وصلتك قطعة معيبة أو مختلفة عن طلبك، فتواصل معنا عند الاستلام.")}</p></div>
+ <div>${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}<h3>سياسة الخصوصية</h3><p>نستعمل اسمك ورقمك وعنوانك لتجهيز طلبك وتوصيله.</p></div></div>
+ <div class="ttl"><h2>${top.length?"الأكثر شراءً":"منتجاتنا"}</h2></div><div class="rail" id="best">${best.map(card).join("")}</div><div class="pg" id="pg" aria-hidden="true"></div>
+ <a class="more" href="#c/all">عرض كل الأصناف</a></div>${footer()}`;
+ const b=$("#best"),g=$("#pg"),pages=()=>Math.max(1,Math.round(b.scrollWidth/b.clientWidth));
+ const dot=()=>{const n=pages(),k=Math.min(n-1,Math.round(Math.abs(b.scrollLeft)/b.clientWidth));g.innerHTML=n>1?Array.from({length:n},(_,i)=>`<i class="${i===k?"on":""}"></i>`).join(""):""};
+ b.onscroll=dot;dot();hydrate()}
 
 /* ================= صفحة القسم ================= */
 let CV={sub:"",q:"",sort:"def"};
@@ -403,18 +550,23 @@ function renderCat(k){
  const base=k==="all"?S.products:S.products.filter(p=>p.cat===k);
  const subs=[...new Set(base.map(p=>p.sub).filter(Boolean))];
  const title=k==="all"?"كل الأصناف":catName(k);
- $("#app").innerHTML=`<div class="wrap"><div class="ph"><h1>${esc(title)}</h1><p id="cnt"></p></div>
+ $("#app").innerHTML=`<div class="hd1"><h1>${esc(title)}</h1></div><div class="crumb"><div class="wrap"><a href="#home">الصفحة الرئيسية</a> ‹ <span>${esc(title)}</span></div></div><div class="wrap">
  ${k==="all"?`<div class="chips">${CATS.map(c=>`<a class="chip" href="#c/${c.k}">${c.n}</a>`).join("")}</div>`:""}
  ${subs.length>1?`<div class="chips" id="subs"><button class="chip ${CV.sub?"":"on"}" data-s="">الكل</button>${subs.map(s=>`<button class="chip ${CV.sub===s?"on":""}" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
  <div class="tools"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="cq" value="${esc(CV.q)}" placeholder="بحث بالاسم أو الرقم"></label>
- <select id="cs"><option value="def">الترتيب</option><option value="lo">الأرخص</option><option value="hi">الأغلى</option><option value="new">الجديد</option></select></div>
+ </div><p class="cnt" id="cnt"></p>
+ <div class="srt"><label>رتب حسب: <select id="cs"><option value="def">افتراضي</option><option value="top">الأكثر طلباً</option><option value="new">الأحدث</option><option value="lo">الأقل سعراً</option><option value="hi">الأعلى سعراً</option></select></label>
+ <span class="vw"><button data-v="1" aria-label="صورة كبيرة">${ic('<rect x="4" y="4" width="16" height="16"/>')}</button><button data-v="2" aria-label="صورتان في الصف">${ic('<path d="M4 4h6v16H4zM14 4h6v16h-6z"/>')}</button></span></div>
  <div class="grid" id="cg"></div></div>${footer()}`;
  $("#cs").value=CV.sort;
+ const vw=v=>{ls.set("ots_view",v);$("#cg").classList.toggle("one",v===1);document.querySelectorAll(".vw button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.v===v))};
+ document.querySelectorAll(".vw button").forEach(b=>b.onclick=()=>vw(+b.dataset.v));vw(ls.get("ots_view",2));
  const draw=()=>{const q=CV.q.toLowerCase();let L=base.filter(p=>(!CV.sub||p.sub===CV.sub)&&(!q||(p.name+" "+(p.code||"")+" "+(p.sub||"")).toLowerCase().includes(q)));
   if(CV.sort==="lo")L=[...L].sort((a,b)=>firstPack(a).p-firstPack(b).p);
   if(CV.sort==="hi")L=[...L].sort((a,b)=>firstPack(b).p-firstPack(a).p);
   if(CV.sort==="new")L=[...L].sort((a,b)=>(b.isNew?1:0)-(a.isNew?1:0));
-  $("#cnt").textContent=L.length+" صنف";
+  if(CV.sort==="top")L=[...L].sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  $("#cnt").innerHTML=`عرض <b>${L.length}</b> من <b>${base.length}</b> المنتجات`;
   $("#cg").innerHTML=L.length?L.map(card).join(""):`<div class="empty" style="grid-column:1/-1">لا توجد أصناف مطابقة</div>`;hydrate($("#cg"))};
  draw();
  $("#cq").oninput=e=>{CV.q=e.target.value;draw()};
@@ -431,52 +583,54 @@ function openProduct(id){const p=S.products.find(x=>x.id===id)||S.all.find(x=>x.
  drawProduct()}
 function drawProduct(){const {p}=PS;const packs=(p.packs||[]).filter(k=>+k.p>0);const pk=p.packs[PS.pack]||packs[0]||{};
  const cols=p.colors||[];const pick=!!pk.pick&&cols.length>1;
- const gimgs=cols.length?cols.map((c,i)=>pImg(p,i)):[pImg(p,0)];
- const m=gimgs[PS.img]||gimgs[0];
- const shareTxt=encodeURIComponent(p.name+(p.code?" "+p.code:"")+" — OTS Cotton\n"+location.href.split("#")[0]+"#p/"+encodeURIComponent(p.id));
+ const all=cols.length?cols.map((c,i)=>({...pImg(p,i),i})):[{...pImg(p,0),i:0}];
+ /* إن وُجدت صور حقيقية فلا تظهر الرسومات بجانبها */
+ const real=all.filter(g=>g.ref),gal=real.length?real:all;
+ const m=gal.find(g=>g.i===PS.img)||gal[0];
+ const link=location.href.split("#")[0]+"#p/"+encodeURIComponent(p.id);
+ const wa=encodeURIComponent(p.name+(p.code?" "+p.code:"")+" — OTS Cotton\n"+link);
  const rel=S.products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,8);
+ document.body.classList.add("pdp");
  $("#layer").innerHTML=`<div class="ov" id="pov"><div class="sheet" role="dialog" aria-label="${esc(p.name)}">
- <button class="x" id="px" aria-label="إغلاق">✕</button>
- <div class="gal"><div class="main">${img(m.ref,m.fb,"",p.name)}</div>
- ${gimgs.length>1?`<div class="thumbs">${gimgs.map((g,i)=>`<button data-i="${i}">${img(g.ref,g.fb,PS.img===i?"on":"",cols[i]?.n||"")}</button>`).join("")}</div>`:""}</div>
- <div class="pd"><div class="code">${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""}${p.code?" · موديل "+esc(p.code):""}</div>
- <h2>${esc(p.name)}</h2>${p.fabric?`<span class="fab">🧵 ${esc(p.fabric)}</span>`:""}
- <div class="lbl">اختر الكمية</div>
- <div class="packs">${(p.packs||[]).map((k,i)=>+k.p>0?`<button class="pk ${i===PS.pack?"on":""}" data-k="${i}"><b>${esc(k.l)}</b><span>${money(k.p)}</span>${k.q>1?`<small>${money(k.p/k.q)} للقطعة</small>`:"<small>&nbsp;</small>"}</button>`:"").join("")}</div>
- ${cols.length?`<div class="lbl">${pick?"اختر اللون":"الألوان"} ${PS.color!=null&&pick?`<small>${esc(cols[PS.color].n)}</small>`:""}</div>
- <div class="sw">${cols.map((c,i)=>`<button data-c="${i}" class="${pick&&PS.color===i?"on":""}"><i style="background:${swb(c)}"></i>${esc(c.n)}</button>`).join("")}</div>
- ${!pick&&cols.length>1?`<div class="mix">🎨 ${esc(pk.l||"العلبة")}: الألوان مشكّلة تلقائياً من الألوان المتوفرة</div>`:""}`:""}
- ${(p.sizes||[]).length?`<div class="lbl">اختر المقاس ${S.set.sizeGuide?`<button class="guide" id="gd">دليل المقاسات</button>`:""}</div>
- <div class="sizes">${p.sizes.map(s=>`<button data-z="${esc(s)}" class="${PS.size===s?"on":""}">${esc(s)}</button>`).join("")}</div>
+ <div class="crumb"><div class="wrap"><a href="#home">الصفحة الرئيسية</a> ‹ <a href="#c/${esc(p.cat)}">${esc(catName(p.cat))}</a> ‹ <span>${esc(p.name)}</span></div></div>
+ <div class="wrap two"><div class="gal"><button class="main" id="zoom" aria-label="تكبير الصورة">${img(m.ref,m.fb,"",p.name)}<i>${ic('<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>')}</i></button>
+ ${gal.length>1?`<div class="thumbs">${gal.map(g=>`<button data-i="${g.i}" aria-label="${esc(cols[g.i]?.n||"")}">${img(g.ref,g.fb,m===g?"on":"",cols[g.i]?.n||"")}</button>`).join("")}</div>`:""}</div>
+ <div class="pd"><h2>${esc(p.name)}</h2>
+ <div class="prc">${packs.length?money(pk.p)+(pk.l?` <small>/ ${esc(pk.l)}</small>`:""):"السعر لاحقاً"}</div>
+ ${p.code?`<p class="fab">موديل ${esc(p.code)}</p>`:""}${p.fabric?`<p class="fab">${esc(p.fabric)}</p>`:""}
+ ${packs.length?`<div class="packs">${p.packs.map((k,i)=>+k.p>0?`<button class="pk ${i===PS.pack?"on":""}" data-k="${i}"><b>${esc(k.l)}</b><span>${money(k.p)}</span>${k.q>1?`<small>${money(k.p/k.q)} للقطعة</small>`:"<small>&nbsp;</small>"}</button>`:"").join("")}</div>`:""}
+ ${pick&&PS.color==null?`<p class="hint">اختر اللون أولاً من فضلك</p>`:""}
+ ${cols.length?`<div class="ln"><b>الألوان:</b><div class="sw">${cols.map((c,i)=>`<button data-c="${i}" class="${pick&&PS.color===i?"on":""}"><i style="background:${swb(c)}"></i>${esc(c.n)}</button>`).join("")}</div></div>
+ ${!pick&&cols.length>1?`<div class="mix">${esc(pk.l||"العلبة")}: الألوان مشكّلة تلقائياً من الألوان المتوفرة</div>`:""}`:""}
+ ${(p.sizes||[]).length?`<div class="ln"><label for="sz"><b>القياس:</b></label><select id="sz"><option value="">اختر المقاس</option>${p.sizes.map(z=>`<option ${PS.size===z?"selected":""}>${esc(z)}</option>`).join("")}</select>${S.set.sizeGuide?`<button class="guide" id="gd">دليل المقاسات</button>`:""}</div>
  ${PS.guide?`<div class="guidebox">${esc(S.set.sizeGuide)}</div>`:""}`:""}
- ${p.desc?`<div class="lbl">تفاصيل المنتج</div><div class="desc">${esc(p.desc)}</div>`:""}
- <a class="share" href="https://wa.me/?text=${shareTxt}" target="_blank" rel="noopener">↗ مشاركة عبر واتساب</a>
- ${rel.length?`<div class="lbl">ربما يعجبك أيضاً</div><div class="rail">${rel.map(card).join("")}</div>`:""}
- </div></div></div>
- <div class="bar"><div><div class="qty"><button id="qp" aria-label="زيادة">+</button><b id="qn">${PS.qty}</b><button id="qm" aria-label="إنقاص">−</button></div>
- <button class="btn" id="add">أضف للسلة · ${money((+pk.p||0)*PS.qty)}</button></div></div>`;
+ <div class="ln"><b>الكمية:</b><div class="qty"><button id="qp" aria-label="زيادة">+</button><b id="qn">${PS.qty}</b><button id="qm" aria-label="إنقاص">−</button></div></div>
+ <button class="addb" id="add" ${packs.length?"":"disabled"}>${packs.length?`أضف إلى السلة · ${money(pk.p*PS.qty)}`:"السعر لاحقاً"}</button>
+ <div class="mt"><p><b>الأقسام:</b> <a href="#c/${esc(p.cat)}">${esc(catName(p.cat))}</a></p>
+ <p><b>مشاركة:</b> <a class="so" href="https://wa.me/?text=${wa}" target="_blank" rel="noopener" aria-label="واتساب">${ic(ICO.whatsapp)}</a><a class="so" href="https://www.facebook.com/sharer.php?u=${encodeURIComponent(link)}" target="_blank" rel="noopener" aria-label="فيسبوك">${ic(ICO.facebook)}</a></p></div></div></div>
+ <div class="wrap">${p.desc?`<div class="dbox"><h3>تفاصيل المنتج</h3><p>${esc(p.desc)}</p></div>`:""}
+ ${rel.length?`<div class="ttl"><h2>ربما يعجبك أيضاً</h2></div><div class="rail">${rel.map(card).join("")}</div>`:""}</div>${footer()}</div></div>`;
  document.body.style.overflow="hidden";hydrate($("#layer"));
  const L=$("#layer");
- $("#px").onclick=closeProduct;
- $("#pov").onclick=e=>{if(e.target.id==="pov")closeProduct()};
+ $("#zoom").onclick=()=>{const z=document.createElement("button");z.className="zm";z.setAttribute("aria-label","إغلاق الصورة");z.innerHTML=`<img alt="" src="${$("#zoom img").src}"><span>✕</span>`;z.onclick=()=>z.remove();L.appendChild(z);z.focus()};
  L.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{PS.img=+b.dataset.i;redraw()});
  L.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{PS.pack=+b.dataset.k;redraw()});
- L.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;PS.img=i;if(pick)PS.color=i;redraw()});
- L.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{PS.size=b.dataset.z;redraw()});
+ L.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;if(gal.some(g=>g.i===i))PS.img=i;if(pick)PS.color=i;redraw()});
+ const sz=$("#sz");if(sz)sz.onchange=()=>{PS.size=sz.value||null};
  const gd=$("#gd");if(gd)gd.onclick=()=>{PS.guide=!PS.guide;redraw()};
  $("#qp").onclick=()=>{PS.qty++;redraw()};$("#qm").onclick=()=>{if(PS.qty>1){PS.qty--;redraw()}};
  $("#add").onclick=()=>{
-  if((p.sizes||[]).length&&!PS.size)return toast("اختر المقاس أولاً");
   if(pick&&PS.color==null)return toast("اختر اللون أولاً");
+  if((p.sizes||[]).length&&!PS.size)return toast("اختر المقاس أولاً");
   const c=pick?cols[PS.color]:null;
   const key=[p.id,PS.pack,PS.size||"",c?c.n:""].join("|");
   const ex=S.cart.find(i=>i.key===key);
   if(ex)ex.qty+=PS.qty;else S.cart.push({key,pid:p.id,name:p.name,code:p.code||"",pack:pk.l,pq:+pk.q||1,price:+pk.p,size:PS.size||"",color:c?c.n:(cols.length>1?"مشكّل":(cols[0]?.n||"")),ci:c?PS.color:0,qty:PS.qty,demo:!!p.demo});
-  saveCart();toast("✓ أُضيف للسلة");closeProduct()};
+  saveCart();toast("✓ أُضيف للسلة");PS.qty=1;redraw()};
 }
 function redraw(){const sc=$(".sheet")?.scrollTop||0;drawProduct();const s=$(".sheet");if(s)s.scrollTop=sc;$("#pov").style.animation="none";s.style.animation="none"}
 function closeProduct(){if(location.hash.startsWith("#p/"))location.hash=S.prev||"";else closeLayer()}
-function closeLayer(){$("#layer").innerHTML="";document.body.style.overflow="";PS=null}
+function closeLayer(){document.body.classList.remove("pdp");$("#layer").innerHTML="";document.body.style.overflow="";PS=null}
 
 /* ================= السلة وإتمام الطلب ================= */
 const subtotal=()=>S.cart.reduce((a,i)=>a+i.price*i.qty,0);
@@ -533,7 +687,7 @@ async function submitOrder(e){e.preventDefault();const fd=Object.fromEntries(new
  $("#layer").querySelector(".drawer").innerHTML=`<div class="ok"><div class="big">✅</div><h3>تم استلام طلبك</h3><p>رقم الطلب: <b>${no}</b><br>سنتواصل معك على ${esc(fd.phone)} لتأكيد الطلب والتوصيل.<br>الدفع نقداً عند الاستلام.</p>
  ${wa?`<a class="btn gr" style="margin-bottom:10px" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(orderText(o))}">${saved?"أرسل الطلب على واتساب أيضاً":"أرسل الطلب على واتساب"}</a>`:""}
  <button class="btn lt" id="done" style="width:100%">متابعة التسوق</button></div>`;
- $("#done").onclick=()=>{closeLayer();location.hash=""}}
+ $("#done").onclick=()=>{closeLayer();location.hash="#home"}}
 
 function renderAdmin(){location.href="admin.html"}
 /* ================= التنقل ================= */
@@ -543,12 +697,16 @@ function route(force){const h=decodeURIComponent(location.hash.slice(1));
  if(!force&&S.rendered===location.hash&&$("#app").innerHTML)return;
  if(!(ADMIN&&(h===""||h==="admin"))&&S.unsubO){S.unsubO();S.unsubO=null}
  S.prev=S.rendered=location.hash;
- if(ADMIN&&(h===""||h==="admin"))renderAdmin();else if(h.startsWith("c/"))renderCat(h.slice(2));else renderHome();
+ document.body.classList.toggle("wl",h==="");
+ if(ADMIN&&(h===""||h==="admin"))renderAdmin();else if(h.startsWith("c/"))renderCat(h.slice(2));else if(h==="")renderWelcome();else renderHome();
  window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());
-$("#homeBtn").onclick=()=>{location.hash=""};
+$("#homeBtn").onclick=()=>{location.hash="#home"};
 $("#searchBtn").onclick=()=>{S.q="";location.hash="#c/all";setTimeout(()=>$("#cq")?.focus(),80)};
-$("#cartBtn").onclick=()=>openCart();
+$("#menuBtn").onclick=()=>{const d=document.createElement("div");d.className="menu";
+ d.innerHTML=`<nav><button aria-label="إغلاق">✕</button><a href="#home">الرئيسية</a>${CATS.map(c=>`<a href="#c/${c.k}">${c.n}</a>`).join("")}<a href="#c/all">كل الأصناف</a></nav>`;
+ d.onclick=e=>{if(e.target===d||e.target.closest("a,button"))d.remove()};document.body.appendChild(d);d.querySelector("button").focus()};
+$("#cartBtn").onclick=()=>{if(location.hash.startsWith("#p/")){closeProduct();setTimeout(openCart,80,"cart")}else openCart()};
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#layer").innerHTML)closeProduct()});
 
 /* ================= نصيحة الحفظ على الشاشة ================= */
@@ -566,7 +724,7 @@ function tip(){if(ls.get("ots_tip",0)||matchMedia("(display-mode: standalone)").
 saveCart();applyProducts([]);route(true);
 (async()=>{try{await initFB()}catch(e){console.warn("Firebase:",e);S.fbErr=e}
  await loadData();S.loaded=true;
- const h=location.hash;if(h.startsWith("#p/")){renderHome();S.prev=S.rendered="";openProduct(decodeURIComponent(h.slice(3)))}else route(true);
+ const h=location.hash;if(h.startsWith("#p/")){renderHome();S.prev=S.rendered="#home";openProduct(decodeURIComponent(h.slice(3)))}else route(true);
  setTimeout(tip,4000)})();
 </script>
 </body>
