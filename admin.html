@@ -636,20 +636,25 @@ function drawOrders(){const ab=$("#ab");if(!ab)return;
  ab.querySelectorAll("select[data-s]").forEach(s=>s.onchange=async()=>{try{await S.fb.f.updateDoc(S.fb.f.doc(S.fb.db,"orders",s.dataset.s),{status:s.value});toast("تم تحديث الحالة")}catch(e){toast("تعذّر: "+e.code)}});
  ab.querySelectorAll("[data-d]").forEach(b=>b.onclick=async()=>{if(!confirm("حذف هذا الطلب نهائياً؟"))return;try{await S.fb.f.deleteDoc(S.fb.f.doc(S.fb.db,"orders",b.dataset.d))}catch(e){toast("تعذّر: "+e.code)}})}
 
+/* أصناف الموقع المصري التي لها صور ولم تُضف بعد */
+const nm=x=>String(x||"").replace(/[ةه]/g,"ه").replace(/[أإآ]/g,"ا").replace(/شورت/g,"شرت").replace(/[^\u0621-\u064A0-9]/g,"");
+const SAME={"شورت رجالي داخلي أبيض":"شرت ابيض"};
+function siteNew(){const src=new Set(S.all.map(p=>p.src).filter(Boolean)),own=new Set(S.all.filter(p=>!p.src).map(p=>nm(p.name)));
+ return DEMO.filter(p=>p.colors[0].img&&!src.has(p.id)&&!own.has(nm(p.name))&&!own.has(nm(SAME[p.name])))}
 function drawAdminProducts(){const ab=$("#ab");const L=S.all;const hasDemoDb=L.some(p=>p.demo);
  ab.innerHTML=`${S.demo?`<div class="note">🔸 لا توجد أصناف حقيقية بعد، لذلك يعرض المتجر <b>${DEMO.length} صنفاً تجريبياً</b> بصور توضيحية وأسعار تجريبية.<br>عند إضافة أول صنف حقيقي تختفي التجريبية تلقائياً.</div>`:""}
  <div class="row2" style="margin-bottom:12px"><button class="btn" id="np" style="flex:1">+ صنف جديد</button>
- ${S.demo?`<button class="btn lt" id="imp" style="flex:1">نسخ التجريبية للتعديل عليها</button>`:""}
+ ${siteNew().length?`<button class="btn lt" id="imp" style="flex:1">إضافة أصناف الموقع (${siteNew().length})</button>`:""}
  ${hasDemoDb?`<button class="btn lt" id="deld" style="flex:1;color:#b00">حذف كل الأصناف التجريبية</button>`:""}</div>
- <div class="box">${L.length?L.map(p=>{const g=pImg(p,0);const k=firstPack(p);return `<div class="pr-row ${p.active===false?"off":""}">${img(g.ref,g.fb)}<div class="in"><b>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</b><span>${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""} · ${money(k.p)} / ${esc(k.l)}${p.demo?" · تجريبي":""}${p.active===false?" · مخفي":""}</span></div>
+ <div class="box">${L.length?L.map(p=>{const g=pImg(p,0);const k=firstPack(p);return `<div class="pr-row ${p.active===false?"off":""}">${img(g.ref,g.fb)}<div class="in"><b>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</b><span>${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""} · ${+k.p>0?money(k.p)+" / "+esc(k.l):"السعر لاحقاً"}${p.demo?" · تجريبي":""}${p.active===false?" · مخفي":""}</span></div>
   <button data-e="${p.id}">تعديل</button><button data-x="${p.id}" style="color:#b00">حذف</button></div>`}).join(""):`<div class="empty">لم تُضف أصناف بعد</div>`}</div>`;
  hydrate(ab);
  $("#np").onclick=()=>editProduct(null);
  ab.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editProduct(S.all.find(p=>p.id===b.dataset.e)));
  ab.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const p=S.all.find(x=>x.id===b.dataset.x);if(!confirm("حذف الصنف «"+p.name+"» نهائياً؟"))return;
   try{await S.fb.f.deleteDoc(S.fb.f.doc(S.fb.db,"products",p.id));await loadData();drawAdminProducts();toast("تم الحذف")}catch(e){toast("تعذّر: "+e.code)}});
- const imp=$("#imp");if(imp)imp.onclick=async()=>{if(!confirm("سيتم نسخ "+DEMO.length+" صنفاً تجريبياً إلى قاعدة البيانات لتعدّل عليها (الصور والأسعار). متابعة؟"))return;imp.disabled=true;
-  try{const {f,db}=S.fb;const b=f.writeBatch(db);DEMO.forEach(({id,...p})=>b.set(f.doc(f.collection(db,"products")),{...p,active:true,demo:true}));await b.commit();await loadData();drawAdminProducts();toast("تم النسخ")}catch(e){imp.disabled=false;toast("تعذّر: "+e.code)}};
+ const imp=$("#imp");if(imp)imp.onclick=async()=>{const N=siteNew();if(!confirm("سيتم إضافة "+N.length+" صنفاً بصورها من موقع الشركة بجانب أصنافك، بدون أسعار. أصنافك لا تتغير. متابعة؟"))return;imp.disabled=true;
+  try{const {f,db}=S.fb;const b=f.writeBatch(db);N.forEach(({id,demo,...p})=>b.set(f.doc(f.collection(db,"products")),{...p,src:id,desc:"",order:1000+p.order,active:!/مشجر/.test(p.name)}));await b.commit();await loadData();drawAdminProducts();toast("تمت إضافة "+N.length+" صنفاً")}catch(e){imp.disabled=false;toast("تعذّر: "+(e.code||e.message))}};
  const dd=$("#deld");if(dd)dd.onclick=async()=>{const D=S.all.filter(p=>p.demo);if(!confirm("حذف "+D.length+" صنفاً تجريبياً نهائياً؟"))return;dd.disabled=true;
   try{const {f,db}=S.fb;const b=f.writeBatch(db);D.forEach(p=>b.delete(f.doc(db,"products",p.id)));await b.commit();await loadData();drawAdminProducts();toast("تم حذف التجريبية")}catch(e){dd.disabled=false;toast("تعذّر: "+e.code)}}}
 
@@ -729,7 +734,7 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
  F.onsubmit=async ev=>{ev.preventDefault();sync();
   if(!e.name)return toast("اكتب اسم الصنف");
   e.packs=e.packs.filter(k=>k.l||k.p);e.packs.forEach(k=>{k.p=num(k.p);k.q=+k.q||1;k.pick=!!k.pick});
-  if(!e.packs.some(k=>k.p>0))return toast("اكتب سعراً واحداً على الأقل");
+  if(!e.src&&!e.packs.some(k=>k.p>0))return toast("اكتب سعراً واحداً على الأقل");
   e.colors=e.colors.filter(c=>c.n||c.img);
   const b=$("#es");b.disabled=true;b.textContent="جارٍ الحفظ…";
   const {f,db}=S.fb;const {id,...data}=e;delete data.demo;(data.colors||[]).forEach(c=>delete c.sw);data.updatedAt=Date.now();if(data.order==null)delete data.order;
