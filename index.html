@@ -352,6 +352,13 @@ body.fm .tip{display:none}
 .ldg{display:grid;place-items:center;min-height:60vh;text-align:center;color:#666;font-weight:700;gap:14px;align-content:center;padding:20px}
 .ldg i{width:38px;height:38px;border-radius:50%;border:3px solid #eadfe0;border-top-color:#B41F25;animation:ldg 1s linear infinite}@keyframes ldg{to{transform:rotate(1turn)}}
 @media(min-width:800px){.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}}
+/* زر السلة في البطاقة */
+.qa{order:9;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:8px;border:1.5px solid #c4261d;color:#c4261d;background:#fff;font-family:var(--f);font-weight:700;font-size:14.5px;white-space:nowrap}.qa svg{width:19px;height:19px;flex:none}.qa:active{background:#c4261d;color:#fff}
+@media(max-width:340px){.qa{font-size:13px;gap:5px}}
+.qk{position:relative;padding-bottom:0}.qk .qx{position:absolute;top:10px;left:10px;z-index:2}
+.qh{display:flex;gap:14px;align-items:flex-start;padding-left:44px}.qh>img{width:96px;height:116px;object-fit:cover;background:#f4f4f4;flex:none}.qh h3{margin:0 0 4px;font-size:18px;line-height:1.45}.qh h3 small{color:#555;font-weight:600}.qh .prc{color:#c4261d;font-weight:700;font-size:19px;margin:0}.qh .prc small{color:#555;font-size:13px}.qh a{display:inline-block;padding:8px 0;color:#333;font-size:14px;text-decoration:underline}.qh .forw{margin:0 0 4px}
+.qk .packs{display:grid}.ql{margin-top:16px}.ql>b{display:block;margin-bottom:8px;font-size:15px}.qr{display:flex;align-items:center;justify-content:space-between}.qr>b{margin:0}.qk .sizes{display:flex;flex-wrap:wrap;gap:8px}
+.qf{position:sticky;bottom:0;background:#fff;margin:16px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eee}.qf .btn{width:100%}
 </style>
 </head>
 <body>
@@ -669,13 +676,14 @@ function pImg(p,ci){const c=(p.colors||[])[ci??0]||{};const fb=gsvg(p.shape||"te
 const firstPack=p=>(p.packs||[]).find(k=>+k.p>0)||{l:"",p:0};
 
 /* ================= بطاقات ================= */
+const CARTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.2L20 8H6"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
 function card(p){const {ref,fb}=pImg(p,0);const k=firstPack(p);
  return `<a class="pc" href="#p/${encodeURIComponent(p.id)}">
  <div class="im">${img(ref,fb,"",p.name)}${p.isNew?'<span class="tag n">جديد</span>':""}${p.top?'<span class="tag t">Top</span>':""}</div>
  <div class="bd"><div class="sub">${esc(catName(p.cat))}</div>
  <div class="nm">${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</div>
  ${(p.colors||[]).length>1?`<div class="dots">${p.colors.slice(0,8).map(c=>`<i style="background:${swb(c)}"></i>`).join("")}</div>`:""}
- <div class="pr">${+k.p>0?`${money(k.p)} <small>/ ${esc(k.l)}</small>`:"السعر لاحقاً"}</div></div></a>`}
+ <div class="pr">${+k.p>0?`${money(k.p)} <small>/ ${esc(k.l)}</small>`:"السعر لاحقاً"}</div>${+k.p>0?`<button type="button" class="qa" data-add="${esc(p.id)}">${CARTI}أضف إلى السلة</button>`:""}</div></a>`}
 
 /* ================= الصفحة الرئيسية ================= */
 const AGENT="+218 91-5101605";const AGENT2="+218 92-3320009"; /* رقم الوكيل، ويتغير من الإعدادات */
@@ -762,9 +770,38 @@ function renderCat(k){
 let PS=null;
 function openProduct(id){const p=S.products.find(x=>x.id===id)||S.all.find(x=>x.id===id);
  if(!p){if(S.loaded){location.hash=S.prev||""}return}
- const pi=Math.max(0,(p.packs||[]).findIndex(k=>+k.p>0));
- PS={p,pack:pi,color:null,size:(p.sizes||[]).length===1?p.sizes[0]:null,qty:1,img:0,guide:false,who:S.prev==="#family"&&FM.step===2?famP().find(x=>x.id===FM.cur&&x.k===p.cat)||null:null};
- drawProduct()}
+ setPS(p);drawProduct()}
+function setPS(p){const pi=Math.max(0,(p.packs||[]).findIndex(k=>+k.p>0));
+ PS={p,pack:pi,color:null,size:(p.sizes||[]).length===1?p.sizes[0]:null,qty:1,img:0,guide:false,who:S.prev==="#family"&&FM.step===2?famP().find(x=>x.id===FM.cur&&x.k===p.cat)||null:null}}
+/* إضافة سريعة من بطاقة الصنف */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-add]");if(!b)return;e.preventDefault();e.stopPropagation();
+ const p=S.products.find(x=>x.id===b.dataset.add);if(!p)return;if(location.hash.startsWith("#p/")){location.hash="#p/"+encodeURIComponent(p.id);return}setPS(p);drawQuick()},true);
+function drawQuick(){const {p}=PS,pk=p.packs[PS.pack]||{},cols=p.colors||[],pick=!!pk.pick&&cols.length>1,Z=p.sizes||[];
+ const all=cols.length?cols.map((c,i)=>({...pImg(p,i),i})):[{...pImg(p,0),i:0}],real=all.filter(g=>g.ref),gal=real.length?real:all,m=gal.find(g=>g.i===PS.img)||gal[0];
+ const sc=$(".qk")?.scrollTop||0,was=!!$(".qk");
+ $("#layer").innerHTML=`<div class="ov" id="cov"><div class="drawer qk" role="dialog" aria-label="${esc(p.name)}"><button id="cx" class="ib qx" aria-label="إغلاق">✕</button>
+ <div class="qh">${img(m.ref,m.fb,"",p.name)}<div>${PS.who?`<p class="forw">تختار الآن <b>لل${PS.who.l}</b></p>`:""}<h3>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</h3><div class="prc">${money(pk.p)} <small>/ ${esc(pk.l)}</small></div><a href="#p/${encodeURIComponent(p.id)}" id="qmo">كل الصور والتفاصيل</a></div></div>
+ <div class="packs">${p.packs.map((k,i)=>+k.p>0?`<button class="pk ${i===PS.pack?"on":""}" data-k="${i}"><b>${esc(k.l)}</b><span>${money(k.p)}</span></button>`:"").join("")}</div>
+ ${cols.length>1?(pick?`<div class="ql"><b>اللون${PS.color!=null?": "+esc(cols[PS.color].n):""}</b><div class="sw">${WH?`<button id="mx" class="${PS.color==null?"on":""}"><i style="background:conic-gradient(#c4261d 0 25%,#1f2a5a 0 50%,#141414 0 75%,#c9ad85 0)"></i>مشكّل</button>`:""}${cols.map((c,i)=>`<button data-c="${i}" class="${PS.color===i?"on":""}"><i style="background:${swb(c)}"></i>${esc(c.n)}</button>`).join("")}</div></div>`:`<div class="mix">${esc(pk.l||"العلبة")}: الألوان مشكّلة تلقائياً من الألوان المتوفرة</div>`):""}
+ ${Z.length?`<div class="ql"><b>المقاس</b><div class="sizes">${Z.map((z,i)=>`<button data-z="${i}" class="${PS.size===z?"on":""}">${esc(z)}</button>`).join("")}</div></div>`:""}
+ <div class="ql qr"><b>الكمية</b><div class="qty"><button id="qp" aria-label="زيادة">+</button><b id="qn">${PS.qty}</b><button id="qm" aria-label="إنقاص">−</button></div></div>
+ <div class="qf"><button class="btn" id="add">${PS.who?"أضف لل"+PS.who.l:"أضف إلى السلة"} · ${money(pk.p*PS.qty)}</button></div></div></div>`;
+ document.body.style.overflow="hidden";const L=$("#layer"),D=$(".qk");hydrate(L);if(was){D.style.animation="none";$("#cov").style.animation="none";D.scrollTop=sc}
+ $("#cov").onclick=e=>{if(e.target.id==="cov")closeLayer()};$("#cx").onclick=closeLayer;
+ L.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{PS.pack=+b.dataset.k;drawQuick()});
+ L.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const i=+b.dataset.c;PS.color=i;if(gal.some(g=>g.i===i))PS.img=i;drawQuick()});
+ L.querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{PS.size=Z[+b.dataset.z];drawQuick()});
+ const mx=$("#mx");if(mx)mx.onclick=()=>{PS.color=null;drawQuick()};
+ $("#qp").onclick=()=>{PS.qty++;drawQuick()};$("#qm").onclick=()=>{if(PS.qty>1){PS.qty--;drawQuick()}};
+ $("#add").onclick=()=>{const w=PS.who;if(!addPS())return;closeLayer();if(w){toast("✓ أُضيف لل"+w.l);if(location.hash==="#family")route(true);else location.hash="#family";return}toast("✓ أُضيف للسلة");openCart()}}
+function addPS(){const {p}=PS,pk=p.packs[PS.pack]||{},cols=p.colors||[],pick=!!pk.pick&&cols.length>1;
+  if(pick&&PS.color==null&&!WH)return toast("اختر اللون أولاً"),false;
+  if((p.sizes||[]).length&&!PS.size)return toast("اختر المقاس أولاً"),false;
+  const c=pick?cols[PS.color]:null;
+  const key=[p.id,PS.pack,PS.size||"",c?c.n:"",...(PS.who?[PS.who.id]:[])].join("|");
+  const ex=S.cart.find(i=>i.key===key);
+  if(ex)ex.qty+=PS.qty;else S.cart.push({key,pid:p.id,name:p.name,code:p.code||"",pack:pk.l,pq:+pk.q||1,price:+pk.p,size:PS.size||"",color:c?c.n:(cols.length>1?"مشكّل":(cols[0]?.n||"")),ci:c?PS.color:0,qty:PS.qty,demo:!!p.demo,...(PS.who?{who:PS.who.id,wn:PS.who.l}:{})});
+  saveCart();return true}
 function drawProduct(){const {p}=PS;const packs=(p.packs||[]).filter(k=>+k.p>0);const pk=p.packs[PS.pack]||packs[0]||{};
  const cols=p.colors||[];const pick=!!pk.pick&&cols.length>1;
  const all=cols.length?cols.map((c,i)=>({...pImg(p,i),i})):[{...pImg(p,0),i:0}];
@@ -805,13 +842,8 @@ function drawProduct(){const {p}=PS;const packs=(p.packs||[]).filter(k=>+k.p>0);
  const gd=$("#gd");if(gd)gd.onclick=()=>{PS.guide=!PS.guide;redraw()};
  $("#qp").onclick=()=>{PS.qty++;redraw()};$("#qm").onclick=()=>{if(PS.qty>1){PS.qty--;redraw()}};
  $("#add").onclick=()=>{
-  if(pick&&PS.color==null&&!WH)return toast("اختر اللون أولاً");
-  if((p.sizes||[]).length&&!PS.size)return toast("اختر المقاس أولاً");
-  const c=pick?cols[PS.color]:null;
-  const key=[p.id,PS.pack,PS.size||"",c?c.n:"",...(PS.who?[PS.who.id]:[])].join("|");
-  const ex=S.cart.find(i=>i.key===key);
-  if(ex)ex.qty+=PS.qty;else S.cart.push({key,pid:p.id,name:p.name,code:p.code||"",pack:pk.l,pq:+pk.q||1,price:+pk.p,size:PS.size||"",color:c?c.n:(cols.length>1?"مشكّل":(cols[0]?.n||"")),ci:c?PS.color:0,qty:PS.qty,demo:!!p.demo,...(PS.who?{who:PS.who.id,wn:PS.who.l}:{})});
-  saveCart();if(PS.who){toast("✓ أُضيف لل"+PS.who.l);location.hash="#family";return}toast("✓ أُضيف للسلة");PS.qty=1;redraw()};
+  const w=PS.who;if(!addPS())return;if(w){toast("✓ أُضيف لل"+w.l);location.hash="#family";return}
+  toast("✓ أُضيف للسلة");location.hash=S.prev||"#home";setTimeout(openCart,80,"cart")};
 }
 function redraw(){const sc=$(".sheet")?.scrollTop||0;drawProduct();const s=$(".sheet");if(s)s.scrollTop=sc;$("#pov").style.animation="none";s.style.animation="none"}
 function closeProduct(){if(location.hash.startsWith("#p/"))location.hash=S.prev||"";else closeLayer()}
@@ -831,7 +863,7 @@ function openCart(view="cart"){
   <button class="rm" data-r="${n}">حذف</button></div></div>`).join("")+
   `<div class="sum"><div><span>المجموع</span><b>${money(st0)}</b></div>${F.disc?`<div class="dc"><span>خصم العائلة ${F.pct}%</span><b>${money(F.disc)} −</b></div>`:""}<div><span>التوصيل</span><b>${fee?money(fee):"يحدد عند التأكيد"}</b></div><div class="tt"><span>الإجمالي</span><span>${money(st+fee)}</span></div></div>
   ${S.set.deliveryNote?`<p style="color:var(--mute);font-size:13px;margin:-4px 0 12px">${esc(S.set.deliveryNote)}</p>`:""}
-  <button class="btn" id="go" style="width:100%">إتمام الطلب ←</button>`
+  <button class="btn" id="go" style="width:100%">إتمام الطلب ←</button><button class="btn lt" id="cx3" style="width:100%;margin-top:10px">متابعة التسوق</button>`
   :`<div class="empty">🛒<br>السلة فارغة<br><br><button class="btn lt" id="cx2" style="width:100%">تصفح الأصناف</button></div>`)}
  if(view==="form"){const d=ls.get("ots_cust",{});
   h=`<h2>بيانات التوصيل <button id="cx" class="ib" aria-label="إغلاق">✕</button></h2>
@@ -846,7 +878,7 @@ function openCart(view="cart"){
  document.body.style.overflow="hidden";hydrate($("#layer"));
  const L=$("#layer");
  $("#cov").onclick=e=>{if(e.target.id==="cov")closeLayer()};
- const cx=$("#cx");if(cx)cx.onclick=closeLayer;const c2=$("#cx2");if(c2)c2.onclick=()=>{closeLayer();location.hash="#c/all"};
+ const cx=$("#cx");if(cx)cx.onclick=closeLayer;const c3=$("#cx3");if(c3)c3.onclick=closeLayer;const c2=$("#cx2");if(c2)c2.onclick=()=>{closeLayer();location.hash="#c/all"};
  L.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{S.cart[+b.dataset.p].qty++;saveCart();openCart()});
  L.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const i=S.cart[+b.dataset.m];if(i.qty>1)i.qty--;saveCart();openCart()});
  L.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{S.cart.splice(+b.dataset.r,1);saveCart();openCart()});
