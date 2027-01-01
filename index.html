@@ -365,6 +365,7 @@ body.fm .tip{display:none}
 .qh{display:flex;gap:14px;align-items:flex-start;padding-left:44px}.qh>img{width:96px;height:116px;object-fit:cover;background:#f4f4f4;flex:none}.qh h3{margin:0 0 4px;font-size:18px;line-height:1.45}.qh h3 small{color:#555;font-weight:600}.qh .prc{color:#c4261d;font-weight:700;font-size:19px;margin:0}.qh .prc small{color:#555;font-size:13px}.qh a{display:inline-block;padding:8px 0;color:#333;font-size:14px;text-decoration:underline}.qh .forw{margin:0 0 4px}
 .qk .packs{display:grid}.ql{margin-top:16px}.ql>b{display:block;margin-bottom:8px;font-size:15px}.qr{display:flex;align-items:center;justify-content:space-between}.qr>b{margin:0}.qk .sizes{display:flex;flex-wrap:wrap;gap:8px}
 .qf{position:sticky;bottom:0;background:#fff;margin:16px -16px 0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #eee}.qf .btn{width:100%}
+#bka{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;display:flex;align-items:center;min-height:50px;padding:0 20px;border-radius:25px;background:#222;color:#fff;font:700 15.5px var(--f);text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.28)}body.fm #bka{bottom:calc(150px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -993,6 +994,8 @@ function tip(){if(ls.get("ots_tip",0)||matchMedia("(display-mode: standalone)").
  $("#tx").onclick=()=>{ls.set("ots_tip",1);d.remove()};
  const ti=$("#ti");if(ti)ti.onclick=async()=>{bip.prompt();await bip.userChoice;ls.set("ots_tip",1);d.remove()}}
 
+/* زر الرجوع للإدارة: يظهر فقط لمن جاء من صفحة الإدارة في نفس الصفحة، ولا يراه الزبون */
+const bka=()=>{let a=0;try{a=sessionStorage.getItem("ots_adm")}catch(e){}if(!a||$("#bka"))return;const x=document.createElement("a");x.id="bka";x.href="admin.html";x.textContent="→ رجوع للإدارة";document.body.appendChild(x)};bka();
 /* ================= البدء ================= */
 saveCart();applyProducts([]);$("#demoBar").classList.add("hidden");route(true);
 (async()=>{try{await initFB()}catch(e){console.warn("Firebase:",e);S.fbErr=e}

@@ -266,6 +266,7 @@ h1,h2,h3,.brand,.cat .t b,.chip,.pc .nm,.pc .pr,.sec h2,.pd h2,.lbl,.pk b,.pk sp
 .cig .cat .t{position:relative;margin-right:10px;padding:0;width:40%;text-align:right;color:#333;font-weight:800;font-size:16px}
 .cig .ac{display:flex;flex-direction:column;gap:6px;margin-top:8px}.cig .ac .mini{width:100%;height:44px;font-size:14px;color:var(--ink,#222);display:grid;place-items:center;cursor:pointer;margin:0}
 .cig .ac .up1{background:var(--red);border-color:var(--red);color:#fff}
+.ib[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -273,8 +274,8 @@ h1,h2,h3,.brand,.cat .t b,.chip,.pc .nm,.pc .pr,.sec h2,.pd h2,.lbl,.pk b,.pk sp
 <header class="top"><div class="wrap">
   <button class="brand" id="homeBtn" aria-label="الرئيسية"><img src="icon-192.png" alt=""><div>OTS Cotton<small>ليبيا</small></div></button>
   <div class="sp"></div>
-  <button class="ib" id="searchBtn" aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-  <button class="ib" id="cartBtn" aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b id="cartN"></b></button>
+  <button class="ib" id="searchBtn" hidden aria-label="بحث"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+  <button class="ib" id="cartBtn" hidden aria-label="السلة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg><b id="cartN"></b></button>
 </div></header>
 <div id="demoBar" class="demo hidden">⚠️ معاينة: الأصناف والصور والأسعار الظاهرة تجريبية</div>
 <main id="app"></main>
@@ -400,7 +401,7 @@ const DEMO=[
  D("girls","أطقم","","طقم أندر بناتي","setb","فيروزي#97e1e6 موف#d076e8 أحمر#db3837 نعناعي#e0f4be مشمشي#e4a1a1 فوشيا#ed4f9f وردي#ee6667 زهري#f0ace2 أصفر#fee069",SK,NP,"","n")];
 
 /* ================= الحالة ================= */
-const S={fb:null,fbErr:null,user:null,all:[],products:[],demo:true,set:{},cart:ls.get("ots_cart",[]),prev:"",adminTab:"orders",orders:[],oFilter:"all",unsubO:null,loaded:false};
+const S={fb:null,fbErr:null,user:null,all:[],products:[],demo:true,set:{},cart:ls.get("ots_cart",[]),prev:"",adminTab:(()=>{try{const t=sessionStorage.getItem("ots_at");return ["orders","products","prices","fx","sellers","settings"].includes(t)?t:"orders"}catch(e){return "orders"}})(),orders:[],oFilter:"all",unsubO:null,loaded:false};
 const saveCart=()=>{ls.set("ots_cart",S.cart);const n=S.cart.reduce((a,i)=>a+i.qty,0);$("#cartN").textContent=n||""};
 
 /* ================= Firebase ================= */
@@ -665,11 +666,13 @@ addEventListener("click",e=>{const i=e.target.closest(".pr-row>img,.px>img,.crow
 const SELT=t=>t.matches&&t.matches('#ef input,#pxf input,#pxe input,#fx input,#sf input,#whf input')&&!/checkbox|radio|color|file|password/.test(t.type);
 addEventListener("focusin",e=>{if(SELT(e.target)){const t=e.target;t._s=1;t.select()}});
 addEventListener("mouseup",e=>{const t=e.target;if(t&&t._s){t._s=0;if(t.selectionStart===t.selectionEnd)t.select();e.preventDefault()}},true);
-function renderAdmin(){closeLayer();
+/* المدير يرى المتجر في نفس الصفحة، ويظهر له هناك زر «رجوع للإدارة» */
+function toStore(){try{sessionStorage.setItem("ots_adm","1")}catch(e){}}window.toStore=toStore;
+function renderAdmin(){closeLayer();try{if(S.user)sessionStorage.setItem("ots_at",S.adminTab)}catch(e){}
  const A=$("#app");
  if(!S.fb&&!S.loaded){A.innerHTML=`<div class="wrap"><div class="box empty">جارٍ التحميل…</div></div>`;return}
  if(!S.fb){A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>لوحة الإدارة</h1></div><div class="box">تعذّر الاتصال بقاعدة البيانات. تحقق من الإنترنت ثم حدّث الصفحة.<br><small style="color:var(--mute)">${esc(S.fbErr?.message||"")}</small></div></div>`;return}
- if(!S.user){A.innerHTML=`<div class="wrap" style="max-width:420px"><div class="adm-h"><h1>دخول الإدارة</h1><a class="mini" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">المتجر</a></div>
+ if(!S.user){A.innerHTML=`<div class="wrap" style="max-width:420px"><div class="adm-h"><h1>دخول الإدارة</h1><a class="mini" href="./#home" onclick="toStore()" style="display:grid;place-items:center;text-decoration:none">عرض المتجر</a></div>
   <form class="box f" id="lf"><label>البريد الإلكتروني<input name="e" type="email" dir="ltr" autocomplete="username" required value="${esc(ls.get("ots_last",OWNER))}"></label>
   <label>كلمة السر<input name="p" id="pw" type="password" dir="ltr" autocomplete="current-password" required></label><label style="display:flex;align-items:center;gap:8px;font-weight:500;margin:-4px 0 4px;cursor:pointer"><input type="checkbox" id="spw" style="width:20px;height:20px;padding:0;flex:none;accent-color:#B41F25" onchange="document.getElementById('pw').type=this.checked?'text':'password'">إظهار كلمة السر</label><button class="btn" id="lb">دخول</button><button type="button" id="fg" style="min-height:44px;text-decoration:underline;font-size:14.5px;color:#555">نسيت كلمة السر</button></form></div>`;
   $("#fg").onclick=async()=>{const m=$("#lf").e.value.trim();if(!m)return toast("اكتب بريدك أولاً");if(!confirm("نرسل رابط كلمة سر جديدة إلى "+m+"؟"))return;try{await S.fb.au.sendPasswordResetEmail(S.fb.auth,m);toast("✓ أُرسل الرابط. افتح بريدك")}catch(e){toast("تعذّر: "+(e.code||e.message))}};
@@ -679,7 +682,7 @@ function renderAdmin(){closeLayer();
  if(!isOwner()&&!isStaff()&&!isSeller()){A.innerHTML=`<div class="wrap"><div class="box">هذا الحساب (${esc(S.user.email)}) غير مفعّل للدخول. اتصل بالمدير.<br><br><button class="btn lt" id="lo">خروج</button></div></div>`;$("#lo").onclick=()=>S.fb.au.signOut(S.fb.auth);return}
  if(isSeller())return sellerPage(A);
  const t=S.adminTab;
- A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>${isStaff()?"مرحباً "+esc(S.me||"بك"):"لوحة الإدارة"}</h1><a class="mini" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">المتجر ↗</a>${"Notification" in window&&Notification.permission!=="granted"?`<button class="mini" id="nt">🔔 تفعيل التنبيه</button>`:""}<button class="mini" id="lo">خروج</button></div>
+ A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>${isStaff()?"مرحباً "+esc(S.me||"بك"):"لوحة الإدارة"}</h1><a class="mini" href="./#home" onclick="toStore()" style="display:grid;place-items:center;text-decoration:none">عرض المتجر</a>${"Notification" in window&&Notification.permission!=="granted"?`<button class="mini" id="nt">🔔 تفعيل التنبيه</button>`:""}<button class="mini" id="lo">خروج</button></div>
  <div class="tabs"><button data-t="orders" class="${t==="orders"?"on":""}">الطلبات <span id="newN"></span></button><button data-t="products" class="${t==="products"?"on":""}">الأصناف</button><button data-t="prices" class="${t==="prices"?"on":""}">الأسعار</button><button data-t="fx" class="${t==="fx"?"on":""}">الصرف</button>${isStaff()?"":`<button data-t="sellers" class="${t==="sellers"?"on":""}">البائعون</button>`}<button data-t="settings" class="${t==="settings"?"on":""}">${isStaff()?"الجملة":"الإعدادات"}</button></div>
  <div id="ab"></div></div>`;
  const nt=$("#nt");if(nt)nt.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}beep();renderAdmin()};
@@ -1146,7 +1149,7 @@ function drawSettings(){const s=S.set;const ab=$("#ab");
   try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),fd,{merge:true});S.set={...S.set,...fd};applyProducts(S.all);toast("✓ تم حفظ الإعدادات")}catch(err){toast("تعذّر الحفظ: "+(err.code||err.message))}b.disabled=false}}
 
 /* ================= التنقل ================= */
-function route(force){const h=decodeURIComponent(location.hash.slice(1));
+function route(force){const h=decodeURIComponent(location.hash.slice(1));if(ADMIN&&h!==""&&h!=="admin"){toStore();location.replace("./#"+h);return}
  if(h.startsWith("p/")){if(!$("#app").innerHTML)renderHome();openProduct(h.slice(2));return}
  closeLayer();
  if(!force&&S.rendered===location.hash&&$("#app").innerHTML)return;
@@ -1155,7 +1158,7 @@ function route(force){const h=decodeURIComponent(location.hash.slice(1));
  if(ADMIN&&(h===""||h==="admin"))renderAdmin();else if(h.startsWith("c/"))renderCat(h.slice(2));else renderHome();
  window.scrollTo(0,0)}
 addEventListener("hashchange",()=>route());
-$("#homeBtn").onclick=()=>{location.hash=""};
+$("#homeBtn").onclick=()=>{closeLayer();scrollTo(0,0);renderAdmin()};
 $("#searchBtn").onclick=()=>{S.q="";location.hash="#c/all";setTimeout(()=>$("#cq")?.focus(),80)};
 $("#cartBtn").onclick=()=>openCart();
 addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#layer").innerHTML)closeProduct()});
