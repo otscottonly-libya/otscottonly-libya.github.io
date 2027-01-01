@@ -176,6 +176,17 @@ footer .adm{display:block;text-align:center;color:#7b6c70;font-size:12px;margin-
 .ok h3{margin:6px 0;font-size:22px}
 .ok p{color:var(--mute);line-height:1.8}
 /* toast */
+/* صفحة الأسعار */
+.px{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.px>img{width:62px;height:74px;object-fit:cover;border-radius:10px;background:#f4f1f2;flex:none}
+.px .bx{flex:1;min-width:0}.px .bx b{display:block;font-size:15.5px;line-height:1.5}.px .bx b small{color:var(--mute)}
+.px .ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}.px .ps.o{grid-template-columns:minmax(0,1fr) 2fr}
+.px label{font-size:13px;font-weight:700;color:var(--mute)}.px input{width:100%;box-sizing:border-box;height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:17px;font-weight:700;color:var(--ink);background:#fff;margin-top:3px;border-color:#cfc3c6}
+.px input:focus{outline:2px solid var(--red);outline-offset:1px}.px.ch input{border-color:#3c7d4a}.px .wr{color:#b00;font-weight:700;font-size:13px;margin:6px 0 0}
+.pxs{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid #ddd;box-shadow:0 -6px 20px rgba(0,0,0,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}#pxf{padding-bottom:84px}.pxs .btn{display:block;width:100%;max-width:620px;margin:0 auto}
+@media(max-width:480px){.tabs{gap:2px;padding:4px}.tabs button{font-size:13px;padding:0 2px}}
+.zm{position:fixed;inset:0;z-index:80;background:rgba(20,16,17,.92);display:grid;place-items:center;width:100%;padding:16px;box-sizing:border-box}.zm img{max-width:100%;max-height:calc(100vh - 70px);background:#fff;border-radius:10px;min-width:min(70vw,420px);object-fit:contain}.zm span{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;color:#fff;font-size:30px;width:48px;height:48px}
+.pr-row>img,.px>img,.crow>img{cursor:zoom-in}.pr-row[data-o]{cursor:pointer}.pr-row[data-o]:hover{background:#faf6f7}
 #toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#241d1f;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:99;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 /* install tip */
@@ -391,8 +402,8 @@ async function loadData(){
 /* ================= الأسعار حسب سعر الصرف =================
    fx.g = كم جنيه مصري يساوي الدينار الليبي. fx.i مؤشر يبدأ من 1، يرتفع إذا جلب الدينار جنيهات أقل. كل صنف يحفظ مؤشر يوم كتابة سعره (fx0)، فالسعر اليوم = السعر × i ÷ fx0 */
 const fxI=()=>+(S.set.fx&&S.set.fx.i)||1;
-const fxR=(p,k,st)=>{p=+p||0;if(!(p>0)||Math.abs(k-1)<1e-9)return p;return Math.max(st,num(Math.round(p*k/st)*st))};
-const fxStep=()=>+(S.set.fx&&S.set.fx.r)||.5;
+const fxR=(p,k,st)=>{p=+p||0;if(!(p>0)||Math.abs(k-1)<1e-9)return p;return num(Math.ceil(p*k/st-1e-6)*st)};
+const fxStep=()=>1; /* التقريب دائماً إلى الدينار الأعلى */
 function fxApply(p){if(!p._b)Object.defineProperty(p,"_b",{value:{k:(p.packs||[]).map(k=>+k.p||0),x:+p.fx0||1}});
  const i=fxI(),st=fxStep();(p.packs||[]).forEach((k,n)=>{if(n<p._b.k.length)k.p=fxR(p._b.k[n],i/p._b.x,st)});p.fx0=i}
 function applyProducts(arr){
@@ -596,6 +607,13 @@ async function submitOrder(e){e.preventDefault();const fd=Object.fromEntries(new
 
 /* ================= لوحة الإدارة ================= */
 const isOwner=()=>S.user&&S.user.email&&S.user.email.toLowerCase()===OWNER;
+/* ضغطة على الصورة تكبّرها، وضغطة على أي خانة تظلّل ما فيها */
+addEventListener("click",e=>{const i=e.target.closest(".pr-row>img,.px>img,.crow>img");if(!i)return;e.stopPropagation();e.preventDefault();
+ const z=document.createElement("button");z.type="button";z.className="zm";z.setAttribute("aria-label","إغلاق الصورة");z.innerHTML=`<img alt=""><span>✕</span>`;z.firstChild.src=i.currentSrc||i.src;
+ const k=ev=>{if(ev.key==="Escape"){ev.stopPropagation();done()}},done=()=>{z.remove();removeEventListener("keydown",k,true)};z.onclick=done;addEventListener("keydown",k,true);document.body.appendChild(z);z.focus()},true);
+const SELT=t=>t.matches&&t.matches('#ef input,#pxf input,#pxe input,#fx input,#sf input,#whf input')&&!/checkbox|radio|color|file|password/.test(t.type);
+addEventListener("focusin",e=>{if(SELT(e.target)){const t=e.target;t._s=1;t.select()}});
+addEventListener("mouseup",e=>{const t=e.target;if(t&&t._s){t._s=0;if(t.selectionStart===t.selectionEnd)t.select();e.preventDefault()}},true);
 function renderAdmin(){closeLayer();
  const A=$("#app");
  if(!S.fb&&!S.loaded){A.innerHTML=`<div class="wrap"><div class="box empty">جارٍ التحميل…</div></div>`;return}
@@ -608,13 +626,13 @@ function renderAdmin(){closeLayer();
  if(!isOwner()){A.innerHTML=`<div class="wrap"><div class="box">هذا الحساب (${esc(S.user.email)}) ليس حساب المالك.<br><br><button class="btn lt" id="lo">خروج</button></div></div>`;$("#lo").onclick=()=>S.fb.au.signOut(S.fb.auth);return}
  const t=S.adminTab;
  A.innerHTML=`<div class="wrap"><div class="adm-h"><h1>لوحة الإدارة</h1><a class="mini" href="./" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">المتجر ↗</a>${"Notification" in window&&Notification.permission!=="granted"?`<button class="mini" id="nt">🔔 تفعيل التنبيه</button>`:""}<button class="mini" id="lo">خروج</button></div>
- <div class="tabs"><button data-t="orders" class="${t==="orders"?"on":""}">الطلبات <span id="newN"></span></button><button data-t="products" class="${t==="products"?"on":""}">الأصناف</button><button data-t="fx" class="${t==="fx"?"on":""}">الصرف</button><button data-t="settings" class="${t==="settings"?"on":""}">الإعدادات</button></div>
+ <div class="tabs"><button data-t="orders" class="${t==="orders"?"on":""}">الطلبات <span id="newN"></span></button><button data-t="products" class="${t==="products"?"on":""}">الأصناف</button><button data-t="prices" class="${t==="prices"?"on":""}">الأسعار</button><button data-t="fx" class="${t==="fx"?"on":""}">الصرف</button><button data-t="settings" class="${t==="settings"?"on":""}">الإعدادات</button></div>
  <div id="ab"></div></div>`;
  const nt=$("#nt");if(nt)nt.onclick=async()=>{try{await Notification.requestPermission()}catch(e){}beep();renderAdmin()};
  $("#lo").onclick=()=>{if(S.unsubO){S.unsubO();S.unsubO=null}S.fb.au.signOut(S.fb.auth)};
  A.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{S.adminTab=b.dataset.t;renderAdmin()});
  watchOrders();
- if(t==="orders")drawOrders();if(t==="products")drawAdminProducts();if(t==="fx")drawFx();if(t==="settings")drawSettings()}
+ if(t==="orders")drawOrders();if(t==="products")drawAdminProducts();if(t==="prices")drawPrices();if(t==="fx")drawFx();if(t==="settings")drawSettings()}
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(t=>{const o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.setValueAtTime(.25,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.2);o.start(c.currentTime+t);o.stop(c.currentTime+t+.22)})}catch(e){}}
 function alertNew(L){beep();const o=L[0];toast("🛒 طلب جديد من "+(o.name||"")+" — "+money(o.total));
  try{if("Notification" in window&&Notification.permission==="granted")new Notification("طلب جديد — OTS Cotton",{body:(o.name||"")+" · "+(o.city||"")+" · "+money(o.total),icon:"icon-192.png"})}catch(e){}
@@ -632,7 +650,7 @@ function drawOrders(){const ab=$("#ab");if(!ab)return;
  const n=S.orders.filter(o=>o.status==="new").length;const el=$("#newN");if(el)el.textContent=n?"("+n+")":"";
  ab.innerHTML=`<div class="chips" id="of">${[["all","الكل"],...Object.entries(STATUS).map(([k,v])=>[k,v[0]])].map(([k,v])=>`<button class="chip ${F===k?"on":""}" data-f="${k}">${v} ${k==="all"?S.orders.length:S.orders.filter(o=>o.status===k).length}</button>`).join("")}</div>
  ${L.length?L.map(o=>{const d=o.createdAt?.toDate?o.createdAt.toDate():null;const ph=String(o.phone||"").replace(/\D/g,"");const wa=ph.startsWith("0")?"218"+ph.slice(1):ph;
-  return `<div class="box oc"><div class="hd"><b>${esc(o.name)} ${o.wholesale?`<span class="st" style="background:#222;color:#fff">جملة ${esc(o.whPct)}%</span> `:""}<span class="st ${(STATUS[o.status]||STATUS.new)[1]}">${(STATUS[o.status]||STATUS.new)[0]}</span></b><span class="meta">${esc(o.no||"")} · ${d?d.toLocaleString("ar-LY",{dateStyle:"short",timeStyle:"short"}):""}</span></div>
+  return `<div class="box oc"><div class="hd"><b>${esc(o.name)} ${o.wholesale?`<span class="st" style="background:#222;color:#fff">جملة</span> `:""}<span class="st ${(STATUS[o.status]||STATUS.new)[1]}">${(STATUS[o.status]||STATUS.new)[0]}</span></b><span class="meta">${esc(o.no||"")} · ${d?d.toLocaleString("ar-LY",{dateStyle:"short",timeStyle:"short"}):""}</span></div>
   <div class="meta">📍 ${esc(o.city)} — ${esc(o.address)}${o.notes?"<br>📝 "+esc(o.notes):""}${o.demo?"<br>⚠️ طلب تجريبي":""}</div>
   <ul>${(o.items||[]).map(i=>`<li>${i.wn?`<b>[${esc(i.wn)}]</b> `:""}${esc(i.name)}${i.code?" ("+esc(i.code)+")":""} — ${esc(i.pack)}${i.size?" / "+esc(i.size):""}${i.color?" / "+esc(i.color):""} × ${i.qty} = <b>${money(i.price*i.qty)}</b></li>`).join("")}</ul>
   ${o.discount?`<div class="meta">خصم العائلة ${esc(o.discountPct)}%: ${money(o.discount)} −</div>`:""}<div><b>الإجمالي: ${money(o.total)}</b> <span class="meta">(التوصيل: ${o.delivery?money(o.delivery):"لم يحدد"})</span></div>
@@ -653,10 +671,11 @@ function drawAdminProducts(){const ab=$("#ab");const L=S.all;const hasDemoDb=L.s
  <div class="row2" style="margin-bottom:12px"><button class="btn" id="np" style="flex:1">+ صنف جديد</button>
  ${siteNew().length?`<button class="btn lt" id="imp" style="flex:1">إضافة أصناف الموقع (${siteNew().length})</button>`:""}
  ${hasDemoDb?`<button class="btn lt" id="deld" style="flex:1;color:#b00">حذف كل الأصناف التجريبية</button>`:""}</div>
- <div class="box">${L.length?L.map(p=>{const g=pImg(p,0);const k=firstPack(p);return `<div class="pr-row ${p.active===false?"off":""}">${img(g.ref,g.fb)}<div class="in"><b>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</b><span>${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""} · ${+k.p>0?money(k.p)+" / "+esc(k.l):"السعر لاحقاً"}${p.demo?" · تجريبي":""}${p.active===false?" · مخفي":""}</span></div>
+ <div class="box">${L.length?L.map(p=>{const g=pImg(p,0);const k=firstPack(p);return `<div class="pr-row ${p.active===false?"off":""}" data-o="${p.id}">${img(g.ref,g.fb)}<div class="in"><b>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</b><span>${esc(catName(p.cat))}${p.sub?" · "+esc(p.sub):""} · ${+k.p>0?money(k.p)+" / "+esc(k.l):"السعر لاحقاً"}${p.demo?" · تجريبي":""}${p.active===false?" · مخفي":""}</span></div>
   <button data-e="${p.id}">تعديل</button><button data-x="${p.id}" style="color:#b00">حذف</button></div>`}).join(""):`<div class="empty">لم تُضف أصناف بعد</div>`}</div>`;
  hydrate(ab);
  $("#np").onclick=()=>editProduct(null);
+ ab.querySelectorAll("[data-o]").forEach(r=>r.onclick=e=>{if(!e.target.closest("button"))editProduct(S.all.find(p=>p.id===r.dataset.o))});
  ab.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editProduct(S.all.find(p=>p.id===b.dataset.e)));
  ab.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const p=S.all.find(x=>x.id===b.dataset.x);if(!confirm("حذف الصنف «"+p.name+"» نهائياً؟"))return;
   try{await S.fb.f.deleteDoc(S.fb.f.doc(S.fb.db,"products",p.id));await loadData();drawAdminProducts();toast("تم الحذف")}catch(e){toast("تعذّر: "+e.code)}});
@@ -748,27 +767,85 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
   try{if(id)await f.setDoc(f.doc(db,"products",id),data);else await f.addDoc(f.collection(db,"products"),{...data,createdAt:Date.now()});
    closeLayer();await loadData();drawAdminProducts();toast("✓ تم الحفظ")}catch(err){b.disabled=false;b.textContent="حفظ الصنف";toast("تعذّر الحفظ: "+(err.code||err.message))}}}
 
-function drawFx(){const ab=$("#ab"),f=S.set.fx||{},on=!!f.g,nr=v=>+String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,]/g,".").replace(/\s/g,"")||0;
+/* كل الأسعار في صفحة واحدة. المكتوب يبقى محفوظاً في الجهاز حتى يُضغط حفظ */
+const PX={cat:"",no:true};
+const pxPacks=p=>{const K=(p.packs||[]).map(k=>({...k,p:+k.p||0}));if(K.some(k=>k.q===1))for(const [q,l] of [[3,"3 قطع"],[6,"6 قطع"]])if(!K.some(k=>+k.q===q))K.push({l,q,p:0,pick:false});return K.sort((a,b)=>a.q-b.q)};
+/* أسعار موقع الشركة في مصر بالجنيه (أعلى سعر للصنف)، 1/1/2027 */
+const EGP={"demo-1":130,"demo-2":125,"demo-3":195,"demo-4":105,"demo-5":112,"demo-6":110,"demo-7":110,"demo-8":110,"demo-9":135,"demo-10":145,"demo-11":135,"demo-12":130,"demo-13":120,"demo-14":110,"demo-15":80,"demo-16":80,"demo-17":80,"demo-18":80,"demo-19":80,"demo-20":80,"demo-21":140,"demo-22":130,"demo-23":105,"demo-24":105,"demo-25":115,"demo-26":115,"demo-27":105,"demo-28":120,"demo-29":115,"demo-30":105,"demo-31":105,"demo-32":115,"demo-33":120,"demo-34":100,"demo-35":100,"demo-36":110,"demo-37":270,"demo-38":290,"demo-39":130,"demo-40":100,"demo-41":150,"demo-42":110,"demo-43":100,"demo-44":115,"demo-45":110,"demo-46":105,"demo-47":145,"demo-48":140,"demo-49":95,"demo-50":85,"demo-51":225,"demo-52":72,"demo-53":130,"demo-54":120,"demo-55":125,"demo-56":130,"demo-57":195,"demo-58":110,"demo-59":110};
+/* أصناف كمال التي أضافها بنفسه وما يقابلها في موقع الشركة */
+const OWN={Vyziytf9VBE9NgynhlRm:47,"8VDjXVa3brLMgCf5PnII":48,MmldN8azf5Exc4uUFCxd:55,vXZ1kkMEdyEbYF61LKnZ:59,oHfFxtUbIWfQzo64mvDi:4,wE9zho30QuqghLSz73ph:7,XTTUSZo6O8a5isBaSwjm:14,P2g2u6haEhZntjYxMEMm:6,bdk1yQNiCi0YYe2Jsq6C:12};
+const egp=p=>EGP[p.src||"demo-"+OWN[p.id]]||0;
+function pxCalc(p,o){const e=egp(p);if(!e||!(o.g>0))return null;const c=e*(1-o.d/100)/o.g,st=fxStep(),R=x=>num(Math.ceil((x-1e-6)/st)*st),K=pxPacks(p),out={};
+ K.forEach(k=>{const q=+k.q;out[q]=K.length===1&&q>1?R(c+o.a3):q===1?R(c+o.a1):q===3?R(c*3+o.a3):q===6?R(c*6+o.a6):0});return out}
+/* الدستة = السعر المصري ÷ الصرف × 12 بدون زيادة. ولا تتجاوز سعر القطعة بعد طرح الزيادة × 12 */
+const pxOpt=()=>{const L=ls.get("ots_pxe",{}),n=(k,v)=>{const t=whNorm(L[k]??"").replace(/[٫,]/g,".");return t===""?v:+t};return{g:n("g",+((S.set.fx||{}).g)||0),d:n("d",0),a1:n("a1",2)}};
+function pxDoz(p){const o=pxOpt(),e=egp(p),K=(p.packs||[]).filter(k=>+k.p>0).sort((a,b)=>a.q-b.q),k=K[0],C=[];
+ if(e&&o.g>0){const b=pxPacks(p),q=b.length===1?+b[0].q||1:1;C.push(e*(1-o.d/100)/o.g/q*12)}
+ if(k)C.push((+k.p-(+k.q===1?o.a1:0))/(+k.q||1)*12);
+ return C.length?Math.max(0,Math.ceil(Math.min(...C)-1e-6)):0}
+const whMap=()=>Object.fromEntries(S.all.filter(p=>p.active!==false).map(p=>[p.id,pxDoz(p)]).filter(x=>x[1]>0));
+function drawPrices(){const ab=$("#ab"),D=ls.get("ots_pxd",{}),A=S.all.filter(p=>p.active!==false);
+ const nr=v=>{const t=String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,]/g,".").replace(/\s/g,"");return t===""?0:+t};
+ const no=p=>!(p.packs||[]).some(k=>+k.p>0),n0=A.filter(no).length;if(!n0)PX.no=false;
+ const L=A.filter(p=>(!PX.cat||p.cat===PX.cat)&&(!PX.no||no(p)||D[p.id])).sort((a,b)=>CATS.findIndex(c=>c.k===a.cat)-CATS.findIndex(c=>c.k===b.cat));
+ ab.innerHTML=`<div class="box"><h4 style="margin:0">الأسعار بالدينار</h4>
+ <p style="margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.8">${n0?`باقي <b>${n0}</b> صنفاً بدون سعر. `:"كل الأصناف لها أسعار ✓ "}اكتب السعر الكامل للعبوة، مثلاً ثمن الـ3 قطع معاً. الخانة الفارغة لا تظهر للزبون.</p>
+ <div class="chips">${[["","كل الأقسام"],...CATS.map(c=>[c.k,c.n])].map(([k,v])=>`<button class="chip ${PX.cat===k?"on":""}" data-c="${k}">${v}</button>`).join("")}</div>
+ ${n0?`<label class="chk" style="margin:0 0 6px"><input type="checkbox" id="pxn" ${PX.no?"checked":""} style="width:20px;height:20px;accent-color:#B41F25"> أظهر الأصناف التي بدون سعر فقط</label>`:""}
+${A.length?` <details id="pxe" ${PX.open?"open":""} style="border:1.5px solid #cfc3c6;border-radius:12px;padding:12px 14px;margin:0 0 12px"><summary style="font-weight:700;font-size:16px;cursor:pointer;min-height:30px">احسب الأسعار من موقع الشركة المصري</summary>
+  <p style="margin:6px 0 10px;color:var(--mute);font-size:14px;line-height:1.8">لا يُحفظ شيء حتى تراجع الأسعار وتضغط «حفظ الأسعار».</p>
+  <div class="f" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px">${[["g","1 دينار = كم جنيه",(S.set.fx||{}).g||""],["d","خصمك من سعر الموقع %",""],["a1","زيادة على القطعة",2],["a3","زيادة على 3 قطع أو العلبة",4],["a6","زيادة على 6 قطع",6]].map(([k,l,v])=>`<label style="font-size:14px">${l}<input data-e="${k}" inputmode="decimal" dir="ltr" value="${esc(ls.get("ots_pxe",{})[k]??v)}"></label>`).join("")}</div>
+  <label class="chk" style="margin:12px 0 0"><input type="checkbox" id="pxa" ${PX.only?"":"checked"} style="width:20px;height:20px;accent-color:#B41F25"> غيّر كل الأصناف، حتى التي لها سعر</label><div id="pxv" style="background:#faf6f7;border-radius:12px;padding:10px 14px;margin:12px 0;line-height:1.9;font-size:14.5px"></div><button type="button" class="btn" id="pxg" style="width:100%">املأ الأسعار</button></details>`:""}
+ <form id="pxf">${L.map(p=>{const g=pImg(p,0),K=pxPacks(p),d=D[p.id];return`<div class="px ${d?"ch":""}" data-id="${p.id}">${img(g.ref,g.fb)}<div class="bx"><b>${esc(p.name)} ${p.code?`<small>${esc(p.code)}</small>`:""}</b><span style="font-size:13px;color:var(--mute)">${esc(catName(p.cat))}</span>
+  <div class="ps ${K.length===1?"o":""}">${K.map((k,i)=>`<label>${esc(k.l)}<input inputmode="decimal" enterkeyhint="next" dir="ltr" autocomplete="off" data-q="${k.q}" value="${d?esc(d[k.q]??""):k.p||""}" aria-label="${esc(p.name+" "+k.l)}"></label>`).join("")}</div><p class="wr" hidden></p></div></div>`}).join("")||`<div class="empty">لا توجد أصناف هنا</div>`}
+ <div class="pxs"><button class="btn" id="pxb"></button></div></form></div>`;
+ hydrate(ab);
+ const btn=()=>{const n=Object.keys(D).length,b=$("#pxb");b.disabled=!n;b.textContent=n?`حفظ الأسعار (${n===1?"صنف واحد":n===2?"صنفان":n<11?n+" أصناف":n+" صنفاً"})`:"اكتب سعراً ليظهر الحفظ"};btn();
+ const chk=(row)=>{const I=[...row.querySelectorAll("input")],v=I.map(i=>nr(i.value)),w=row.querySelector(".wr");let m="";
+  if(v.some(x=>!(x>=0)))m="اكتب أرقاماً فقط";else{const q=I.map(i=>+i.dataset.q);if(q[0]===1&&v[0]>0)q.forEach((x,i)=>{if(i&&v[i]>0){if(v[i]>v[0]*x)m=`سعر ${x} قطع أغلى من شرائها قطعة قطعة (${num(v[0]*x)})`;else if(v[i]<=v[0])m=`سعر ${x} قطع مثل سعر القطعة أو أقل. اكتب ثمن العبوة كاملة`}})}
+  w.textContent=m;w.hidden=!m;return m==="اكتب أرقاماً فقط"?"bad":m};
+ ab.querySelectorAll(".px").forEach(row=>{const p=A.find(x=>x.id===row.dataset.id);if(D[p.id])chk(row);
+  row.oninput=()=>{const o={};let ch=false;const K=pxPacks(p);row.querySelectorAll("input").forEach(i=>{o[i.dataset.q]=i.value.trim();if(nr(i.value)!==(K.find(k=>+k.q===+i.dataset.q)||{}).p)ch=true});if(ch)D[p.id]=o;else delete D[p.id];row.classList.toggle("ch",ch);ls.set("ots_pxd",D);chk(row);btn()}});
+const pe=$("#pxe");if(pe){pe.ontoggle=()=>{PX.open=pe.open};
+  const get=()=>{const o={};pe.querySelectorAll("[data-e]").forEach(i=>o[i.dataset.e]=nr(i.value));return o},bad=o=>!(o.g>0)||Object.values(o).some(v=>!(v>=0))||o.d>=90;
+  const T=()=>A.filter(p=>(!PX.only||no(p))&&egp(p));$("#pxa").onchange=e=>{PX.only=!e.target.checked;pv()};
+  const pv=()=>{const o=get(),L=T();$("#pxg").disabled=bad(o)||!L.length;if(bad(o)){$("#pxv").textContent="اكتب سعر الصرف والزيادات بالأرقام";return}
+   const pick=[L.find(p=>/بوكسر/.test(p.name)&&p.cat==="men"),L.find(p=>p.cat==="women"),L.find(p=>p.cat==="boys"&&pxPacks(p).length>1)].filter(Boolean);
+   $("#pxv").innerHTML=pick.map(p=>{const c=pxCalc(p,o);return`<div><b>${esc(p.name)}</b> (${egp(p)} جنيه): قطعة ${money(c[1])}${c[3]?"، و3 بـ "+money(c[3]):""}${c[6]?"، و6 بـ "+money(c[6]):""}</div>`}).join("")||"كل الأصناف لها أسعار"};
+  pe.querySelectorAll("[data-e]").forEach(i=>i.oninput=()=>{const o={};pe.querySelectorAll("[data-e]").forEach(x=>o[x.dataset.e]=x.value);ls.set("ots_pxe",o);pv()});pv();
+  $("#pxg").onclick=()=>{const o=get(),L=T();if(Object.keys(D).length&&!confirm("عندك أسعار مكتوبة ولم تُحفظ. هل أستبدلها بالحاسبة؟"))return;L.forEach(p=>{const c=pxCalc(p,o);D[p.id]=Object.fromEntries(Object.entries(c).map(([q,v])=>[q,v?String(v):""]));if(pxPacks(p).every(k=>k.p===(c[k.q]||0)))delete D[p.id]});ls.set("ots_pxd",D);PX.open=false;PX.cat="";drawPrices();toast("مُلئت "+L.length+" صنفاً. راجعها ثم احفظ")}}
+ ab.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{PX.cat=b.dataset.c;drawPrices()});
+ const c=$("#pxn");if(c)c.onchange=()=>{PX.no=c.checked;drawPrices()};
+ const f=$("#pxf");f.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();const I=[...f.querySelectorAll("input")],n=I[I.indexOf(e.target)+1];if(n){n.focus();n.select()}else e.target.blur()}};
+ f.onsubmit=async e=>{e.preventDefault();const ids=Object.keys(D).filter(id=>S.all.some(p=>p.id===id));
+  if(ids.some(id=>Object.values(D[id]).some(v=>!(nr(v)>=0))))return toast("يوجد سعر فيه حروف. اكتب أرقاماً فقط");
+  const b=$("#pxb");b.disabled=true;b.textContent="جارٍ الحفظ…";
+  try{const {f:F,db}=S.fb,B=F.writeBatch(db);ids.forEach(id=>{const p=S.all.find(x=>x.id===id);B.update(F.doc(db,"products",id),{packs:pxPacks(p).map(k=>({...k,p:num(D[id][k.q]!==undefined?nr(D[id][k.q]):k.p)})),fx0:fxI(),updatedAt:Date.now()})});
+   await B.commit();ls.set("ots_pxd",{});await loadData();drawPrices();scrollTo(0,0);toast("✓ حُفظت أسعار "+ids.length+(ids.length>10?" صنفاً":" أصناف"))}
+  catch(err){toast("تعذّر الحفظ: "+(err.code||err.message));btn()}}}
+function drawFx(){const ab=$("#ab"),f=S.set.fx||{},on=!!f.g&&!f.off,nr=v=>+String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,]/g,".").replace(/\s/g,"")||0;
  const dt=x=>new Date(x).toLocaleDateString("en-GB");
- ab.innerHTML=`<form class="box f" id="fx"><h4 style="margin:0">الأسعار حسب سعر الصرف</h4>
- <p style="margin:0;color:var(--mute);font-size:14px;line-height:1.8">${on?`آخر تحديث ${dt(f.at)}: الدينار الليبي = <b>${f.g}</b> جنيه مصري. اكتب سعر اليوم لترى الأسعار الجديدة قبل اعتمادها.`:"اكتب سعر الصرف الحالي ليكون نقطة البداية. لن يتغير أي سعر الآن، وبعدها تتحرك كل الأسعار مع الرقم."}<br>إذا صار الدينار يجلب جنيهات <b>أقل</b> ترتفع أسعارك، وإذا جلب <b>أكثر</b> تنزل.</p>
+ ab.innerHTML=`<form class="box f" id="fx"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><h4 style="margin:0">الأسعار حسب سعر الصرف ${on?'<span class="st dn">مفعّل</span>':'<span class="st cx">غير مفعّل</span>'}</h4>${on?`<button type="button" class="mini" id="fxo" style="color:#b00">إيقاف</button>`:""}</div>
+ <p style="margin:0;color:var(--mute);font-size:14px;line-height:1.8">${on?`آخر تحديث ${dt(f.at)}: الدينار الليبي = <b>${f.g}</b> جنيه مصري. اكتب سعر اليوم لترى الأسعار الجديدة قبل اعتمادها.<br>إذا صار الدينار يجلب جنيهات <b>أقل</b> ترتفع أسعارك، وإذا جلب <b>أكثر</b> تنزل.`:f.off?"أسعارك الآن ثابتة بالدينار كما هي، ولا تتأثر بالجنيه. للتفعيل من جديد اكتب سعر اليوم، ويبدأ الحساب منه بدون أن يتغير أي سعر الآن.":"اكتب سعر الصرف الحالي ليكون نقطة البداية. لن يتغير أي سعر الآن، وبعدها تتحرك كل الأسعار مع الرقم."}</p>
  <label>1 دينار ليبي = كم جنيه مصري؟<input name="g" inputmode="decimal" dir="ltr" value="${f.g||""}"></label>
- <label>تقريب السعر إلى أقرب<select name="r">${[[.25,"ربع دينار"],[.5,"نصف دينار"],[1,"دينار"]].map(([v,n])=>`<option value="${v}" ${v===fxStep()?"selected":""}>${n}</option>`).join("")}</select></label>
- <div id="fxp"></div><button class="btn" id="fxb">${on?"اعتماد الأسعار الجديدة":"حفظ نقطة البداية"}</button></form>
- ${(f.h||[]).length?`<div class="box"><h4 style="margin:0 0 6px">التغييرات السابقة</h4>${f.h.slice().reverse().map(h=>`<div class="pr-row"><div class="in"><b>1 دينار = ${h.g} جنيه</b><span>${dt(h.at)}${h.d?` · الأسعار ${h.d>0?"ارتفعت":"نزلت"} ${Math.abs(h.d)}%`:""}</span></div></div>`).join("")}</div>`:""}`;
- const F=$("#fx");const calc=()=>{const g=nr(F.g.value),st=+F.r.value,k=on&&g?f.g/g:1;return{g,st,k,i:fxI()*k,d:Math.round((k-1)*1000)/10}};
+ <p style="margin:0;color:var(--mute);font-size:14px">التقريب دائماً إلى الدينار الأعلى.</p>
+ <div id="fxp"></div><button class="btn" id="fxb">${on?"اعتماد الأسعار الجديدة":"تفعيل بهذا السعر"}</button></form>
+ ${(f.h||[]).length?`<div class="box"><h4 style="margin:0 0 6px">التغييرات السابقة</h4>${f.h.slice().reverse().map(h=>h.off?`<div class="pr-row"><div class="in"><b>إيقاف</b><span>${dt(h.at)} · الأسعار ثابتة بالدينار</span></div></div>`:`<div class="pr-row"><div class="in"><b>1 دينار = ${h.g} جنيه</b><span>${dt(h.at)}${h.d?` · الأسعار ${h.d>0?"ارتفعت":"نزلت"} ${Math.abs(h.d)}%`:""}</span></div></div>`).join("")}</div>`:""}`;
+ const F=$("#fx");const calc=()=>{const g=nr(F.g.value),st=fxStep(),k=on&&g?f.g/g:1;return{g,st,k,i:fxI()*k,d:Math.round((k-1)*1000)/10}};
  const L=()=>S.all.filter(p=>p.active!==false&&p._b&&p._b.k.some(v=>v>0));
  const up=()=>{const c=calc(),P=$("#fxp"),b=$("#fxb");if(!on){P.innerHTML="";b.disabled=!c.g;return}
-  const same=Math.abs(c.k-1)<1e-9&&c.st===fxStep();b.disabled=!c.g||same;
+  const same=Math.abs(c.k-1)<1e-9;b.disabled=!c.g||same;
   if(!c.g||same){P.innerHTML="";return}
   const R=L().map(p=>{const n=p._b.k.findIndex(v=>v>0);return{p,a:+p.packs[n].p,z:fxR(p._b.k[n],c.i/p._b.x,c.st)}});
   P.innerHTML=`<div style="background:#faf6f7;border-radius:12px;padding:12px 14px;line-height:1.9"><b>${c.d?`الأسعار ${c.d>0?"ترتفع":"تنزل"} ${Math.abs(c.d)}%`:"الأسعار لا تتغير"}</b>${Math.abs(c.d)>15?`<br><b style="color:#b00">التغيير كبير. تأكد من الرقم الذي كتبته.</b>`:""}
    ${R.slice(0,12).map(x=>`<div style="display:flex;justify-content:space-between;gap:10px;font-size:14.5px"><span>${esc(x.p.name)}</span><b style="white-space:nowrap">${x.a===x.z?money(x.z):`<s style="color:var(--mute);font-weight:500">${num(x.a)}</s> ${money(x.z)}`}</b></div>`).join("")}${R.length>12?`<span style="font-size:13.5px;color:var(--mute)">ومثلها ${R.length-12} من الأصناف الأخرى</span>`:""}</div>`};
  F.oninput=up;up();
+ const fo=$("#fxo");if(fo)fo.onclick=async()=>{if(!confirm("إيقاف الربط بسعر الصرف؟ تبقى الأسعار الحالية كما هي بالدينار."))return;fo.disabled=true;const at=Date.now(),fx={...f,off:true,h:[...(f.h||[]),{at,off:1}].slice(-12)};
+  try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),{fx},{merge:true});S.set.fx=fx;drawFx();toast("✓ تم الإيقاف. الأسعار ثابتة")}catch(err){fo.disabled=false;toast("تعذّر: "+(err.code||err.message))}};
  F.onsubmit=async ev=>{ev.preventDefault();const c=calc();if(!(c.g>0))return toast("اكتب كم جنيه مصري يساوي الدينار");
   if(Math.abs(c.d)>15&&!confirm("ستتغير كل الأسعار بنسبة "+c.d+"%. هل الرقم صحيح؟"))return;
-  const b=$("#fxb");b.disabled=true;const at=Date.now(),fx={i:c.i,g:c.g,r:c.st,at,h:[...(f.h||[]),{at,g:c.g,d:on?c.d:0}].slice(-12)};
-  try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),{fx},{merge:true});S.set.fx=fx;S.all.forEach(fxApply);drawFx();toast(on?"✓ تحدّثت أسعار المتجر":"✓ حُفظت نقطة البداية")}catch(err){b.disabled=false;toast("تعذّر الحفظ: "+(err.code||err.message))}}}
+  const b=$("#fxb");b.disabled=true;const at=Date.now(),fx={off:false,i:c.i,g:c.g,r:c.st,at,h:[...(f.h||[]),{at,g:c.g,d:on?c.d:0}].slice(-12)};
+  try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),{fx},{merge:true});S.set.fx=fx;S.all.forEach(fxApply);drawFx();toast(on?"✓ تحدّثت أسعار المتجر":"✓ تم التفعيل. الأسعار لم تتغير")}catch(err){b.disabled=false;toast("تعذّر الحفظ: "+(err.code||err.message))}}}
 /* قسم الجملة: النسبة محفوظة مشفّرة، ولا تُفتح إلا بكلمة السر */
 const b64=u=>btoa(String.fromCharCode(...new Uint8Array(u))),unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const whNorm=s=>String(s||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[\s-]/g,"");
@@ -777,10 +854,10 @@ async function whKey(pw,salt){const k=await crypto.subtle.importKey("raw",new Te
 /* كل كلمة سر صالحة 24 ساعة. الكلمات وأسماء التجار تُحفظ في هذا الجهاز فقط */
 const WHH=24;
 async function whPut(w){await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),{wh:w},{merge:true});S.set.wh=w}
-async function whNew(pct){const w=S.set.wh&&S.set.wh.L?S.set.wh:{s:b64(crypto.getRandomValues(new Uint8Array(16))),L:[]},now=Date.now(),x=now+WHH*36e5;
+async function whNew(m){const w=S.set.wh&&S.set.wh.L?S.set.wh:{s:b64(crypto.getRandomValues(new Uint8Array(16))),L:[]},now=Date.now(),x=now+WHH*36e5;
  const pw=String(1e7+crypto.getRandomValues(new Uint32Array(1))[0]%9e7),i=crypto.getRandomValues(new Uint8Array(12));
- const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:i},await whKey(pw,unb(w.s)),new TextEncoder().encode(JSON.stringify({pct,x})));
- await whPut({s:w.s,L:[...w.L.filter(e=>e.x>now-7*864e5),{i:b64(i),c:b64(c),x}]});return{pw,x,i:b64(i),pct}}
+ const c=await crypto.subtle.encrypt({name:"AES-GCM",iv:i},await whKey(pw,unb(w.s)),new TextEncoder().encode(JSON.stringify({m,x})));
+ await whPut({s:w.s,L:[...w.L.filter(e=>e.x>now-2*864e5),{i:b64(i),c:b64(c),x}]});return{pw,x,i:b64(i)}}
 function drawWh(){const on=!!(S.set.wh&&S.set.wh.L),now=Date.now();const d=document.createElement("div");d.className="box f";d.id="whf";
  const M=ls.get("ots_whc",[]).filter(m=>m.x>now-7*864e5),A=on?S.set.wh.L.filter(e=>e.x>now).reverse():[];
  const left=x=>{const m=Math.ceil((x-Date.now())/6e4),h=Math.floor(m/60);return h?h+" س "+(m%60)+" د":m+" د"};
@@ -788,21 +865,18 @@ function drawWh(){const on=!!(S.set.wh&&S.set.wh.L),now=Date.now();const d=docum
  const msg=m=>"كلمة سر قسم الجملة في متجر OTS Cotton: "+show(m.pw)+"\nصالحة لمدة 24 ساعة.\nالدخول: "+location.href.split("admin")[0]+"#wholesale";
  d.innerHTML=`<h4 style="margin:0">قسم الجملة ${on?'<span class="st dn">يعمل</span>':'<span class="st cx">متوقف</span>'}</h4>
  <p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">أنشئ كلمة سر لكل تاجر يطلب الجملة. تعمل 24 ساعة ثم يُغلق القسم عنده تلقائياً. الطلب بالدستة (12 قطعة).</p>
- <label>نسبة خصم الجملة من سعر القطعة %<input id="whp" inputmode="decimal" placeholder="مثال: 20" value="${esc(ls.get("ots_whpct",""))}"></label><p id="whx" style="margin:0;font-weight:700;font-size:14px;line-height:1.7"></p>
+ <div id="whx" style="background:#faf6f7;border-radius:12px;padding:10px 14px;line-height:1.9;font-size:14.5px"></div>
  <label>اسم التاجر (اختياري)<input id="whn" autocomplete="off"></label>
  <button type="button" class="btn" id="whb">إنشاء كلمة سر لمدة 24 ساعة</button>
  ${A.length?`<h4 style="margin:6px 0 0">كلمات السر التي تعمل الآن (${A.length})</h4>`:""}
- ${A.map(e=>{const m=M.find(m=>m.i===e.i);return`<div class="prow" style="justify-content:space-between"><div style="flex:1 1 150px;line-height:1.6"><b style="font-size:20px"><bdi dir="ltr">${m?show(m.pw):"من جهاز آخر"}</bdi></b><br><span style="font-size:13.5px;color:var(--mute)">${m&&m.n?esc(m.n)+" · ":""}${m?"خصم "+m.pct+"% · ":""}باقي ${left(e.x)}</span></div>
+ ${A.map(e=>{const m=M.find(m=>m.i===e.i);return`<div class="prow" style="justify-content:space-between"><div style="flex:1 1 150px;line-height:1.6"><b style="font-size:20px"><bdi dir="ltr">${m?show(m.pw):"من جهاز آخر"}</bdi></b><br><span style="font-size:13.5px;color:var(--mute)">${m&&m.n?esc(m.n)+" · ":""}باقي ${left(e.x)}</span></div>
  ${m?`<button type="button" class="mini" data-wc="${e.i}">نسخ</button><a class="mini" style="display:grid;place-items:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg(m))}">واتساب</a>`:""}<button type="button" class="mini" style="color:#b00" data-wx="${e.i}">إيقاف</button></div>`}).join("")}
  ${on?`<button type="button" class="btn lt" id="who" style="color:#b00">إغلاق قسم الجملة كله</button>`:""}`;
  const old=$("#whf");if(old)old.replaceWith(d);else $("#ab").appendChild(d);
- const P=()=>+whNorm($("#whp").value).replace("٫",".").replace(/[%٪]/g,"");
- const ex=()=>{const v=P();const L=S.all.filter(p=>p.active!==false).map(p=>{const K=(p.packs||[]).filter(k=>+k.p>0).sort((a,b)=>a.q-b.q);return K[0]&&{n:p.name,u:K[0].p/(K[0].q||1),m:Math.min(...K.map(k=>k.p/(k.q||1)))}}).filter(Boolean);
-  if(!(v>0&&v<90)||!L.length){$("#whx").innerHTML="";return}const e=L[0],bad=L.filter(x=>x.u*(1-v/100)>x.m+.001).length;
-  $("#whx").innerHTML=`مثال: ${esc(e.n)}، القطعة ${money(e.u)}، والدستة جملة ${money(e.u*12*(1-v/100))}${bad?`<br><span style="color:#b00">انتبه: ${bad} من الأصناف سعرها في عرض 3 أو 6 قطع أرخص من سعر الجملة بهذه النسبة.</span>`:""}`};
- $("#whp").oninput=ex;ex();
- $("#whb").onclick=async()=>{const v=P();if(!(v>0&&v<90))return toast("اكتب نسبة الخصم بين 1 و 89");const n=$("#whn").value.trim(),b=$("#whb");b.disabled=true;b.textContent="جارٍ الإنشاء…";
-  try{const r=await whNew(v);ls.set("ots_whpct",v);ls.set("ots_whc",[...M,{...r,n}]);drawWh();toast("✓ كلمة السر جاهزة: "+show(r.pw))}catch(err){b.disabled=false;b.textContent="إنشاء كلمة سر لمدة 24 ساعة";toast("تعذّر الإنشاء: "+(err.code||err.message))}};
+ const MP=whMap(),O=pxOpt(),Z=S.all.filter(p=>MP[p.id]);
+ $("#whx").innerHTML=Z.length?`<b>سعر الدستة = السعر المصري بالدينار × 12، بدون زيادة</b> (1 دينار = ${O.g||"؟"} جنيه)<br>${[...new Set([Z.find(p=>p.cat==="men"),Z.find(p=>p.cat==="women"),Z.find(p=>p.cat==="boys"),Z.find(p=>p.cat==="girls")])].filter(Boolean).map(p=>`${esc(p.name)}: <b>${money(MP[p.id])}</b>`).join("<br>")}<br><span style="color:var(--mute)">${Z.length} صنفاً. الأسعار تُثبّت للتاجر وقت إنشاء الكلمة.</span>`:"اكتب سعر الصرف في تبويب «الصرف» أولاً.";
+ $("#whb").onclick=async()=>{if(!Z.length)return toast("اكتب سعر الصرف أولاً");const n=$("#whn").value.trim(),b=$("#whb");b.disabled=true;b.textContent="جارٍ الإنشاء…";
+  try{const r=await whNew(MP);ls.set("ots_whc",[...M,{...r,n}]);drawWh();toast("✓ كلمة السر جاهزة: "+show(r.pw))}catch(err){b.disabled=false;b.textContent="إنشاء كلمة سر لمدة 24 ساعة";toast("تعذّر الإنشاء: "+(err.code||err.message))}};
  d.querySelectorAll("[data-wc]").forEach(b=>b.onclick=async()=>{const m=M.find(m=>m.i===b.dataset.wc);try{await navigator.clipboard.writeText(msg(m));toast("✓ تم النسخ")}catch(e){toast(show(m.pw))}});
  d.querySelectorAll("[data-wx]").forEach(b=>b.onclick=async()=>{if(!confirm("إيقاف كلمة السر هذه؟"))return;try{await whPut({...S.set.wh,L:S.set.wh.L.filter(e=>e.i!==b.dataset.wx)});drawWh();toast("تم الإيقاف")}catch(err){toast("تعذّر: "+(err.code||err.message))}});
  const o=$("#who");if(o)o.onclick=async()=>{if(!confirm("إغلاق قسم الجملة؟ تتوقف كل كلمات السر ويختفي القسم من المتجر."))return;try{await whPut(null);drawWh();toast("تم الإغلاق")}catch(err){toast("تعذّر: "+(err.code||err.message))}}}

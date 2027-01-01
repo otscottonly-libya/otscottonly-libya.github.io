@@ -507,9 +507,9 @@ const WHEND="انتهت مدة كلمة السر. اطلب كلمة جديدة �
 function whTick(){if(!WH)return true;if(WH.x>Date.now()){const t=$("#whl");if(t)t.textContent="تنتهي بعد "+whLeft(WH.x);return true}
  ls.set("ots_wh",null);whMode(null);closeLayer();S.whMsg=WHEND;if(location.hash==="#wholesale")route(true);else location.hash="#wholesale";return false}
 setInterval(whTick,2e4);addEventListener("visibilitychange",()=>{if(!document.hidden)whTick()});
-/* سعر الدستة = سعر القطعة × 12 بعد الخصم */
-function whP(p){const k=(p.packs||[]).filter(k=>+k.p>0).sort((a,b)=>(+a.q||1)-(+b.q||1))[0];
- const q={...p,packs:k?[{l:"دستة",q:12,p:num(+k.p/(+k.q||1)*12*(1-WH.pct/100)),pick:true}]:[],sizes:(p.sizes||[]).length>1?["مشكّل",...p.sizes]:p.sizes};
+/* أسعار الدستة تأتي جاهزة داخل كلمة السر المشفّرة: WH.m[رقم الصنف] */
+function whP(p){const v=+(WH.m||{})[p.id]||0;
+ const q={...p,packs:v>0?[{l:"دستة",q:12,p:v,pick:true}]:[],sizes:(p.sizes||[]).length>1?["مشكّل",...p.sizes]:p.sizes};
  if(p.px)Object.defineProperty(q,"px",{value:1});return q}
 function whMode(w){WH=w;S.cart=ls.get(CK(),[]);S.products=whList();
  if(w)S.cart=S.cart.filter(i=>{const k=((S.products.find(p=>p.id===i.pid)||{}).packs||[])[0];if(k)i.price=k.p;return k});const b=$("#whbar");b.hidden=!w;if(w){b.innerHTML=`قسم الجملة · الأسعار للدستة (12 قطعة)<br><span id="whl"></span> <button>خروج</button>`;b.querySelector("button").onclick=()=>{ls.set("ots_wh",null);whMode(null);toast("خرجت من قسم الجملة");if(location.hash==="#home")route(true);else location.hash="#home"}}saveCart();if(w)whTick()}
@@ -640,8 +640,8 @@ function pics(p){const L=PICS[p.src||p.id];if(!L||p.px)return p;const own=c=>c.i
 /* ================= الأسعار حسب سعر الصرف =================
    fx.g = كم جنيه مصري يساوي الدينار الليبي. fx.i مؤشر يبدأ من 1، يرتفع إذا جلب الدينار جنيهات أقل. كل صنف يحفظ مؤشر يوم كتابة سعره (fx0)، فالسعر اليوم = السعر × i ÷ fx0 */
 const fxI=()=>+(S.set.fx&&S.set.fx.i)||1;
-const fxR=(p,k,st)=>{p=+p||0;if(!(p>0)||Math.abs(k-1)<1e-9)return p;return Math.max(st,num(Math.round(p*k/st)*st))};
-const fxStep=()=>+(S.set.fx&&S.set.fx.r)||.5;
+const fxR=(p,k,st)=>{p=+p||0;if(!(p>0)||Math.abs(k-1)<1e-9)return p;return num(Math.ceil(p*k/st-1e-6)*st)};
+const fxStep=()=>1; /* التقريب دائماً إلى الدينار الأعلى */
 function fxApply(p){if(!p._b)Object.defineProperty(p,"_b",{value:{k:(p.packs||[]).map(k=>+k.p||0),x:+p.fx0||1}});
  const i=fxI(),st=fxStep();(p.packs||[]).forEach((k,n)=>{if(n<p._b.k.length)k.p=fxR(p._b.k[n],i/p._b.x,st)});p.fx0=i}
 function applyProducts(arr){
@@ -863,11 +863,11 @@ async function submitOrder(e){e.preventDefault();if(!whTick())return;const fd=Ob
  const btn=$("#send");btn.disabled=true;btn.textContent="جارٍ الإرسال…";
  const fee=+S.set.deliveryFee||0,F=famCalc(),st=subtotal();
  const no="OTS-"+Date.now().toString(36).toUpperCase().slice(-6);
- const o={no,...fd,items:S.cart.map(({key,ci,who,...i})=>i),subtotal:num(st),...(F.disc?{discount:F.disc,discountPct:F.pct}:{}),delivery:fee,total:num(st-F.disc+fee),status:"new",...(WH?{wholesale:true,whPct:WH.pct}:{}),demo:S.cart.some(i=>i.demo)};
+ const o={no,...fd,items:S.cart.map(({key,ci,who,...i})=>i),subtotal:num(st),...(F.disc?{discount:F.disc,discountPct:F.pct}:{}),delivery:fee,total:num(st-F.disc+fee),status:"new",...(WH?{wholesale:true}:{}),demo:S.cart.some(i=>i.demo)};
  let saved=false;
  if(S.fb){try{const {f,db}=S.fb;await f.addDoc(f.collection(db,"orders"),{...o,createdAt:f.serverTimestamp()});saved=true}catch(err){console.warn(err);
   /* إن رفضت قاعدة البيانات خانة الخصم يُكتب الخصم في الملاحظات */
-  if(o.items.some(i=>i.wn)||o.discount||o.wholesale)try{const {f,db}=S.fb,{discount,discountPct,wholesale,whPct,...q}=o;await f.addDoc(f.collection(db,"orders"),{...q,items:o.items.map(({wn,...i})=>wn?{...i,name:i.name+" ["+wn+"]"}:i),notes:[wholesale?"طلب جملة (خصم "+whPct+"%)":"",o.notes,discount?"خصم العائلة "+discountPct+"% = "+money(discount):""].filter(Boolean).join(" — "),createdAt:f.serverTimestamp()});saved=true}catch(e2){console.warn(e2)}}}
+  if(o.items.some(i=>i.wn)||o.discount||o.wholesale)try{const {f,db}=S.fb,{discount,discountPct,wholesale,...q}=o;await f.addDoc(f.collection(db,"orders"),{...q,items:o.items.map(({wn,...i})=>wn?{...i,name:i.name+" ["+wn+"]"}:i),notes:[wholesale?"طلب جملة":"",o.notes,discount?"خصم العائلة "+discountPct+"% = "+money(discount):""].filter(Boolean).join(" — "),createdAt:f.serverTimestamp()});saved=true}catch(e2){console.warn(e2)}}}
  const wa=S.set.whatsapp;
  if(!saved&&!wa){btn.disabled=false;btn.textContent="تأكيد الطلب";return toast("تعذّر الإرسال، تحقق من الإنترنت وحاول مجدداً")}
  S.cart=[];saveCart();
