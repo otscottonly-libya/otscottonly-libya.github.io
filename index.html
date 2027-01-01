@@ -739,7 +739,8 @@ function renderWelcome(){const s=S.set,home=location.origin+location.pathname+(S
  document.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{const [k,n,u]=L[+b.dataset.sh];shareUrl("OTS Cotton — "+n,k==="ots"?home+"#home":u)})}
 const PH={men:"cat-men.jpg",women:"cat-women.jpg"};
 /* صورة القسم: التي رفعها المدير من هاتفه، وإلا الأصلية */
-const catImg=c=>{const m=(S.set.cimg||{})[c.k];if(m&&/^fs:\w+$/.test(m.i||""))return `<img class="${m.f?"ph1":"ph2"}${m.w?" wh":""}" data-fs="${m.i.slice(3)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
+const catImg=c=>{const m=(S.set.cimg||{})[c.k];if(m&&/^data:image\/[\w+.-]+;base64,[\w+\/=]+$/.test(m.d||""))return `<img class="${m.f?"ph1":"ph2"}${m.w?" wh":""}" src="${m.d}" alt="">`;
+ if(m&&/^fs:\w+$/.test(m.i||""))return `<img class="${m.f?"ph1":"ph2"}${m.w?" wh":""}" data-fs="${m.i.slice(3)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
  return `<img class="${PH[c.k]?"ph1":"dr"}" src="${PH[c.k]||gsvg(c.shape,c.hex).replace(/%3Crect.*?%2F%3E%3Cellipse.*?%2F%3E/,"")}" alt="">`};
 function renderHome(){const P=S.products;
  const top=P.filter(p=>p.top),best=(top.length?top:P).slice(0,14),fee=+S.set.deliveryFee||0;
