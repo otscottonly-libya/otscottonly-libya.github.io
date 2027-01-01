@@ -253,6 +253,9 @@ body{background:#fff}
 .cat{height:auto;aspect-ratio:1065/862;border-radius:0;box-shadow:none;align-items:center}
 .cat img.ph1{inset:0;left:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
 .cat img.dr{left:3%;height:96%;bottom:2%}
+.cat img.ph2{left:0;right:auto;top:0;bottom:0;width:58%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:normal}
+.cat img.ph2.wh{mix-blend-mode:multiply;object-fit:contain;object-position:50% 100%;height:96%;top:4%}
+.cat img.ph1.wh{mix-blend-mode:multiply}
 .cat .t{padding:0 18px;width:45%}
 .cat .t b{font-size:25px;color:#333;line-height:1.2}.cat .t span{font-size:15px;letter-spacing:0;color:#444}
 .cat .t em{display:block;border-radius:0;border:2px solid #c4261d;color:#c4261d;background:none;text-align:center;font-size:15px;padding:7px 4px;margin-top:18px}
@@ -735,10 +738,13 @@ function renderWelcome(){const s=S.set,home=location.origin+location.pathname+(S
  $("#wshr").onclick=()=>shareUrl("OTS Cotton",home);
  document.querySelectorAll("[data-sh]").forEach(b=>b.onclick=()=>{const [k,n,u]=L[+b.dataset.sh];shareUrl("OTS Cotton — "+n,k==="ots"?home+"#home":u)})}
 const PH={men:"cat-men.jpg",women:"cat-women.jpg"};
+/* صورة القسم: التي رفعها المدير من هاتفه، وإلا الأصلية */
+const catImg=c=>{const m=(S.set.cimg||{})[c.k];if(m&&/^fs:\w+$/.test(m.i||""))return `<img class="${m.f?"ph1":"ph2"}${m.w?" wh":""}" data-fs="${m.i.slice(3)}" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">`;
+ return `<img class="${PH[c.k]?"ph1":"dr"}" src="${PH[c.k]||gsvg(c.shape,c.hex).replace(/%3Crect.*?%2F%3E%3Cellipse.*?%2F%3E/,"")}" alt="">`};
 function renderHome(){const P=S.products;
  const top=P.filter(p=>p.top),best=(top.length?top:P).slice(0,14),fee=+S.set.deliveryFee||0;
  $("#app").innerHTML=`<a class="banner" href="#c/all"><img src="hero.jpg" alt="OTS Cotton Wear"></a><div class="wrap">${famT().length?`<a class="fb0" href="#family"><div><b>تسوّق لعائلتك</b><span>اختر لك ولزوجتك وأولادك في طلب واحد، وخذ خصماً يصل إلى ${Math.max(...famT().map(t=>t[1]))}%</span></div><em>ابدأ الآن</em></a>`:""}${whOn()&&!WH?`<a class="wb0" href="#wholesale"><span>تاجر؟ أسعار خاصة بالدستة</span><b>دخول الجملة</b></a>`:""}
- <div class="cats">${CATS.map(c=>`<a class="cat" href="#c/${c.k}" style="background:${c.bg}"><img class="${PH[c.k]?"ph1":"dr"}" src="${PH[c.k]||gsvg(c.shape,c.hex).replace(/%3Crect.*?%2F%3E%3Cellipse.*?%2F%3E/,"")}" alt=""><div class="t"><b>${c.en}</b><span>${c.n}</span><em>تسوق الآن ←</em></div></a>`).join("")}</div>
+ <div class="cats">${CATS.map(c=>`<a class="cat" href="#c/${c.k}" style="background:${c.bg}">${catImg(c)}<div class="t"><b>${c.en}</b><span>${c.n}</span><em>تسوق الآن ←</em></div></a>`).join("")}</div>
  <div class="boxes"><div>${ic('<path d="M3 6h11v10H3zM14 9h4l3 4v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>')}<h3>الدفع والتسليم</h3><p>الدفع نقداً عند الاستلام${fee?"\nالتوصيل: "+money(fee):""}</p></div>
  <div>${ic('<path d="M20 12a8 8 0 1 1-2.500-5.800"/><path d="M20 3v5h-5"/>')}<h3>الإرجاع والاسترداد</h3><p>${esc(S.set.returns||"لا يُسمح باستبدال أو استرجاع المنتجات التي تم شراؤها، لحماية المستهلك، إلا إذا وصلتك قطعة معيبة أو مختلفة عن طلبك، فتواصل معنا عند الاستلام.")}</p></div>
  <div>${ic('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}<h3>سياسة الخصوصية</h3><p>نستعمل اسمك ورقمك وعنوانك لتجهيز طلبك وتوصيله.</p></div></div>

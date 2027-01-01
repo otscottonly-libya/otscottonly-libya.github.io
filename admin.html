@@ -256,6 +256,16 @@ footer .adm{display:block;text-align:center;color:#7b6c70;font-size:12px;margin-
 /* خط العناوين */
 h1,h2,h3,.brand,.cat .t b,.chip,.pc .nm,.pc .pr,.sec h2,.pd h2,.lbl,.pk b,.pk span,.btn,.tabs button,.drawer h2,.sum .tt,footer h3{font-family:var(--f)}
 .pc .nm{font-weight:700;font-size:16px}.chip{font-weight:700}
+.cig{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:360px){.cig{grid-template-columns:1fr}}
+.cig .cat{display:flex;height:auto;aspect-ratio:1065/862;border-radius:10px;box-shadow:none;align-items:center;position:relative;overflow:hidden}
+.cig .cat img{position:absolute}.cig .cat img.ph1{inset:0;left:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:normal}
+.cig .cat img.dr{left:3%;height:96%;bottom:2%;width:auto;mix-blend-mode:multiply}
+.cig .cat img.ph2{left:0;right:auto;top:0;bottom:0;width:58%;height:100%;object-fit:cover;object-position:50% 20%;mix-blend-mode:normal}
+.cig .cat img.ph2.wh{mix-blend-mode:multiply;object-fit:contain;object-position:50% 100%;height:96%;top:4%}
+.cig .cat img.ph1.wh{mix-blend-mode:multiply}
+.cig .cat .t{position:relative;margin-right:10px;padding:0;width:40%;text-align:right;color:#333;font-weight:800;font-size:16px}
+.cig .ac{display:flex;flex-direction:column;gap:6px;margin-top:8px}.cig .ac .mini{width:100%;height:44px;font-size:14px;color:var(--ink,#222);display:grid;place-items:center;cursor:pointer;margin:0}
+.cig .ac .up1{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 </head>
 <body>
@@ -1087,9 +1097,22 @@ async function drawStaff(){const b=$("#stf");if(!b)return;const {f,db,au,a}=S.fb
   t.disabled=true;t.textContent="جارٍ الإنشاء…";
   try{const id=await mkAcc(m,w);if((S.sellers||[]).some(x=>x.id===id))throw{message:"هذا البريد لبائع. استعمل بريداً آخر للمساعد"};await f.setDoc(f.doc(db,"staff",id),{name:n,email:m,on:true,at:Date.now()});toast("✓ حساب «"+n+"» جاهز");drawStaff()}
   catch(e){t.disabled=false;t.textContent="إنشاء حساب المساعد";toast(e.code?accErr(e):e.message)}}}
+/* صور الأقسام في الصفحة الرئيسية: تُرفع من استوديو الهاتف */
+const PHC={men:"cat-men.jpg",women:"cat-women.jpg"};
+const catImg=c=>{const m=(S.set.cimg||{})[c.k];return m&&m.i?`<img class="${m.f?"ph1":"ph2"}${m.w?" wh":""}" data-fs="${esc(m.i.slice(3))}" alt="">`:`<img class="${PHC[c.k]?"ph1":"dr"}" src="${PHC[c.k]||gsvg(c.shape,c.hex).replace(/%3Crect.*?%2F%3E%3Cellipse.*?%2F%3E/,"")}" alt="">`};
+/* هل خلفية الصورة بيضاء؟ نفحص الحافة العليا والجانبين */
+const whiteBg=im=>{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d");x.drawImage(im,0,0,40,40);const d=x.getImageData(0,0,40,40).data;let n=0,w=0;for(let i=0;i<40;i++)for(const [a,b] of [[i,0],[0,i*.6|0],[39,i*.6|0]]){const q=(b*40+a)*4;n++;if(Math.min(d[q],d[q+1],d[q+2])>236)w++}return w/n>.85};
+async function cimgSave(k,v,msg){const {f,db}=S.fb;await f.setDoc(f.doc(db,"settings","main"),{cimg:{[k]:v}},{merge:true});S.set.cimg={...(S.set.cimg||{}),[k]:v};drawCimg();toast(msg)}
+function drawCimg(){const b=$("#cib");if(!b)return;const C=S.set.cimg||{},L=["boys","girls","men","women"].map(k=>CATS.find(c=>c.k===k));
+ b.innerHTML=`<h4 style="margin:0">صور الأقسام في الصفحة الرئيسية</h4><p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">اضغط «اختر صورة» وخذها من استوديو هاتفك. تظهر في المتجر مباشرة.</p><div class="cig">${L.map(c=>{const m=C[c.k];return `<div><div class="cat" style="background:${c.bg}">${catImg(c)}<div class="t">${c.n}</div></div><div class="ac"><label class="mini up1"><span>${m?"غيّر الصورة":"اختر صورة"}</span><input type="file" accept="image/*" data-ci="${c.k}" hidden></label>${m?`<button type="button" class="mini" data-cm="${c.k}">${m.f?"اجعلها في الجانب":"املأ البطاقة كلها"}</button><button type="button" class="mini" data-cr="${c.k}">رجوع للصورة الأصلية</button>`:""}</div></div>`}).join("")}</div>`;hydrate(b);
+ const bad=e=>toast("تعذّر الحفظ: "+(e.code||e.message));
+ b.querySelectorAll("[data-ci]").forEach(x=>x.onchange=async()=>{const fl=x.files[0];if(!fl)return;const sp=x.parentElement.querySelector("span");sp.textContent="جارٍ الرفع…";x.disabled=true;try{const i=await uploadImg(fl),im=await loadIm(IMC[i.slice(3)]);if(!im)throw new Error("صورة غير صالحة");await cimgSave(x.dataset.ci,{i,f:im.naturalWidth/im.naturalHeight>1.1,w:whiteBg(im)},"✓ الصورة ظهرت في المتجر")}catch(e){drawCimg();bad(e)}});
+ b.querySelectorAll("[data-cm]").forEach(x=>x.onclick=async()=>{x.disabled=true;const k=x.dataset.cm,m=S.set.cimg[k];try{await cimgSave(k,{...m,f:!m.f},"✓ تم")}catch(e){x.disabled=false;bad(e)}});
+ b.querySelectorAll("[data-cr]").forEach(x=>x.onclick=async()=>{x.disabled=true;try{await cimgSave(x.dataset.cr,null,"✓ رجعت الصورة الأصلية")}catch(e){x.disabled=false;bad(e)}})}
 function drawSettings(){const s=S.set;const ab=$("#ab");
  const fld=(k,l,ph="",t="input",x="")=>t==="ta"?`<label>${l}<textarea name="${k}" rows="3" placeholder="${esc(ph)}">${esc(s[k]||"")}</textarea></label>`:`<label>${l}<input name="${k}" value="${esc(/^fam\d$/.test(k)&&!+s[k]?"":s[k]??"")}" placeholder="${esc(ph)}" ${x}></label>`;
  ab.innerHTML=`<div class="box f" id="mcb"><h4 style="margin:0">ألوان الـ3 والـ6 قطع</h4><div class="mco">${[[0,"السماح بالتكرار","الزبون يكرر اللون كما يريد"],[1,"منع التكرار","كل لون مرة واحدة في الـ3، ومرتان على الأكثر في الـ6"]].map(([v,l,d])=>`<button type="button" data-ml="${v}" aria-pressed="${!!s.mcLimit===!!v}" class="${!!s.mcLimit===!!v?"on":""}"><b>${!!s.mcLimit===!!v?"✓ ":""}${l}</b><span>${d}</span></button>`).join("")}</div><p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">إذا كانت ألوان الصنف قليلة ولا تكفي العدد، يُسمح بالتكرار فيه بقدر ما يكمل العدد فقط.</p></div>
+ ${isStaff()?"":`<div class="box f" id="cib"></div>`}
  ${isStaff()?"":`<div class="box f" id="stf"></div>`}
  ${isStaff()?"":`<form class="box f" id="sf">
  <h4 style="margin:0">التواصل</h4>
@@ -1113,7 +1136,7 @@ function drawSettings(){const s=S.set;const ab=$("#ab");
  ${fld("tiktok","رابط TikTok","","input",'dir="ltr"')}
  ${fld("telegram","رابط Telegram","","input",'dir="ltr"')}
  ${fld("facebook","رابط Facebook","","input",'dir="ltr"')}
- <button class="btn" id="sb">حفظ الإعدادات</button></form>`}`;drawWh();if(!isStaff())drawStaff();
+ <button class="btn" id="sb">حفظ الإعدادات</button></form>`}`;drawWh();if(!isStaff()){drawCimg();drawStaff()}
  ab.querySelectorAll("[data-ml]").forEach(b=>b.onclick=async()=>{const v=b.dataset.ml==="1";if(!!S.set.mcLimit===v)return;b.disabled=true;try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),{mcLimit:v},{merge:true});S.set.mcLimit=v;drawSettings();toast(v?"✓ تكرار اللون ممنوع الآن":"✓ تكرار اللون مسموح الآن")}catch(err){b.disabled=false;toast("تعذّر الحفظ: "+(err.code||err.message))}});
  if(isStaff())return;
  $("#sf").onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target).entries());for(const k in fd)fd[k]=String(fd[k]).trim();
