@@ -232,7 +232,7 @@ footer .adm{display:block;text-align:center;color:#7b6c70;font-size:12px;margin-
 .pr-row .in span{color:var(--mute);font-size:12.5px}
 .pr-row button{height:36px;padding:0 10px;border-radius:9px;border:1.5px solid var(--line);font-weight:700;font-size:13px;background:#fff}
 .off{opacity:.45}
-.ed .rw{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.ed .rw,#sf .rw{display:grid;gap:8px;grid-template-columns:1fr 1fr}
 .ed h4{margin:16px 0 6px;font-size:15px}
 .swb{width:44px;height:44px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);flex:none}
 .fpick{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;display:flex;align-items:flex-end;justify-content:center}
@@ -1113,7 +1113,7 @@ function drawCimg(){const b=$("#cib");if(!b)return;const C=S.set.cimg||{},L=["bo
  b.querySelectorAll("[data-cm]").forEach(x=>x.onclick=async()=>{x.disabled=true;const k=x.dataset.cm,m=S.set.cimg[k];try{await cimgSave(k,{...m,f:!m.f},"✓ تم")}catch(e){x.disabled=false;bad(e)}});
  b.querySelectorAll("[data-cr]").forEach(x=>x.onclick=async()=>{x.disabled=true;try{await cimgSave(x.dataset.cr,null,"✓ رجعت الصورة الأصلية")}catch(e){x.disabled=false;bad(e)}})}
 function drawSettings(){const s=S.set;const ab=$("#ab");
- const fld=(k,l,ph="",t="input",x="")=>t==="ta"?`<label>${l}<textarea name="${k}" rows="3" placeholder="${esc(ph)}">${esc(s[k]||"")}</textarea></label>`:`<label>${l}<input name="${k}" value="${esc(/^fam\d$/.test(k)&&!+s[k]?"":s[k]??"")}" placeholder="${esc(ph)}" ${x}></label>`;
+ const fld=(k,l,ph="",t="input",x="")=>t==="ta"?`<label>${l}<textarea name="${k}" rows="3" placeholder="${esc(ph)}">${esc(s[k]||"")}</textarea></label>`:`<label>${l}<input name="${k}" value="${esc(/^f[vp]\d$/.test(k)&&!+s[k]?"":s[k]??"")}" placeholder="${esc(ph)}" ${x}></label>`;
  ab.innerHTML=`<div class="box f" id="mcb"><h4 style="margin:0">ألوان الـ3 والـ6 قطع</h4><div class="mco">${[[0,"السماح بالتكرار","الزبون يكرر اللون كما يريد"],[1,"منع التكرار","كل لون مرة واحدة في الـ3، ومرتان على الأكثر في الـ6"]].map(([v,l,d])=>`<button type="button" data-ml="${v}" aria-pressed="${!!s.mcLimit===!!v}" class="${!!s.mcLimit===!!v?"on":""}"><b>${!!s.mcLimit===!!v?"✓ ":""}${l}</b><span>${d}</span></button>`).join("")}</div><p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">إذا كانت ألوان الصنف قليلة ولا تكفي العدد، يُسمح بالتكرار فيه بقدر ما يكمل العدد فقط.</p></div>
  ${isStaff()?"":`<div class="box f" id="cib"></div>`}
  ${isStaff()?"":`<div class="box f" id="stf"></div>`}
@@ -1125,10 +1125,8 @@ function drawSettings(){const s=S.set;const ab=$("#ab");
  ${fld("deliveryFee","سعر التوصيل ("+CUR+") — اتركه 0 إن كان يحدد عند التأكيد","0","input",'inputmode="decimal"')}
  ${fld("deliveryNote","ملاحظة التوصيل","مثال: التوصيل خلال 2–4 أيام")}
  <h4 style="margin:8px 0 0">تسوّق لعائلتك — نسبة الخصم %</h4>
- <p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">يُحسب حسب عدد الأفراد الذين اختار لهم الزبون قطعة على الأقل. اترك الخانات فارغة لإخفاء القسم من المتجر.</p>
- ${fld("fam2","خصم فردين %","مثال: 5","input",'inputmode="decimal"')}
- ${fld("fam3","خصم 3 أفراد %","مثال: 10","input",'inputmode="decimal"')}
- ${fld("fam4","خصم 4 أفراد فأكثر %","مثال: 15","input",'inputmode="decimal"')}
+ <p style="margin:0;color:var(--mute);font-size:13.5px;line-height:1.7">الخصم حسب قيمة مشتريات العائلة، لا عدد الأفراد. في كل سطر اكتب المبلغ ونسبته. اترك الخانات كلها فارغة لإخفاء القسم من المتجر.</p>
+ ${[1,2,3].map(i=>`<div class="rw">${fld("fv"+i,"إذا اشترى بـ ("+CUR+")","مثال: "+[100,200,300][i-1],"input",'inputmode="decimal"')}${fld("fp"+i,"ينال خصماً %","مثال: "+[3,5,8][i-1],"input",'inputmode="decimal"')}</div>`).join("")}
  <h4 style="margin:8px 0 0">النصوص</h4>
  ${fld("notice","شريط إعلان أعلى الموقع (اختياري)","مثال: توصيل مجاني للطلبات فوق 200 د.ل")}
  ${fld("about","نبذة عن الوكالة","","ta")}
@@ -1144,7 +1142,8 @@ function drawSettings(){const s=S.set;const ab=$("#ab");
  if(isStaff())return;
  $("#sf").onsubmit=async e=>{e.preventDefault();const fd=Object.fromEntries(new FormData(e.target).entries());for(const k in fd)fd[k]=String(fd[k]).trim();
   fd.whatsapp=fd.whatsapp.replace(/\D/g,"");fd.deliveryFee=num(fd.deliveryFee);
-  for(const k of ["fam2","fam3","fam4"]){const v=fd[k].replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫",".").replace(/[%٪\s]/g,"");if(v!==""&&!(+v>=0&&+v<=90))return toast("نسبة الخصم تكون بين 0 و 90");fd[k]=v===""?0:num(v)}
+  {const N=v=>v.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("٫",".").replace(/[%٪\s]/g,""),R=[];for(const i of [1,2,3]){const v=N(fd["fv"+i]),q=N(fd["fp"+i]);if((v!==""&&!(+v>=0))||(q!==""&&!(+q>=0&&+q<=90)))return toast("خصم العائلة: اكتب أرقاماً فقط، والنسبة بين 0 و 90");if((+v>0)!==(+q>0))return toast("خصم العائلة: اكتب المبلغ والنسبة معاً في السطر "+i);fd["fv"+i]=num(+v||0);fd["fp"+i]=num(+q||0);if(+v>0)R.push([+v,+q])}
+   R.sort((a,b)=>a[0]-b[0]);if(R.some((x,i)=>i&&(x[0]===R[i-1][0]||x[1]<=R[i-1][1])))return toast("خصم العائلة: المبلغ الأكبر يحتاج نسبة أكبر")}
   const b=$("#sb");b.disabled=true;
   try{await S.fb.f.setDoc(S.fb.f.doc(S.fb.db,"settings","main"),fd,{merge:true});S.set={...S.set,...fd};applyProducts(S.all);toast("✓ تم حفظ الإعدادات")}catch(err){toast("تعذّر الحفظ: "+(err.code||err.message))}b.disabled=false}}
 

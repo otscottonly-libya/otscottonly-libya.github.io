@@ -543,25 +543,26 @@ function renderWh(){if(!whOn()){location.hash="#home";return}if(WH){location.has
 const FK=[["men","رجال","رجل"],["women","سيدات","سيدة"],["boys","أولاد","ولد"],["girls","بنات","بنت"]];
 const FM={n:{men:1,women:1,boys:0,girls:0},step:1,cur:"",sub:"",...ls.get("ots_fam",{})};
 const famSave=()=>ls.set("ots_fam",{n:FM.n,step:FM.step,cur:FM.cur});
-const famT=()=>WH?[]:[[2,+S.set.fam2||0],[3,+S.set.fam3||0],[4,+S.set.fam4||0]].filter(t=>t[1]>0&&t[1]<=90);
+/* الخصم حسب قيمة مشتريات العائلة: [المبلغ، النسبة] */
+const famT=()=>WH?[]:[1,2,3].map(i=>[+S.set["fv"+i]||0,+S.set["fp"+i]||0]).filter(t=>t[0]>0&&t[1]>0&&t[1]<=90).sort((a,b)=>a[0]-b[0]);
 const famP=()=>FK.flatMap(([k,,l])=>Array.from({length:FM.n[k]||0},(_,i)=>({id:k+(i+1),k,l:FM.n[k]>1?l+" "+(i+1):l})));
 function famCalc(){const L=S.cart.filter(i=>i.who),T=famT(),n=new Set(L.map(i=>i.who)).size,sum=L.reduce((a,i)=>a+i.price*i.qty,0);
- const pct=T.filter(t=>t[0]<=n).reduce((m,t)=>Math.max(m,t[1]),0);return{n,sum,pct,disc:num(sum*pct/100),next:T.find(t=>t[0]>n&&t[1]>pct)}}
+ const pct=T.filter(t=>t[0]<=sum).reduce((m,t)=>Math.max(m,t[1]),0);return{n,sum,pct,disc:num(sum*pct/100),next:T.find(t=>t[0]>sum&&t[1]>pct)}}
 /* عند تغيير عدد الأفراد: تتحدث الأسماء، وقطع من حُذف تبقى في السلة بدون خصم */
 function famSync(){const P=famP();S.cart.forEach(i=>{if(!i.who)return;const m=P.find(x=>x.id===i.who);if(m)i.wn=m.l;else{delete i.who;delete i.wn;i.key=i.key.split("|").slice(0,4).join("|")}});
  const K={};S.cart=S.cart.filter(i=>{if(K[i.key]){K[i.key].qty+=i.qty;return false}K[i.key]=i;return true})}
-const famTiers=n=>`<div class="tiers">${famT().map(([k,v],i,T)=>`<div class="${n>=k&&!(T[i+1]&&n>=T[i+1][0])?"on":""}"><b>${v}%</b>${k===2?"فردان":k===3?"3 أفراد":"4 أفراد فأكثر"}</div>`).join("")}</div>`;
+const famTiers=n=>`<div class="tiers">${famT().map(([k,v],i,T)=>`<div class="${n>=k&&!(T[i+1]&&n>=T[i+1][0])?"on":""}"><b>${v}%</b>من ${money(k)}</div>`).join("")}</div>`;
 const famImg=k=>PH[k]||gsvg(CATS.find(c=>c.k===k).shape,CATS.find(c=>c.k===k).hex);
 function renderFamily(){document.body.classList.add("fm");const P=famP();
  if(!famT().length){location.hash="#home";return}
  if(FM.step===2&&!P.length)FM.step=1;
  const head=`<div class="hd1"><h1>تسوّق لعائلتك</h1></div><div class="crumb"><div class="wrap"><a href="#home">الصفحة الرئيسية</a> ‹ <span>تسوّق لعائلتك</span></div></div>`;
  if(FM.step!==2){
-  $("#app").innerHTML=head+`<div class="wrap fam">${famTiers(0)}<h2>من في عائلتك؟</h2><p class="lead">حدد العدد، ثم اختر لكل فرد ملابسه. كلما زاد الأفراد زاد الخصم.</p>
+  $("#app").innerHTML=head+`<div class="wrap fam">${famTiers(0)}<h2>من في عائلتك؟</h2><p class="lead">حدد العدد، ثم اختر لكل فرد ملابسه. الخصم حسب قيمة مشترياتك: كلما زادت زاد الخصم.</p>
   ${FK.map(([k,pl])=>`<div class="fr"><img src="${famImg(k)}" alt=""><b>${pl}</b><div class="stp"><button data-u="${k}" aria-label="زيادة ${pl}">+</button><b id="n-${k}">${FM.n[k]}</b><button data-d="${k}" aria-label="إنقاص ${pl}">−</button></div></div>`).join("")}
   <button class="addb full" id="fgo"></button></div>${footer()}`;
-  const up=()=>{const c=famP().length,t=famT().filter(x=>x[0]<=c).pop();FK.forEach(([k])=>{$("#n-"+k).textContent=FM.n[k];$(`[data-d="${k}"]`).disabled=!FM.n[k];$(`[data-u="${k}"]`).disabled=FM.n[k]>=9});
-   $(".tiers").outerHTML=famTiers(c);const g=$("#fgo");g.disabled=!c;g.textContent=!c?"حدد عدد الأفراد":t?`ابدأ الاختيار · خصم ${t[1]}%`:"ابدأ الاختيار"};
+  const up=()=>{const c=famP().length;FK.forEach(([k])=>{$("#n-"+k).textContent=FM.n[k];$(`[data-d="${k}"]`).disabled=!FM.n[k];$(`[data-u="${k}"]`).disabled=FM.n[k]>=9});
+   const g=$("#fgo");g.disabled=!c;g.textContent=!c?"حدد عدد الأفراد":"ابدأ الاختيار"};
   document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{FM.n[b.dataset.u]++;up()});
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{FM.n[b.dataset.d]--;up()});
   $("#fgo").onclick=()=>{FM.step=2;famSync();FM.cur=(famP().find(x=>!S.cart.some(i=>i.who===x.id))||famP()[0]).id;FM.sub="";famSave();saveCart();renderFamily();scrollTo(0,0)};
@@ -579,10 +580,10 @@ function famGrid(){const c=famP().find(x=>x.id===FM.cur);const B=S.products.filt
  const L=B.filter(p=>!FM.sub||p.sub===FM.sub).sort((a,b)=>(firstPack(b).p>0?1:0)-(firstPack(a).p>0?1:0));
  $("#fg").innerHTML=L.length?L.map(card).join(""):`<div class="empty" style="grid-column:1/-1">لا توجد أصناف في هذا القسم حالياً</div>`;hydrate($("#fg"))}
 function famBar(){const P=famP(),c=P.find(x=>x.id===FM.cur)||P[0],F=famCalc(),cnt=id=>S.cart.reduce((a,i)=>a+(i.who===id?i.qty:0),0);
- $("#ft").innerHTML=famTiers(F.n);$("#fh").textContent="اختر لل"+c.l;
+ $("#ft").innerHTML=famTiers(F.sum);$("#fh").textContent="اختر لل"+c.l;
  $("#fw").innerHTML=P.map(x=>{const n=cnt(x.id);return`<button data-w="${x.id}" class="${x.id===c.id?"on":""} ${n?"ok":""}" aria-pressed="${x.id===c.id}">${x.l}<small>${n?"✓ "+(n===1?"قطعة":n===2?"قطعتان":n<11?n+" قطع":n+" قطعة"):"لم تختر بعد"}</small></button>`}).join("");
- const k=P.indexOf(c),nx=[...P.slice(k+1),...P.slice(0,k)].find(x=>!cnt(x.id)),nt=F.next&&P.length>=F.next[0]?F.next:null,left=nt?nt[0]-F.n:0;
- const more=nt?`اختر ${left===1?"لفرد آخر":left===2?"لفردين":"لـ "+left+" أفراد"} ليصبح الخصم <b>${nt[1]}%</b>`:"";
+ const k=P.indexOf(c),nx=[...P.slice(k+1),...P.slice(0,k)].find(x=>!cnt(x.id)),nt=F.next;
+ const more=nt?F.sum?`أضف بـ <b>${money(num(nt[0]-F.sum))}</b> ليصبح الخصم <b>${nt[1]}%</b>`:`خصم <b>${nt[1]}%</b> عند الشراء بـ ${money(nt[0])} فأكثر`:"";
  const tot=F.sum-F.disc;
  $("#fbar").innerHTML=`<div class="in"><p>${F.pct?`خصم العائلة <b>${F.pct}%</b>، وفّرت <b>${money(F.disc)}</b>${more?"<br>"+more:""}`:more||"اختر قطع عائلتك"}</p>
  <div class="bt">${nx&&cnt(c.id)?`<button class="pri" id="fnx">التالي: ${nx.l}</button>`:""}${F.sum?`<button id="fct" class="${nx&&cnt(c.id)?"":"pri"}">السلة · ${money(tot)}</button>`:""}</div></div>`;
