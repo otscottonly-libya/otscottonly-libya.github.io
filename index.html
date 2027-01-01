@@ -353,7 +353,7 @@ body.fm .tip{display:none}
 .ldg i{width:38px;height:38px;border-radius:50%;border:3px solid #eadfe0;border-top-color:#B41F25;animation:ldg 1s linear infinite}@keyframes ldg{to{transform:rotate(1turn)}}
 @media(min-width:800px){.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}}
 .cpk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}.cpk button{min-height:46px;border:1.5px solid #ddd;background:#fff;padding:4px 2px;line-height:1.35;text-align:center}.cpk b{display:block;font-size:13.5px}.cpk span{display:block;font-size:13px;color:#c4261d;font-weight:700}.cpk .on{border-color:#c4261d;background:#fff5f5;box-shadow:inset 0 0 0 .5px #c4261d}
-.mc{border:1.5px solid #e3d9db;padding:12px;margin-top:14px;background:#fff}.ql .mc{margin-top:0}.mch{display:flex;justify-content:space-between;align-items:center;font-size:15.5px}.mch span{font-weight:700;color:#c4261d}.mcs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.mcs>*{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;padding:0}.mcs span{border:2px dashed #bbb;color:#777;font-weight:700}.mcs button i{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #999;display:block}.mcs u{position:absolute;top:-5px;left:-5px;width:19px;height:19px;border-radius:50%;background:#222;color:#fff;font-size:11px;line-height:19px;text-decoration:none;text-align:center}.mc p{margin:0 0 10px;font-size:13.5px;color:#555;line-height:1.6}.mc .sw i{position:relative}.mc .sw em{position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;border-radius:10px;background:#c4261d;color:#fff;font-style:normal;font-size:12.5px;font-weight:700;line-height:20px;text-align:center;border:1.5px solid #fff}.mc .sw.full button:not(.on){opacity:.45}.mc p.mcw{margin:10px 0 0;padding-top:8px;border-top:1px solid #eee;color:#222;font-weight:600}.qf .btn.wt{background:#e9e3e4;color:#333}
+.mc{border:1.5px solid #e3d9db;padding:12px;margin-top:14px;background:#fff}.ql .mc{margin-top:0}.mch{display:flex;justify-content:space-between;align-items:center;font-size:15.5px}.mch span{font-weight:700;color:#c4261d}.mcs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}.mcs>*{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;padding:0}.mcs span{border:2px dashed #bbb;color:#777;font-weight:700}.mcs button i{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1.5px #999;display:block}.mcs u{position:absolute;top:-5px;left:-5px;width:19px;height:19px;border-radius:50%;background:#222;color:#fff;font-size:11px;line-height:19px;text-decoration:none;text-align:center}.mc p{margin:0 0 10px;font-size:13.5px;color:#555;line-height:1.6}.mc .sw i{position:relative}.mc .sw em{position:absolute;top:-7px;left:-7px;min-width:20px;height:20px;border-radius:10px;background:#c4261d;color:#fff;font-style:normal;font-size:12.5px;font-weight:700;line-height:20px;text-align:center;border:1.5px solid #fff}.mc .sw button.mx i{opacity:.55}.mc .sw.full button:not(.on){opacity:.45}.mc p.mcw{margin:10px 0 0;padding-top:8px;border-top:1px solid #eee;color:#222;font-weight:600}.qf .btn.wt{background:#e9e3e4;color:#333}
 /* زر السلة في البطاقة */
 .qa{order:9;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:8px;border:1.5px solid #c4261d;color:#c4261d;background:#fff;font-family:var(--f);font-weight:700;font-size:14.5px;white-space:nowrap}.qa svg{width:19px;height:19px;flex:none}.qa:active{background:#c4261d;color:#fff}
 @media(max-width:340px){.qa{font-size:13px;gap:5px}}
@@ -522,7 +522,7 @@ function whP(p){const v=+(WH.m||{})[p.id]||0;
  if(p.px)Object.defineProperty(q,"px",{value:1});return q}
 function whMode(w){WH=w;S.cart=ls.get(CK(),[]);S.products=whList();
  if(w)S.cart=S.cart.filter(i=>{const k=((S.products.find(p=>p.id===i.pid)||{}).packs||[])[0];if(k)i.price=k.p;return k});const b=$("#whbar");b.hidden=!w;if(w){b.innerHTML=`قسم الجملة · الأسعار للدستة (12 قطعة)<br><span id="whl"></span> <button>خروج</button>`;b.querySelector("button").onclick=()=>{ls.set("ots_wh",null);whMode(null);toast("خرجت من قسم الجملة");if(location.hash==="#home")route(true);else location.hash="#home"}}saveCart();if(w)whTick()}
-const whList=()=>{const a=S.demo?DEMO:S.all.filter(p=>p.active!==false);return WH?a.map(whP):a};
+const whList=()=>{const a=S.demo?DEMO:S.all.filter(avail);return WH?a.map(whP):a};
 function renderWh(){if(!whOn()){location.hash="#home";return}if(WH){location.hash="#c/all";return}
  $("#app").innerHTML=`<div class="hd1"><h1>قسم الجملة</h1></div><div class="crumb"><div class="wrap"><a href="#home">الصفحة الرئيسية</a> ‹ <span>قسم الجملة</span></div></div>
  <form class="wrap whf" id="whf"><p>هذا القسم للتجار فقط. اطلب كلمة السر من الإدارة، وتعمل لمدة 24 ساعة. الرقم: <a href="tel:${esc(S.set.phone||AGENT)}" style="white-space:nowrap;font-weight:700;color:#333;text-decoration:underline"><bdi dir="ltr">${esc(S.set.phone||AGENT)}</bdi></a></p>
@@ -653,12 +653,18 @@ const fxR=(p,k,st)=>{p=+p||0;if(!(p>0)||Math.abs(k-1)<1e-9)return p;return num(M
 const fxStep=()=>1; /* التقريب دائماً إلى الدينار الأعلى */
 function fxApply(p){if(!p._b)Object.defineProperty(p,"_b",{value:{k:(p.packs||[]).map(k=>+k.p||0),x:+p.fx0||1}});
  const i=fxI(),st=fxStep();(p.packs||[]).forEach((k,n)=>{if(n<p._b.k.length)k.p=fxR(p._b.k[n],i/p._b.x,st)});p.fx0=i}
+/* غير المتوفر: offc أسماء ألوان موقوفة، و out الصنف كله. لا يظهران للزبون */
+function offs(p){const o=p.offc||[];if(!o.length||!(p.colors||[]).length)return;const k=p.colors.filter(c=>!o.includes(c.n));if(k.length)p.colors=k;else p.out=true}
+const avail=p=>p.active!==false&&!p.out;
+function cartClean(){if(!S.cart.length||S.demo)return 0;const n=S.cart.length;S.cart=S.cart.filter(i=>{const p=S.all.find(x=>x.id===i.pid);if(!p||!avail(p))return false;
+  const C=p.colors||[],L=String(i.color||"").split("، ").map(x=>x.replace(/ ×\d+$/,"")).filter(x=>x&&x!=="مشكّل");if(L.some(x=>(p.offc||[]).includes(x)))return false;
+  const ix=L.map(x=>C.findIndex(c=>c.n===x)).filter(x=>x>=0);if(ix.length){i.ci=ix[0];if(i.mc){const m=[];String(i.color).split("، ").forEach(x=>{const q=x.match(/^(.*?)(?: ×(\d+))?$/),j=C.findIndex(c=>c.n===q[1]);if(j>=0)for(let t=0;t<(+q[2]||1);t++)m.push(j)});i.mc=m}}return true});return n-S.cart.length}
 function applyProducts(arr){
  arr.forEach(pics);DEMO.forEach(pics);
  arr.forEach(p=>{if(Array.isArray(p.packs))p.packs=p.packs.filter(k=>+k.q!==12)});
  arr.sort((a,b)=>(a.order??999)-(b.order??999)||String(a.name).localeCompare(String(b.name),"ar"));
- arr.forEach(fxApply);S.all=arr;
- const act=arr.filter(p=>p.active!==false);
+ arr.forEach(fxApply);arr.forEach(offs);S.all=arr;
+ const act=arr.filter(avail);
  S.demo=act.length===0&&/^(localhost|127\.)/.test(location.hostname);
  S.products=whList();
  $("#demoBar").classList.toggle("hidden",!S.demo);
@@ -771,22 +777,24 @@ function renderCat(k){
 /* ================= صفحة الصنف ================= */
 let PS=null;
 function openProduct(id){const p=S.products.find(x=>x.id===id)||S.all.find(x=>x.id===id);
- if(!p){if(S.loaded){location.hash=S.prev||""}return}
+ if(!p||!avail(p)){if(S.loaded){if(p)setTimeout(toast,300,"هذا الصنف غير متوفر حالياً");location.hash=S.prev||"#home"}return}
  setPS(p);drawProduct()}
 function setPS(p){const pi=Math.max(0,(p.packs||[]).findIndex(k=>+k.p>0));
  PS={p,pack:pi,color:null,size:(p.sizes||[]).length===1?p.sizes[0]:null,qty:1,img:0,guide:false,who:S.prev==="#family"&&FM.step===2?famP().find(x=>x.id===FM.cur&&x.k===p.cat)||null:null}}
 /* اختيار ألوان الـ3 والـ6 قطعة قطعة. العلب الجاهزة من المصنع تبقى مشكّلة */
 const multi=(p,pk)=>!WH&&+pk.q>1&&(p.colors||[]).length>1&&(p.packs||[]).some(k=>+k.q===1);
+/* حد تكرار اللون (من الإعدادات): مرة في الـ3 ومرتان في الـ6، ويزيد تلقائياً إذا كانت ألوان الصنف لا تكفي */
+const mcCap=(p,q)=>S.set.mcLimit?Math.max(Math.ceil(q/3),Math.ceil(q/p.colors.length)):q;
 const mcN=(C,m)=>[...new Set(m)].map(i=>C[i].n+(m.filter(x=>x===i).length>1?" ×"+m.filter(x=>x===i).length:"")).join("، ");
-function mcFit(){const {p}=PS,pk=p.packs[PS.pack]||{};if(!multi(p,pk)){if(PS.color==null&&PS.mc&&new Set(PS.mc).size===1)PS.color=PS.mc[0];return}PS.mc=(PS.mc||[]).slice(0,+pk.q);if(!PS.mc.length&&PS.color!=null)PS.mc=[PS.color]}
+function mcFit(){const {p}=PS,pk=p.packs[PS.pack]||{};if(!multi(p,pk)){if(PS.color==null&&PS.mc&&new Set(PS.mc).size===1)PS.color=PS.mc[0];return}{const cp=mcCap(p,+pk.q);PS.mc=(PS.mc||[]).filter((c,i,a)=>a.slice(0,i).filter(x=>x===c).length<cp).slice(0,+pk.q)}if(!PS.mc.length&&PS.color!=null)PS.mc=[PS.color]}
 function mcUI(p,pk){mcFit();const C=p.colors,m=PS.mc,q=+pk.q,f=m.length===q;
  return `<div class="mc"><div class="mch"><b>${f?"ألوانك جاهزة ✓":`اختر ألوان الـ${q} قطع`}</b><span>${m.length} من ${q}</span></div>
  <div class="mcs">${Array.from({length:q},(_,n)=>m[n]!=null?`<button data-mx="${n}" aria-label="إزالة ${esc(C[m[n]].n)}"><i style="background:${swb(C[m[n]])}"></i><u>✕</u></button>`:`<span>${n+1}</span>`).join("")}</div>
- <p>${f?"لتغيير لون، المس دائرته فوق ثم اختر غيره.":"المس اللون لإضافته. لتكرار لون، المسه مرة أخرى."}</p>
- <div class="sw ${f?"full":""}">${C.map((c,i)=>{const n=m.filter(x=>x===i).length;return`<button data-ma="${i}" class="${n?"on":""}"><i style="background:${swb(c)}">${n?`<em>${n}</em>`:""}</i>${esc(c.n)}</button>`}).join("")}</div><p class="mcw">سعر الـ${q} قطع لنفس الموديل ونفس المقاس. المختلف يُحسب بسعر القطعة.</p></div>`}
+ <p>${f?"لتغيير لون، المس دائرته فوق ثم اختر غيره.":(cp=>cp===1?"المس اللون لإضافته. كل لون مرة واحدة.":"المس اللون لإضافته. لتكرار لون، المسه مرة أخرى"+(cp<q?cp===2?" (مرتان على الأكثر لكل لون).":` (${cp} مرات على الأكثر لكل لون).`:"."))(mcCap(p,q))}</p>
+ <div class="sw ${f?"full":""}">${C.map((c,i)=>{const n=m.filter(x=>x===i).length;return`<button data-ma="${i}" class="${n?"on":""}${!f&&n>=mcCap(p,q)?" mx":""}"><i style="background:${swb(c)}">${n?`<em>${n}</em>`:""}</i>${esc(c.n)}</button>`}).join("")}</div><p class="mcw">سعر الـ${q} قطع لنفس الموديل ونفس المقاس. المختلف يُحسب بسعر القطعة.</p></div>`}
 /* لا تُضاف العبوة إلا بعد اختيار نفس عدد الألوان */
 const mcLeft=()=>{const k=PS.p.packs[PS.pack]||{};if(!multi(PS.p,k))return"";const l=+k.q-(PS.mc||[]).length;return l<=0?"":l===+k.q?`اختر ألوان الـ${k.q} قطع أولاً`:l===1?"باقي لون واحد":l===2?"باقي لونان":"باقي "+l+" ألوان"};
-function mcBind(L,gal,dr){L.querySelectorAll("[data-ma]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ma,q=+PS.p.packs[PS.pack].q;if(gal.some(g=>g.i===i))PS.img=i;if(PS.mc.length>=q)toast("اخترت "+q+" ألوان. المس دائرة فوق لإزالتها");else PS.mc.push(i);dr()});
+function mcBind(L,gal,dr){L.querySelectorAll("[data-ma]").forEach(b=>b.onclick=()=>{const i=+b.dataset.ma,q=+PS.p.packs[PS.pack].q;if(gal.some(g=>g.i===i))PS.img=i;if(PS.mc.length>=q)toast("اخترت "+q+" ألوان. المس دائرة فوق لإزالتها");else if(PS.mc.filter(x=>x===i).length>=mcCap(PS.p,q)){const c=mcCap(PS.p,q);toast(c===1?"هذا اللون اخترته. اختر لوناً آخر":"هذا اللون وصل إلى الحد ("+(c===2?"مرتان":c+" مرات")+"). اختر لوناً آخر")}else PS.mc.push(i);dr()});
  L.querySelectorAll("[data-mx]").forEach(b=>b.onclick=()=>{PS.mc.splice(+b.dataset.mx,1);dr()});}
 /* إضافة سريعة من بطاقة الصنف */
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-add]");if(!b)return;e.preventDefault();e.stopPropagation();
@@ -928,7 +936,7 @@ async function submitOrder(e){e.preventDefault();if(!whTick())return;const fd=Ob
  if(S.fb){try{const {f,db}=S.fb;await f.addDoc(f.collection(db,"orders"),{...o,createdAt:f.serverTimestamp()});saved=true}catch(err){console.warn(err);
   /* إن رفضت قاعدة البيانات خانة الخصم يُكتب الخصم في الملاحظات */
   if(o.items.some(i=>i.wn)||o.discount||o.wholesale)try{const {f,db}=S.fb,{discount,discountPct,wholesale,...q}=o;await f.addDoc(f.collection(db,"orders"),{...q,items:o.items.map(({wn,...i})=>wn?{...i,name:i.name+" ["+wn+"]"}:i),notes:[wholesale?"طلب جملة":"",o.notes,discount?"خصم العائلة "+discountPct+"% = "+money(discount):""].filter(Boolean).join(" — "),createdAt:f.serverTimestamp()});saved=true}catch(e2){console.warn(e2)}}}
- const wa=S.set.whatsapp;
+ const wa=S.set.whatsapp||WA;
  if(!saved&&!wa){btn.disabled=false;btn.textContent="تأكيد الطلب";return toast("تعذّر الإرسال، تحقق من الإنترنت وحاول مجدداً")}
  S.cart=[];saveCart();
  $("#layer").querySelector(".drawer").innerHTML=`<div class="ok"><div class="big">✅</div><h3>تم استلام طلبك</h3><p>رقم الطلب: <b>${no}</b><br>سنتواصل معك على ${esc(fd.phone)} لتأكيد الطلب والتوصيل.<br>الدفع نقداً عند الاستلام.</p>
@@ -979,7 +987,7 @@ saveCart();applyProducts([]);$("#demoBar").classList.add("hidden");route(true);
  S.loaded=true;
  /* قطع بقيت في السلة من زيارة سابقة تأخذ سعر اليوم */
  if(!WH&&!S.fbErr){let ch=0;S.cart.forEach(i=>{const k=((S.products.find(p=>p.id===i.pid)||{}).packs||[])[+i.key.split("|")[1]];if(k&&+k.p>0&&k.l===i.pack&&+k.p!==i.price){i.price=+k.p;ch=1}});if(ch){saveCart();setTimeout(toast,600,"تحدّثت أسعار السلة إلى سعر اليوم")}}
- saveCart();const h=location.hash;if(h.startsWith("#p/")&&(!S.fbErr||LOCAL)){renderHome();S.prev=S.rendered="#home";openProduct(decodeURIComponent(h.slice(3)))}else route(true);
+ if(!S.fbErr&&cartClean())setTimeout(toast,900,"حذفنا من سلتك ما لم يعد متوفراً");saveCart();const h=location.hash;if(h.startsWith("#p/")&&(!S.fbErr||LOCAL)){renderHome();S.prev=S.rendered="#home";openProduct(decodeURIComponent(h.slice(3)))}else route(true);
  setTimeout(tip,4000)})();
 </script>
 </body>
