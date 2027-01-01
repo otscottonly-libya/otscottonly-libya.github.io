@@ -283,7 +283,7 @@ const SH={
  short:'<path d="M62 60 L238 60 L246 96 L250 300 L166 306 L150 170 L134 306 L50 300 L54 96 Z"/><path d="M62 60 L238 60 L240 86 L60 86 Z" class="b"/>',
  brief:'<path d="M56 110 L244 110 L242 140 Q206 176 176 236 L124 236 Q94 176 58 140 Z"/><path d="M56 110 L244 110 L243 132 L57 132 Z" class="b"/>',
  legging:'<path d="M84 40 L216 40 L224 330 L166 334 L150 132 L134 334 L76 330 Z"/><path d="M84 40 L216 40 L217 62 L83 62 Z" class="b"/>'};
-const SETS={set:["tank","boxer"],setg:["cami","short"],setb:["cami","brief"]};
+const SETS={set:["tank","boxer"],sett:["tee","short"],setg:["cami","short"],setb:["cami","brief"]};
 const GC={};
 function gsvg(shape,hex){hex=hex||"#c8c0c2";const key=shape+hex;if(GC[key])return GC[key];
  const light=parseInt(hex.replace("#","").slice(0,2),16)>225&&parseInt(hex.replace("#","").slice(2,4),16)>225;
@@ -356,7 +356,7 @@ const DEMO=[
  D("boys","حمالات","","حمالة ولادي أبيض","tank","أبيض#f7f7f7",SK,NP,"",""),
  I("40",D("boys","بوكسر","","بوكسر ولادي مطبوع (3 باك)","boxer","متنوع#d8c8cc",SK,box("علبة 3 قطع",3,0),"95% قطن 5% ليكرا","n")),
  D("boys","شورت","","شورت أولادي أبيض","short","أبيض#f7f7f7",SK,NP,"",""),
- D("boys","أطقم","","طقم أولادي نص كم أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
+ D("boys","أطقم","","طقم أولادي نص كم أبيض","sett","أبيض#f7f7f7",SK,NP,"","t"),
  D("boys","أطقم","","طقم أولادي حمالة أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
  D("girls","أطقم","","طقم هوت شورت بناتي","setg","سماوي#7abbf3 نعناعي#b6f894 موف#ba79cf أحمر#f45d43 أصفر#f2ce77 زهري#f5bcdf",SK,NP,"","n"),
  D("girls","أطقم","","طقم هوت شورت بناتي مطبوع","setg","نعناعي#b6e7ee موف#ba78cf أصفر#d3d449 مشمشي#ed9ea1 أحمر#ed1b25 زهري#f6bcf5",SK,NP,"","n"),
@@ -640,7 +640,7 @@ function drawOrders(){const ab=$("#ab");if(!ab)return;
 const nm=x=>String(x||"").replace(/[ةه]/g,"ه").replace(/[أإآ]/g,"ا").replace(/شورت/g,"شرت").replace(/[^\u0621-\u064A0-9]/g,"");
 const SAME={"شورت رجالي داخلي أبيض":"شرت ابيض"};
 function siteNew(){const src=new Set(S.all.map(p=>p.src).filter(Boolean)),own=new Set(S.all.filter(p=>!p.src).map(p=>nm(p.name)));
- return DEMO.filter(p=>p.colors[0].img&&!src.has(p.id)&&!own.has(nm(p.name))&&!own.has(nm(SAME[p.name])))}
+ return DEMO.filter(p=>(p.colors[0].img||(/boys|girls/.test(p.cat)&&p.colors[0].n==="أبيض"))&&!src.has(p.id)&&!own.has(nm(p.name))&&!own.has(nm(SAME[p.name])))}
 function drawAdminProducts(){const ab=$("#ab");const L=S.all;const hasDemoDb=L.some(p=>p.demo);
  ab.innerHTML=`${S.demo?`<div class="note">🔸 لا توجد أصناف حقيقية بعد، لذلك يعرض المتجر <b>${DEMO.length} صنفاً تجريبياً</b> بصور توضيحية وأسعار تجريبية.<br>عند إضافة أول صنف حقيقي تختفي التجريبية تلقائياً.</div>`:""}
  <div class="row2" style="margin-bottom:12px"><button class="btn" id="np" style="flex:1">+ صنف جديد</button>
@@ -653,8 +653,8 @@ function drawAdminProducts(){const ab=$("#ab");const L=S.all;const hasDemoDb=L.s
  ab.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>editProduct(S.all.find(p=>p.id===b.dataset.e)));
  ab.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{const p=S.all.find(x=>x.id===b.dataset.x);if(!confirm("حذف الصنف «"+p.name+"» نهائياً؟"))return;
   try{await S.fb.f.deleteDoc(S.fb.f.doc(S.fb.db,"products",p.id));await loadData();drawAdminProducts();toast("تم الحذف")}catch(e){toast("تعذّر: "+e.code)}});
- const imp=$("#imp");if(imp)imp.onclick=async()=>{const N=siteNew();if(!confirm("سيتم إضافة "+N.length+" صنفاً بصورها من موقع الشركة بجانب أصنافك، بدون أسعار. أصنافك لا تتغير. متابعة؟"))return;imp.disabled=true;
-  try{const {f,db}=S.fb;const b=f.writeBatch(db);N.forEach(({id,demo,...p})=>b.set(f.doc(f.collection(db,"products")),{...p,src:id,desc:"",order:1000+p.order,active:!/مشجر/.test(p.name)}));await b.commit();await loadData();drawAdminProducts();toast("تمت إضافة "+N.length+" صنفاً")}catch(e){imp.disabled=false;toast("تعذّر: "+(e.code||e.message))}};
+ const imp=$("#imp");if(imp)imp.onclick=async()=>{const N=siteNew();if(!confirm("سيتم إضافة "+N.length+" أصناف من موقع الشركة بجانب أصنافك، بدون أسعار. أصنافك لا تتغير. متابعة؟"))return;imp.disabled=true;
+  try{const {f,db}=S.fb;const b=f.writeBatch(db);N.forEach(({id,demo,...p})=>b.set(f.doc(f.collection(db,"products")),{...p,src:id,desc:"",order:1000+p.order,active:!/مشجر/.test(p.name)}));await b.commit();await loadData();drawAdminProducts();toast("تمت الإضافة: "+N.length)}catch(e){imp.disabled=false;toast("تعذّر: "+(e.code||e.message))}};
  const dd=$("#deld");if(dd)dd.onclick=async()=>{const D=S.all.filter(p=>p.demo);if(!confirm("حذف "+D.length+" صنفاً تجريبياً نهائياً؟"))return;dd.disabled=true;
   try{const {f,db}=S.fb;const b=f.writeBatch(db);D.forEach(p=>b.delete(f.doc(db,"products",p.id)));await b.commit();await loadData();drawAdminProducts();toast("تم حذف التجريبية")}catch(e){dd.disabled=false;toast("تعذّر: "+e.code)}}}
 
@@ -712,7 +712,7 @@ function drawEditor(){const e=ED;const subs=[...new Set(S.all.map(p=>p.sub).filt
  <h4>عرض</h4>
  <div class="row2"><label class="chk"><input type="checkbox" name="isNew" ${e.isNew?"checked":""}>جديد</label><label class="chk"><input type="checkbox" name="top" ${e.top?"checked":""}>الأكثر طلباً</label><label class="chk"><input type="checkbox" name="active" ${e.active!==false?"checked":""}>ظاهر في المتجر</label></div>
  <div class="rw"><label>الترتيب (الأصغر أولاً)<input name="order" inputmode="numeric" value="${esc(e.order??"")}"></label>
- <label>شكل الصورة التوضيحية<select name="shape">${[["tee","نص كم"],["tank","حمالة"],["cami","حمالة رفيعة"],["long","كم طويل"],["bra","برا"],["boxer","بوكسر"],["short","شورت"],["brief","بانتي"],["legging","بنتاكور"],["set","طقم ولادي"],["setg","طقم بناتي"],["setb","طقم أندر"]].map(([k,v])=>`<option value="${k}" ${e.shape===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
+ <label>شكل الصورة التوضيحية<select name="shape">${[["tee","نص كم"],["tank","حمالة"],["cami","حمالة رفيعة"],["long","كم طويل"],["bra","برا"],["boxer","بوكسر"],["short","شورت"],["brief","بانتي"],["legging","بنتاكور"],["set","طقم ولادي حمالة"],["sett","طقم ولادي نص كم"],["setg","طقم بناتي"],["setb","طقم أندر"]].map(([k,v])=>`<option value="${k}" ${e.shape===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
  <button class="btn" id="es" style="margin-top:8px">حفظ الصنف</button></form></div></div>`;
  document.body.style.overflow="hidden";hydrate($("#layer"));
  const F=$("#ef");

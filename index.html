@@ -368,7 +368,7 @@ const SH={
  short:'<path d="M62 60 L238 60 L246 96 L250 300 L166 306 L150 170 L134 306 L50 300 L54 96 Z"/><path d="M62 60 L238 60 L240 86 L60 86 Z" class="b"/>',
  brief:'<path d="M56 110 L244 110 L242 140 Q206 176 176 236 L124 236 Q94 176 58 140 Z"/><path d="M56 110 L244 110 L243 132 L57 132 Z" class="b"/>',
  legging:'<path d="M84 40 L216 40 L224 330 L166 334 L150 132 L134 334 L76 330 Z"/><path d="M84 40 L216 40 L217 62 L83 62 Z" class="b"/>'};
-const SETS={set:["tank","boxer"],setg:["cami","short"],setb:["cami","brief"]};
+const SETS={set:["tank","boxer"],sett:["tee","short"],setg:["cami","short"],setb:["cami","brief"]};
 const GC={};
 function gsvg(shape,hex){hex=hex||"#c8c0c2";const key=shape+hex;if(GC[key])return GC[key];
  const light=parseInt(hex.replace("#","").slice(0,2),16)>225&&parseInt(hex.replace("#","").slice(2,4),16)>225;
@@ -441,7 +441,7 @@ const DEMO=[
  D("boys","حمالات","","حمالة ولادي أبيض","tank","أبيض#f7f7f7",SK,NP,"",""),
  I("40",D("boys","بوكسر","","بوكسر ولادي مطبوع (3 باك)","boxer","متنوع#d8c8cc",SK,box("علبة 3 قطع",3,0),"95% قطن 5% ليكرا","n")),
  D("boys","شورت","","شورت أولادي أبيض","short","أبيض#f7f7f7",SK,NP,"",""),
- D("boys","أطقم","","طقم أولادي نص كم أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
+ D("boys","أطقم","","طقم أولادي نص كم أبيض","sett","أبيض#f7f7f7",SK,NP,"","t"),
  D("boys","أطقم","","طقم أولادي حمالة أبيض","set","أبيض#f7f7f7",SK,NP,"","t"),
  D("girls","أطقم","","طقم هوت شورت بناتي","setg","سماوي#7abbf3 نعناعي#b6f894 موف#ba79cf أحمر#f45d43 أصفر#f2ce77 زهري#f5bcdf",SK,NP,"","n"),
  D("girls","أطقم","","طقم هوت شورت بناتي مطبوع","setg","نعناعي#b6e7ee موف#ba78cf أصفر#d3d449 مشمشي#ed9ea1 أحمر#ed1b25 زهري#f6bcf5",SK,NP,"","n"),
@@ -550,7 +550,7 @@ function card(p){const {ref,fb}=pImg(p,0);const k=firstPack(p);
  <div class="pr">${+k.p>0?`${money(k.p)} <small>/ ${esc(k.l)}</small>`:"السعر لاحقاً"}</div></div></a>`}
 
 /* ================= الصفحة الرئيسية ================= */
-const AGENT="+218 91-5101605"; /* رقم الوكيل، ويتغير من الإعدادات */
+const AGENT="+218 91-5101605";const AGENT2="+218 92-3320009"; /* رقم الوكيل، ويتغير من الإعدادات */
 function footer(){const s=S.set;const L=[];
  if(s.whatsapp)L.push(`<a href="https://wa.me/${esc(s.whatsapp)}" target="_blank" rel="noopener">💬 واتساب</a>`);
  if(s.telegram)L.push(`<a href="${esc(s.telegram)}" target="_blank" rel="noopener">✈️ Telegram</a>`);
@@ -558,7 +558,7 @@ function footer(){const s=S.set;const L=[];
  if(s.tiktok)L.push(`<a href="${esc(s.tiktok)}" target="_blank" rel="noopener">🎵 TikTok</a>`);
  if(s.facebook)L.push(`<a href="${esc(s.facebook)}" target="_blank" rel="noopener">👍 Facebook</a>`);
  return `<footer><div class="wrap"><h3>عن الشركة</h3><p>${esc(s.about||"شركه الشهباء السوريه للملابس الجاهزه رائده في أعمال القطنيات سجل تجاري ١١٨٩٨١ علامات تجاريه مسجله (اوتس ots _ توب top _ بيرد bird)")}</p>
- <p>خدمة العملاء:<a class="tel" href="tel:${esc(s.phone||AGENT)}">${esc(s.phone||AGENT)}</a></p>
+ <p>خدمة العملاء:<a class="tel" href="tel:${esc(s.phone||AGENT)}">${esc(s.phone||AGENT)}</a><a class="tel" href="tel:${esc(AGENT2)}">${esc(AGENT2)}</a></p>
  ${L.length?`<div class="links">${L.join("")}</div>`:""}
 </div></footer>`}
 /* ================= صفحة الترحيب (أول ما يفتح الموقع) =================
